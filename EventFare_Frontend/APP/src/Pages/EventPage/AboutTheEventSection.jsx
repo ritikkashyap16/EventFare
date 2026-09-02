@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { EventContext } from "./EventPageProvider.jsx";
 import {
   ConfirmationNumberOutlinedIcon,
@@ -6,6 +7,7 @@ import {
 } from "./EventIcons.js";
 export default function AboutEvent() {
   const { eventData } = useContext(EventContext);
+  const navigate = useNavigate();
   const castMembers = eventData?.cast?.flat?.() ?? [];
 
   if (!eventData) return null;
@@ -35,7 +37,7 @@ export default function AboutEvent() {
 
           <button
   className="w-[15vw] py-[1.5vh] rounded-l bg-red-600 text-black font-semibold flex items-center justify-center gap-2"
-  onClick={() => console.log("Get Tickets")}
+  onClick={() => navigate("/cinema-showtimes")}
 >
   <ConfirmationNumberOutlinedIcon fontSize="small" />
   <span>Get Tickets</span>

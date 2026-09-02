@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.svg";
 
 const SearchIcon = () => (
@@ -31,6 +32,7 @@ const ProfileIcon = () => (
 );
 
 const Navbar = () => {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -41,10 +43,9 @@ const Navbar = () => {
     { name: "Sports", id: "sports", arrow: true },
   ];
 
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
-    });
+  const navigateToSection = (id) => {
+    navigate("/home");
+    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 0);
   };
 
   return (
@@ -58,7 +59,7 @@ const Navbar = () => {
           {navItems.map((item) => (
             <button
               key={item.id}
-              onClick={() => scrollToSection(item.id)}
+              onClick={() => navigateToSection(item.id)}
               className="text-white bg-transparent border-0 flex items-center gap-1 ml-3 hover:text-gray-500 transition cursor-pointer"
             >
               {item.name}
@@ -99,7 +100,7 @@ const Navbar = () => {
           </div>
 
           {/* Profile */}
-          <button className="bg-red-800 border-0 p-1.5 rounded-full cursor-pointer">
+          <button type="button" onClick={() => navigate("/profile")} aria-label="Open profile" className="bg-red-800 border-0 p-1.5 rounded-full cursor-pointer">
             <ProfileIcon />
           </button>
 

@@ -1,0 +1,453 @@
+﻿.CancelRefund_embedded {
+  transform: scale(0.75);
+  transform-origin: top left;
+  width: 133.333333%;
+}
+
+
+.CancelRefund_cancel-refund-page {
+  min-height: 100vh;
+  background-color: #07070b;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+
+.CancelRefund_cancel-refund-main-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 24px 80px;
+}
+
+/* Top Navigation Bar */
+.CancelRefund_cancel-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.CancelRefund_btn-back-pill {
+  background: transparent;
+  border: 1.5px solid #36364d;
+  color: #d1d1e0;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.CancelRefund_btn-back-pill:hover {
+  background: #181826;
+  border-color: #555577;
+  color: #ffffff;
+}
+
+.CancelRefund_top-subtitle-text {
+  font-size: 14px;
+  color: #8c8c9e;
+}
+
+/* 2-Column Main Layout Grid */
+.CancelRefund_cancel-refund-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* LEFT COLUMN */
+.CancelRefund_cancel-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1. You Will Receive Banner Card */
+.CancelRefund_refund-banner-card {
+  background: #111119;
+  border: 1px solid #222232;
+  border-radius: 18px;
+  padding: 26px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+}
+
+.CancelRefund_banner-sublabel {
+  font-size: 13px;
+  color: #9494a6;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.CancelRefund_banner-amount-heading {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.CancelRefund_banner-footer-note {
+  font-size: 13px;
+  color: #727284;
+  margin: 0;
+}
+
+.CancelRefund_partial-refund-badge {
+  background: #191b10;
+  border: 1.5px solid #b8be2c;
+  color: #d2e038;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.CancelRefund_yellow-dot {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* 2. Refund Details Table Card */
+.CancelRefund_refund-details-card {
+  background: #111119;
+  border: 1px solid #222232;
+  border-radius: 18px;
+  padding: 26px 30px;
+}
+
+.CancelRefund_card-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+}
+
+.CancelRefund_details-table-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.CancelRefund_table-row-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 14.5px;
+}
+
+.CancelRefund_item-label {
+  color: #9292a6;
+}
+
+.CancelRefund_item-value {
+  font-weight: 600;
+}
+
+.CancelRefund_font-white {
+  color: #ffffff;
+}
+
+.CancelRefund_font-subtle {
+  color: #b0b0c2;
+}
+
+.CancelRefund_font-red {
+  color: #ff5555;
+  font-weight: 700;
+}
+
+.CancelRefund_table-divider {
+  height: 1px;
+  background: #1a1a28;
+}
+
+.CancelRefund_final-total-row {
+  padding-top: 18px;
+}
+
+.CancelRefund_final-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.CancelRefund_final-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffff4a;
+}
+
+/* 3. Refund Preference Card */
+.CancelRefund_refund-preference-card {
+  background: #111119;
+  border: 1px solid #222232;
+  border-radius: 18px;
+  padding: 26px 30px;
+}
+
+.CancelRefund_preference-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.CancelRefund_preference-card-option {
+  background: #151522;
+  border: 1px solid #262638;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.CancelRefund_preference-card-option:hover {
+  border-color: #3b3b54;
+  background: #191928;
+}
+
+.CancelRefund_preference-card-option.CancelRefund_selected {
+  background: #181a10;
+  border: 1.5px solid #d2e038;
+  box-shadow: 0 0 16px rgba(210, 224, 56, 0.08);
+}
+
+.CancelRefund_option-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #202030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.CancelRefund_preference-card-option.CancelRefund_selected .CancelRefund_option-icon-box {
+  background: #242616;
+}
+
+.CancelRefund_option-text-info {
+  flex-grow: 1;
+}
+
+.CancelRefund_option-text-info .CancelRefund_h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.CancelRefund_option-text-info .CancelRefund_h4.CancelRefund_yellow-title {
+  color: #ffffff;
+}
+
+.CancelRefund_preference-card-option.CancelRefund_selected .CancelRefund_option-text-info .CancelRefund_h4 {
+  color: #ffffff;
+}
+
+.CancelRefund_option-text-info .CancelRefund_p {
+  font-size: 12.5px;
+  color: #88889a;
+  margin: 0;
+}
+
+.CancelRefund_radio-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.CancelRefund_radio-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #555568;
+}
+
+.CancelRefund_active-radio-outer {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #d2e038;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.CancelRefund_active-radio-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d2e038;
+}
+
+/* RIGHT COLUMN (Sidebar) */
+.CancelRefund_cancel-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1. Event & Booking Info Card */
+.CancelRefund_event-info-card {
+  background: #111119;
+  border: 1px solid #222232;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.CancelRefund_cancelled-graphic-wrap {
+  width: 100%;
+  height: 220px;
+  background: #09090e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.CancelRefund_cancelled-stamp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.CancelRefund_event-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.CancelRefund_event-title-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2px 0;
+}
+
+.CancelRefund_event-meta-datetime {
+  font-size: 13px;
+  color: #8c8c9e;
+  margin: 0;
+}
+
+.CancelRefund_event-venue-location {
+  font-size: 13px;
+  color: #8c8c9e;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.CancelRefund_booking-id-footer-strip {
+  background: #1c1216;
+  border: 1px solid #451a22;
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin: 10px 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.CancelRefund_bid-label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.CancelRefund_bid-value {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* 2. Irreversible Warning Card */
+.CancelRefund_warning-notice-card {
+  background: #191216;
+  border: 1px solid #3d1c24;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.CancelRefund_warning-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff5555;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.CancelRefund_warning-card-text {
+  font-size: 13px;
+  color: #9e9ea6;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.CancelRefund_warning-card-text stroke {
+  color: #ffffff;
+}
+
+/* 3. Confirm Cancellation Primary CTA Button */
+.CancelRefund_btn-confirm-cancel {
+  width: 100%;
+  height: 52px;
+  background: #ff5e5e;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(255, 94, 94, 0.25);
+}
+
+.CancelRefund_btn-confirm-cancel:hover {
+  background: #ff4747;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 94, 94, 0.35);
+}
+
+.CancelRefund_btn-confirm-cancel.CancelRefund_disabled {
+  background: #44282b;
+  color: #885559;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .CancelRefund_cancel-refund-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+

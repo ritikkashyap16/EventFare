@@ -1,4 +1,5 @@
 import { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { SeatBookingContext } from "./SeatBookingProvider.jsx";
 import PricesCard from "./Prices.jsx";
 import SmallSeatCard from "./SeatCapacityNormalCard.jsx";
@@ -8,6 +9,7 @@ import { submitSeatBooking } from "./useSeatBookingApi.js";
 
 const Seats = () => {
   const { bookingData } = useContext(SeatBookingContext);
+  const navigate = useNavigate();
 
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [isLargeView, setIsLargeView] = useState(false);
@@ -113,6 +115,8 @@ const Seats = () => {
         result.fallbackData
       );
     }
+
+    navigate("/food-drinks");
   };
 
   /* =====================================================

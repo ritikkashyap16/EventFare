@@ -1,0 +1,1256 @@
+﻿.PaymentPage_all {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.PaymentPage_payment-page {
+  min-height: 100vh;
+  background: #030308;
+  color: white;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+/* Background */
+.PaymentPage_page-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 650px;
+
+  background-image: url("../../assets/SeatSelectionPagebg.png");
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+
+  z-index: 0;
+}
+
+/* Main .PaymentPage_section */
+.PaymentPage_payment-content {
+  position: relative;
+  z-index: 2;
+
+  width: 90%;
+  max-width: 1120px;
+
+  margin: 0 auto;
+  padding-top: 560px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+}
+
+/* Left */
+.PaymentPage_payment-left .PaymentPage_h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.PaymentPage_subtitle {
+  color: #92929e;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+/* Fare coins */
+.PaymentPage_fare-coins {
+  width: 100%;
+  height: 70px;
+
+  background: #101016;
+  border: 1px solid #292933;
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 16px;
+  margin-bottom: 20px;
+}
+
+.PaymentPage_coin-icon {
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #30303b;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffd52d;
+  margin-right: 15px;
+}
+
+.PaymentPage_coin-info {
+  flex: 1;
+}
+
+.PaymentPage_coin-info .PaymentPage_strong {
+  font-size: 14px;
+}
+
+.PaymentPage_coin-info .PaymentPage_span {
+  color: #ffd52d;
+  background: #2b260c;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  margin-left: 7px;
+}
+
+.PaymentPage_coin-info .PaymentPage_p {
+  color: #777783;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.PaymentPage_fare-coins .PaymentPage_button {
+  border: none;
+  background: #ffc943;
+  color: #111;
+
+  padding: 11px 24px;
+  border-radius: 9px;
+
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Payment box */
+.PaymentPage_payment-methods {
+  width: 100%;
+
+  background: #101016;
+  border: 1px solid #292933;
+  border-radius: 14px;
+
+  overflow: hidden;
+}
+
+.PaymentPage_method {
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 24px;
+
+  border-bottom: 1px solid #292933;
+}
+
+.PaymentPage_method:last-child {
+  border-bottom: none;
+}
+
+.PaymentPage_method-icon {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+  background: #17171e;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #9999a8;
+
+  margin-right: 15px;
+}
+
+.PaymentPage_method .PaymentPage_div:nth-child(2) {
+  flex: 1;
+}
+
+.PaymentPage_method .PaymentPage_h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.PaymentPage_method .PaymentPage_p {
+  color: #898996;
+  font-size: 12px;
+}
+
+.PaymentPage_method > .PaymentPage_span {
+  color: #aaa;
+  font-size: 18px;
+}
+
+/* Right summary */
+.PaymentPage_order-summary {
+  width: 100%;
+
+  background: #101016;
+  border: 1px solid #292933;
+  border-radius: 14px;
+
+  padding: 24px;
+
+  align-self: start;
+}
+
+.PaymentPage_order-summary .PaymentPage_h2 {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.PaymentPage_order-summary .PaymentPage_h4 {
+  color: #5fd4d7;
+  font-size: 11px;
+  letter-spacing: 1px;
+
+  margin-bottom: 16px;
+}
+
+.PaymentPage_summary-row {
+  display: flex;
+  justify-content: space-between;
+
+  color: #a0a0ad;
+
+  font-size: 13px;
+
+  margin-bottom: 14px;
+}
+
+.PaymentPage_seats {
+  color: #777783;
+  font-size: 10px;
+}
+
+.PaymentPage_divider {
+  width: 100%;
+  height: 1px;
+
+  background: #292933;
+
+  margin: 25px 0;
+}
+
+/* Coupon */
+.PaymentPage_coupon {
+  width: 100%;
+  height: 48px;
+
+  border: 1px solid #30303a;
+  border-radius: 11px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+
+  margin-top: 28px;
+}
+
+.PaymentPage_coupon .PaymentPage_input {
+  flex: 1;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: white;
+
+  padding: 0 8px;
+
+  font-size: 12px;
+}
+
+.PaymentPage_coupon .PaymentPage_input::placeholder {
+  color: #777783;
+}
+
+.PaymentPage_coupon .PaymentPage_button {
+  background: transparent;
+  border: none;
+
+  color: #9999a8;
+
+  font-weight: 600;
+}
+
+.PaymentPage_offers {
+  text-align: right;
+
+  color: #5fd4d7;
+
+  font-size: 11px;
+
+  margin-top: 10px;
+}
+
+/* Total */
+.PaymentPage_total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.PaymentPage_total .PaymentPage_span {
+  color: #9999a8;
+  font-size: 13px;
+}
+
+.PaymentPage_total .PaymentPage_strong {
+  color: #ffff35;
+  font-size: 22px;
+}
+
+/* Pay .PaymentPage_button */
+.PaymentPage_pay-button {
+  width: 100%;
+  height: 58px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #ffff4a;
+
+  color: #111;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .PaymentPage_payment-content {
+    width: 92%;
+    grid-template-columns: 1fr;
+    padding-top: 400px;
+  }
+
+  .PaymentPage_order-summary {
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.PaymentPage_navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 70px;
+
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 10;
+}
+
+/* Logo */
+
+.PaymentPage_logo {
+  display: flex;
+  align-items: center;
+
+  color: white;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.PaymentPage_logo .PaymentPage_span {
+  font-size: 27px;
+  margin-right: 6px;
+}
+
+
+/* Navigation */
+
+.PaymentPage_nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 38px;
+}
+
+.PaymentPage_nav-links .PaymentPage_a {
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.PaymentPage_nav-links .PaymentPage_a .PaymentPage_span {
+  font-size: 14px;
+  color: #aaa;
+}
+
+
+/* Profile */
+
+.PaymentPage_profile-icon {
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #e52b32;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 11px;
+}
+
+
+/* Search */
+
+.PaymentPage_search-icon {
+  width: 28px;
+  height: 28px;
+
+  border: 1px solid #777;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #aaa;
+
+  font-size: 18px;
+}
+
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.PaymentPage_progress-container {
+  position: absolute;
+  top: 180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 10;
+}
+
+
+/* Horizontal line passing exactly through the center of dots */
+
+.PaymentPage_progress-line {
+  position: absolute;
+  bottom: 6px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: #555566;
+  z-index: 1;
+}
+
+
+/* Each step */
+
+.PaymentPage_progress-step {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  position: relative;
+}
+
+
+/* Dot */
+
+.PaymentPage_step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #151522;
+  border: 1px solid #444;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+
+/* Completed */
+
+.PaymentPage_step-dot.completed {
+  background: white;
+  border-color: white;
+}
+
+
+/* Active Payment */
+
+.PaymentPage_progress-step.PaymentPage_active {
+  color: #ffff38;
+}
+
+.PaymentPage_progress-step.PaymentPage_active .PaymentPage_step-dot {
+  background: #ffff38;
+  border-color: #ffff38;
+  box-shadow: 0 0 10px rgba(255, 255, 56, 0.8);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.PaymentPage_footer {
+  width: 100%;
+  min-height: 330px;
+  background: #020207;
+
+  padding: 70px 5% 30px;
+
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr;
+  gap: 50px;
+
+  margin-top: 80px;
+
+  position: relative;
+  z-index: 5;
+}
+
+/* Left */
+
+.PaymentPage_footer-left {
+  max-width: 500px;
+}
+
+.PaymentPage_footer-logo {
+  display: flex;
+  align-items: center;
+
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+
+  margin-bottom: 30px;
+}
+
+.PaymentPage_footer-logo .PaymentPage_span {
+  font-size: 28px;
+  margin-right: 7px;
+}
+
+.PaymentPage_footer-description {
+  color: #92929f;
+
+  font-size: 13px;
+  line-height: 1.55;
+
+  max-width: 450px;
+
+  margin-bottom: 70px;
+}
+
+/* Social */
+
+.PaymentPage_social-icons {
+  display: flex;
+  align-items: center;
+
+  gap: 30px;
+
+  margin-bottom: 20px;
+}
+
+.PaymentPage_social-icons .PaymentPage_span {
+  color: white;
+
+  font-size: 25px;
+}
+
+/* Bottom */
+
+.PaymentPage_footer-bottom {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 25px;
+}
+
+.PaymentPage_footer-bottom .PaymentPage_p {
+  color: #777784;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.PaymentPage_footer-bottom .PaymentPage_a {
+  color: #777784;
+
+  font-size: 11px;
+
+  text-decoration: none;
+}
+
+/* Columns */
+
+.PaymentPage_footer-column {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.PaymentPage_footer-column .PaymentPage_h3 {
+  color: white;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  margin: 0 0 3px 0;
+}
+
+.PaymentPage_footer-column .PaymentPage_a {
+  color: #858592;
+
+  font-size: 13px;
+
+  text-decoration: none;
+}
+
+.PaymentPage_footer-column .PaymentPage_a:hover {
+  color: white;
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+  .PaymentPage_footer {
+    grid-template-columns: 1fr 1fr;
+
+    padding: 50px 25px 30px;
+
+    gap: 40px;
+  }
+
+  .PaymentPage_footer-left {
+    grid-column: 1 / -1;
+  }
+
+  .PaymentPage_footer-description {
+    margin-bottom: 40px;
+  }
+
+  .PaymentPage_footer-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================
+   CINEMA BANNER
+========================= */
+
+.PaymentPage_cinema-banner {
+  width: 100%;
+  height: 300px;
+
+  overflow: hidden;
+
+  margin-top: 0;
+}
+
+.PaymentPage_cinema-banner .PaymentPage_img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+
+  display: block;
+}
+
+.PaymentPage_cinema-banner {
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+.PaymentPage_cinema-banner .PaymentPage_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ==========================================
+   SCOPED EXPANDABLE ACCORDIONS & EMI EXTENSIONS
+========================================== */
+
+.PaymentPage_method.PaymentPage_expanded {
+  height: auto;
+  min-height: 85px;
+  display: block;
+  padding: 0;
+}
+
+.PaymentPage_method-row {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.PaymentPage_method-row:hover {
+  background: #15151f;
+}
+
+.PaymentPage_method-expand-body {
+  padding: 16px 24px 24px;
+  background: #0b0b12;
+  border-top: 1px solid #222230;
+}
+
+/* Inner Tabs for UPI */
+.PaymentPage_inner-tabs-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.PaymentPage_inner-tabs-row .PaymentPage_button {
+  background: #161622;
+  border: 1px solid #282838;
+  color: #a0a0b0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.PaymentPage_inner-tabs-row .PaymentPage_button.PaymentPage_active-tab {
+  background: #252536;
+  color: #ffff35;
+  border-color: #555575;
+}
+
+.PaymentPage_upi-input-box {
+  display: flex;
+  gap: 10px;
+}
+
+.PaymentPage_upi-input-box .PaymentPage_input {
+  flex: 1;
+  background: #161622;
+  border: 1px solid #282838;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+}
+
+.PaymentPage_upi-input-box .PaymentPage_button {
+  background: #ffc943;
+  color: #111;
+  border: none;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* QR view */
+.PaymentPage_qr-box-wrap {
+  text-align: center;
+  padding: 14px;
+  background: #11111a;
+  border-radius: 10px;
+}
+
+.PaymentPage_qr-dummy-graphic {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 10px;
+  background: white;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: repeating-linear-gradient(45deg, #000 0, #000 4px, #fff 4px, #fff 8px);
+}
+
+.PaymentPage_qr-center-text {
+  background: #000;
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+.PaymentPage_qr-timer-text {
+  font-size: 12px;
+  color: #888899;
+}
+
+.PaymentPage_qr-timer-text .PaymentPage_strong {
+  color: #ffff35;
+}
+
+/* Card Form */
+.PaymentPage_card-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.PaymentPage_card-form-grid .PaymentPage_input {
+  background: #161622;
+  border: 1px solid #282838;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+}
+
+.PaymentPage_card-form-grid .PaymentPage_two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.PaymentPage_expand-pay-btn {
+  background: #ffc943;
+  color: #111;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Net banking */
+.PaymentPage_bank-search-bar {
+  width: 100%;
+  background: #161622;
+  border: 1px solid #282838;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.PaymentPage_popular-banks-flex {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.PaymentPage_bank-chip-btn {
+  background: #151520;
+  border: 1px solid #282838;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.PaymentPage_bank-chip-btn:hover {
+  border-color: #ffff35;
+}
+
+/* Wallets */
+.PaymentPage_wallet-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.PaymentPage_wallet-row-item {
+  background: #141420;
+  border: 1px solid #262636;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.PaymentPage_link-btn {
+  background: transparent;
+  border: 1px solid #ffc943;
+  color: #ffc943;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================
+   EMI NESTED BANKS & 2-COLUMN PLAN GRID
+========================================== */
+
+.PaymentPage_emi-container-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.PaymentPage_bank-accordion-card {
+  background: #12121c;
+  border: 1px solid #252536;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.PaymentPage_bank-accordion-card.PaymentPage_open {
+  border-color: #4ce094;
+  box-shadow: 0 0 12px rgba(76, 224, 148, 0.12);
+}
+
+.PaymentPage_bank-card-header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.PaymentPage_bank-card-header:hover {
+  background: #171724;
+}
+
+.PaymentPage_left-bank-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.PaymentPage_bank-name-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.PaymentPage_right-bank-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.PaymentPage_green-nocost-badge {
+  background: #1c3326;
+  color: #4ce094;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.PaymentPage_chevron-mini {
+  font-size: 11px;
+  color: #888;
+}
+
+/* 2-COLUMN GRID FOR EMI PLAN PILL CARDS */
+.PaymentPage_emi-cards-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px 14px 14px;
+  background: #0a0a10;
+  border-top: 1px solid #1a1a26;
+}
+
+.PaymentPage_emi-plan-pill-card {
+  background: #161622;
+  border: 1px solid #2a2a38;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.PaymentPage_emi-plan-pill-card:hover {
+  border-color: #4ce094;
+  background: #1c1c28;
+}
+
+.PaymentPage_emi-plan-pill-card.PaymentPage_active-plan {
+  border: 1.5px solid #4ce094;
+  background: #13241b;
+  box-shadow: 0 0 8px rgba(76, 224, 148, 0.25);
+}
+
+.PaymentPage_emi-price-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+}
+
+.PaymentPage_emi-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.PaymentPage_tenure-str {
+  color: #aaa;
+}
+
+.PaymentPage_free-green {
+  color: #4ce094;
+  font-weight: 600;
+}
+
+.PaymentPage_rate-gray {
+  color: #888;
+}
+
+.PaymentPage_emi-submit-btn {
+  margin-top: 6px;
+}
+
+/* CouponApplied badge & Errors */
+.PaymentPage_applied-coupon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #14281c;
+  border: 1px solid #275239;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #4ce094;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.PaymentPage_applied-coupon-row .PaymentPage_button {
+  background: transparent;
+  border: none;
+  color: #ff5555;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.PaymentPage_coupon-err-msg {
+  color: #ff5555;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+/* Modal Overlay */
+.PaymentPage_custom-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.PaymentPage_processing-card {
+  background: #12121c;
+  border: 1px solid #2a2a3c;
+  border-radius: 16px;
+  padding: 36px 24px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+}
+
+.PaymentPage_modal-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #2a2a3c;
+  border-top-color: #ffff35;
+  border-radius: 50%;
+  animation: spinModal 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spinModal {
+  to { transform: rotate(360deg); }
+}
+
+.PaymentPage_success-receipt-card {
+  background: #101018;
+  border: 1px solid #2a2a3a;
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+}
+
+.PaymentPage_success-check-badge {
+  width: 46px;
+  height: 46px;
+  background: #4ce094;
+  color: #000;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.PaymentPage_receipt-details-box {
+  background: #161622;
+  border: 1px dashed #303045;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 18px 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.PaymentPage_receipt-details-box .PaymentPage_div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.PaymentPage_receipt-details-box .PaymentPage_span {
+  color: #888;
+}
+
+.PaymentPage_done-btn {
+  width: 100%;
+  background: #4ce094;
+  color: #000;
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* UPI APP BRAND CHIPS & WRAPPER */
+.PaymentPage_upi-app-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.PaymentPage_chips-label {
+  font-size: 11px;
+  color: #777788;
+  margin-right: 2px;
+}
+
+/* UPI APP BRAND CHIPS & WRAPPER */
+.PaymentPage_upi-app-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.PaymentPage_upi-app-chip {
+  background: #14141f;
+  border: 1px solid #29293c;
+  border-radius: 12px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffdf9e;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.PaymentPage_upi-app-chip:hover {
+  border-color: #ffc943;
+  background: #1b1b2a;
+}
+
+.PaymentPage_upi-app-chip.PaymentPage_active {
+  border-color: #4ce094;
+  background: #14251c;
+  color: #4ce094;
+  box-shadow: 0 0 10px rgba(76, 224, 148, 0.2);
+}
+
+.PaymentPage_upi-field-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.PaymentPage_vpa-at-symbol {
+  position: absolute;
+  left: 12px;
+  color: #777788;
+  font-weight: bold;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.PaymentPage_upi-field-wrapper .PaymentPage_input {
+  padding-left: 28px !important;
+  width: 100%;
+}
+
+
+
+
+

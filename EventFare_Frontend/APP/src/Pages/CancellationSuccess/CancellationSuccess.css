@@ -1,0 +1,251 @@
+﻿.CancellationSuccess_embedded {
+  transform: scale(0.75);
+  transform-origin: top left;
+  width: 133.333333%;
+}
+
+/* ==========================================
+   CANCELLATION SUCCESS PAGE STYLES
+========================================== */
+
+.CancellationSuccess_cancellation-success-page {
+  min-height: 100vh;
+  background-color: #06060a;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  position: relative;
+}
+
+.CancellationSuccess_cancellation-success-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Top Checkmark Badge */
+.CancellationSuccess_success-badge-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #181b0e;
+  border: 1.5px solid #363b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 0 30px rgba(255, 255, 74, 0.1);
+}
+
+.CancellationSuccess_inner-check-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Headline & Subtext */
+.CancellationSuccess_success-headline {
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.CancellationSuccess_success-subtext {
+  font-size: 14.5px;
+  color: #9292a6;
+  margin: 0 0 36px 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.CancellationSuccess_success-subtext .CancellationSuccess_strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Cards Shared Styling */
+.CancellationSuccess_success-card {
+  width: 100%;
+  background: #111119;
+  border: 1px solid #222232;
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.CancellationSuccess_card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+}
+
+/* 1. Refund Summary Card List */
+.CancellationSuccess_summary-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.CancellationSuccess_summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  font-size: 14px;
+}
+
+.CancellationSuccess_summary-label {
+  color: #9090a4;
+}
+
+.CancellationSuccess_summary-value {
+  font-size: 14.5px;
+}
+
+.CancellationSuccess_font-white {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.CancellationSuccess_font-yellow {
+  color: #ffff4a;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.CancellationSuccess_summary-divider {
+  height: 1px;
+  background: #1d1d2b;
+}
+
+/* 2. Refund Timeline Stepper */
+.CancellationSuccess_timeline-stepper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.CancellationSuccess_timeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  min-height: 56px;
+}
+
+.CancellationSuccess_timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.CancellationSuccess_step-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.CancellationSuccess_active-circle {
+  background: #ffff4a;
+  color: #0b0b10;
+}
+
+.CancellationSuccess_inactive-circle {
+  background: #111119;
+  border: 2px solid #3d3d54;
+  box-sizing: border-box;
+}
+
+.CancellationSuccess_step-line {
+  width: 2px;
+  height: 38px;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.CancellationSuccess_active-line {
+  background: #ffff4a;
+}
+
+.CancellationSuccess_inactive-line {
+  background: #252538;
+}
+
+.CancellationSuccess_step-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1px;
+}
+
+.CancellationSuccess_step-title {
+  font-size: 14px;
+  margin: 0 0 3px 0;
+}
+
+.CancellationSuccess_font-active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.CancellationSuccess_font-inactive {
+  color: #656578;
+  font-weight: 500;
+}
+
+.CancellationSuccess_step-time {
+  font-size: 12px;
+  color: #78788a;
+}
+
+.CancellationSuccess_font-subtle {
+  color: #525266;
+}
+
+/* Action Button */
+.CancellationSuccess_btn-back-to-bookings {
+  width: 100%;
+  height: 50px;
+  background: #ffff4a;
+  color: #0b0b10;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(255, 255, 74, 0.18);
+}
+
+.CancellationSuccess_btn-back-to-bookings:hover {
+  background: #ffff66;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 74, 0.28);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 640px) {
+  .CancellationSuccess_cancellation-success-wrapper {
+    padding: 100px 16px 60px;
+  }
+
+  .CancellationSuccess_success-headline {
+    font-size: 24px;
+  }
+
+  .CancellationSuccess_success-card {
+    padding: 20px 22px;
+  }
+}
+

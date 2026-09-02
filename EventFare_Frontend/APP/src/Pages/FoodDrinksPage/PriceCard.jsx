@@ -1,7 +1,9 @@
 import { useContext, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { BookingContext } from "./FoodDrinksProvider.jsx";
 import { saveFoodFallback} from "./BookingData.js";
 export default function PriceCard({ onAddToCart, onSkip }) {
+  const navigate = useNavigate();
   const { bookingState, setBookingState } = useContext(BookingContext);
   const foodData = bookingState?.Fooddata || [];
   const foodCart = bookingState?.foodCart || [];
@@ -84,8 +86,8 @@ export default function PriceCard({ onAddToCart, onSkip }) {
         <div className="flex justify-between text-sm mb-3"><span className="text-gray-400">Convenience Fee</span><span>₹{convenienceFee.toFixed(2)}</span></div>
         <div className="flex justify-between border-t border-white/20 pt-3 font-semibold"><span>Total</span><span>₹{total.toFixed(2)}</span></div>
 
-        <button type="button" onClick={()=>saveFoodFallback(selectedFoods)} className="w-full mt-4 py-2.5 rounded-sm bg-yellow-300 text-black hover:bg-yellow-600 cursor-pointer text-sm font-semibold">Add to Cart</button>
-        <button type="button" onClick={onSkip=>saveFoodFallback({})} className="w-full mt-2 py-2 text-sm text-gray-400 border rounded-sm hover:text-white cursor-pointer">Skip</button>
+        <button type="button" onClick={() => { saveFoodFallback(selectedFoods); onAddToCart?.(selectedFoods); navigate("/payment"); }} className="w-full mt-4 py-2.5 rounded-sm bg-yellow-300 text-black hover:bg-yellow-600 cursor-pointer text-sm font-semibold">Add to Cart</button>
+        <button type="button" onClick={() => { saveFoodFallback([]); onSkip?.(); navigate("/payment"); }} className="w-full mt-2 py-2 text-sm text-gray-400 border rounded-sm hover:text-white cursor-pointer">Skip</button>
       </div>
     </div>
   );

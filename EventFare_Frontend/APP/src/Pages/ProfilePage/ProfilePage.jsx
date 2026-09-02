@@ -5,6 +5,8 @@ import ProfilePage_Sidebar from "./ProfilePage_Sidebar.jsx";
 import MyTickets from "./MyTickets.jsx";
 import SettingsPage from './Settings.jsx'
 import EFWallet from './EFWallet.jsx'
+import CancelRefund from "../CancelRefund/CancelRefund.jsx";
+import CancellationSuccess from "../CancellationSuccess/CancellationSuccess.jsx";
 
 
 function ReferAndEarn() {
@@ -26,7 +28,7 @@ export default function ProfilePage() {
         return <MyAccount />;
 
       case "MyTickets":
-        return <MyTickets />;
+        return <MyTickets setActivePage={setActivePage} />;
 
       case "EFWallet":
         return <EFWallet />;
@@ -39,6 +41,12 @@ export default function ProfilePage() {
 
       case "Settings":
         return <SettingsPage />;
+
+      case "CancelRefund":
+        return <CancelRefund embedded onConfirm={() => setActivePage("CancellationSuccess")} />;
+
+      case "CancellationSuccess":
+        return <CancellationSuccess embedded />;
 
       default:
         return <MyAccount />;

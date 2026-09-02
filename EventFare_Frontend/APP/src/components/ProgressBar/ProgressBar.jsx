@@ -1,15 +1,8 @@
-import { useEffect, useState } from "react";
-
 const ProgressBar = ({ currentPage }) => {
   const pages = ["Seats", "Food & Drinks", "Payment", "Tickets"];
 
   const currentIndex = pages.indexOf(currentPage);
-
-  const [maxReached, setMaxReached] = useState(currentIndex);
-
-  useEffect(() => {
-    setMaxReached((previous) => Math.max(previous, currentIndex));
-  }, [currentIndex]);
+  const maxReached = currentIndex;
 
   return (
     <div className="absolute left-[37vw] top-[24vh] w-[56vw]">

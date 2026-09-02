@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react";
 
-export default  function TicketCard({ ticket }){
+export default function TicketCard({ ticket, onViewDetails }) {
   return (
     <div className="w-[60vw] min-h-[14vh] bg-[#111116] border border-[#393941] rounded-[0.6vw] px-[1.6vw] py-[1.8vh] flex items-center">
 
@@ -56,7 +56,7 @@ export default  function TicketCard({ ticket }){
       <div className="ml-[1.3vw] flex-shrink-0">
 
         <button
-          onClick={() => console.log("View Details:", ticket)}
+          onClick={() => onViewDetails(ticket)}
           className="w-[6.5vw] h-[4vh] rounded-[0.4vw] border-[0.12vw] border-white text-white text-[0.75vw] font-medium hover:bg-white hover:text-black transition-all duration-200"
         >
           View Details
