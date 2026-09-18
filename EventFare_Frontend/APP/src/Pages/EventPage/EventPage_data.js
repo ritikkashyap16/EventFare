@@ -270,8 +270,16 @@ const DummyData = {
   ]
 };
 
+export const getEventPageData = (eventSlug) => ({
+  ...DummyData,
+  id: eventSlug,
+  eventName: eventSlug
+    ? eventSlug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ")
+    : DummyData.eventName,
+});
+
 const useEventPageDataFetcher = (
-  EventId,
+  eventSlug,
   setEventData,
   setLoading
 ) => {
@@ -299,9 +307,9 @@ const useEventPageDataFetcher = (
   //   fetchEventData();
   // }, [EventId, setEventData, setLoading]);
   useEffect(() => {
-    setEventData(DummyData);
+    setEventData(getEventPageData(eventSlug));
     setLoading(false);
-  }, [EventId, setEventData, setLoading]);
+  }, [eventSlug, setEventData, setLoading]);
 };
 
 export default useEventPageDataFetcher;

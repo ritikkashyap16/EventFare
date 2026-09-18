@@ -13,7 +13,7 @@ const MOVIES = [
     genre: "Adventure",
     language: "English",
     description: "A young Viking forms an unexpected friendship with a dragon and discovers that dragons may not be the enemies his people believe them to be.",
-    path: "/movies/how-to-train-your-dragon"
+    path: "/movie/how-to-train-your-dragon"
   },
   {
     id: 9,
@@ -29,7 +29,7 @@ const MOVIES = [
     genre: "Action",
     language: "English",
     description: "The Avengers assemble once again to reverse the destruction caused by Thanos and bring back everything they lost.",
-    path: "/movies/avengers-endgame"
+    path: "/movie/avengers-endgame"
   },
   {
     id: 11,
@@ -45,7 +45,7 @@ const MOVIES = [
     genre: "Action",
     language: "English",
     description: "The Avengers and their allies attempt to defeat Thanos before he can collect all the Infinity Stones.",
-    path: "/movies/avengers-infinity-war"
+    path: "/movie/avengers-infinity-war"
   },
   {
     id: 10,
@@ -61,7 +61,7 @@ const MOVIES = [
     genre: "Action",
     language: "English",
     description: "The Avengers face a powerful artificial intelligence that threatens to bring humanity to the edge of extinction.",
-    path: "/movies/avengers-age-of-ultron"
+    path: "/movie/avengers-age-of-ultron"
   },
   {
     id: 2,
@@ -77,7 +77,7 @@ const MOVIES = [
     genre: "Action",
     language: "English",
     description: "Earth's mightiest heroes must come together to stop an alien invasion and save the world.",
-    path: "/movies/the-avengers"
+    path: "/movie/the-avengers"
   },
   {
     id: 3,
@@ -93,7 +93,7 @@ const MOVIES = [
     genre: "Sci-Fi",
     language: "English",
     description: "A team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival.",
-    path: "/movies/interstellar"
+    path: "/movie/interstellar"
   },
   {
     id: 4,
@@ -109,7 +109,7 @@ const MOVIES = [
     genre: "Crime",
     language: "English",
     description: "Batman investigates a series of mysterious crimes while uncovering a deeper conspiracy within Gotham City.",
-    path: "/movies/the-batman"
+    path: "/movie/the-batman"
   }
 ];
 const CATEGORY_IMAGE = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80";
@@ -375,7 +375,7 @@ const HOME_PAGE_DATA = {
           eventTime: "10:00 AM",
           venue: "Bangalore International Centre",
           description: "Discover the latest developments in artificial intelligence, software and emerging technologies.",
-          path: "/events/ai-future-technology-summit",
+          path: "/event/ai-future-technology-summit",
           actions: {
             primary: "Read More",
             secondary: "Register"
@@ -395,7 +395,7 @@ const HOME_PAGE_DATA = {
           eventTime: "9:30 AM",
           venue: "Hyderabad Convention Centre",
           description: "A developer-focused conference featuring modern web development, cloud computing and AI.",
-          path: "/events/developer-conference-2026",
+          path: "/event/developer-conference-2026",
           actions: {
             primary: "Read More",
             secondary: "Register"
@@ -415,7 +415,7 @@ const HOME_PAGE_DATA = {
           eventTime: "11:00 AM",
           venue: "Chennai Trade Centre",
           description: "Meet startups, founders and technology innovators creating the next generation of products.",
-          path: "/events/startup-innovation-expo",
+          path: "/event/startup-innovation-expo",
           actions: {
             primary: "Read More",
             secondary: "Register"
@@ -435,7 +435,7 @@ const HOME_PAGE_DATA = {
           eventTime: "10:30 AM",
           venue: "Mumbai Exhibition Centre",
           description: "Explore cloud infrastructure, DevOps practices, automation and modern deployment strategies.",
-          path: "/events/cloud-devops-summit",
+          path: "/event/cloud-devops-summit",
           actions: {
             primary: "Read More",
             secondary: "Register"
@@ -546,7 +546,7 @@ const HOME_PAGE_DATA = {
           releaseDate: "2026-04-06",
           releaseText: "Releasing on Sun Apr 06",
           description: "A powerful historical action drama filled with courage, sacrifice and family values.",
-          path: "/movies/akaal",
+          path: "/movie/akaal",
           actions: {
             primary: "Read More",
             secondary: "Notify Me"
@@ -569,7 +569,7 @@ const HOME_PAGE_DATA = {
           releaseDate: "2026-04-06",
           releaseText: "Releasing on Sun Apr 06",
           description: "A mysterious man returns to the city and becomes involved in a dangerous mission.",
-          path: "/movies/bazooka",
+          path: "/movie/bazooka",
           actions: {
             primary: "Read More",
             secondary: "Notify Me"
@@ -592,7 +592,7 @@ const HOME_PAGE_DATA = {
           releaseDate: "2026-04-18",
           releaseText: "Releasing on Sat Apr 18",
           description: "An intimate musical experience bringing artists and audiences together.",
-          path: "/events/carvaan-live",
+          path: "/event/carvaan-live",
           actions: {
             primary: "Read More",
             secondary: "Notify Me"
@@ -615,7 +615,7 @@ const HOME_PAGE_DATA = {
           releaseDate: "2026-04-25",
           releaseText: "Releasing on Sat Apr 25",
           description: "A grand theatrical presentation inspired by the timeless story of Ramayana.",
-          path: "/events/humare-ram",
+          path: "/event/humare-ram",
           actions: {
             primary: "Read More",
             secondary: "Notify Me"
@@ -638,7 +638,7 @@ const HOME_PAGE_DATA = {
           releaseDate: "2026-05-02",
           releaseText: "Releasing on Sat May 02",
           description: "A fun-filled live comedy and poetry experience for audiences of all ages.",
-          path: "/events/main-shayar-toh-nahi",
+          path: "/event/main-shayar-toh-nahi",
           actions: {
             primary: "Read More",
             secondary: "Notify Me"
@@ -711,7 +711,7 @@ const HOME_PAGE_DATA = {
         subtitle: "Spine-Chilling Classics",
         badge: "SPECIAL EVENT",
         imageUrl: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1600",
-        path: "/events/horror-film-festival",
+        path: "/event/horror-film-festival",
         description: "Experience spine-chilling classics, terrifying stories, and unforgettable horror screenings.",
         buttonText: "Learn More"
       },
@@ -721,7 +721,7 @@ const HOME_PAGE_DATA = {
         subtitle: "Timeless Movies",
         badge: "FESTIVAL",
         imageUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600",
-        path: "/events/classic-cinema-festival",
+        path: "/event/classic-cinema-festival",
         description: "Rediscover timeless cinematic masterpieces and legendary films on the big screen.",
         buttonText: "Learn More"
       },
@@ -731,7 +731,7 @@ const HOME_PAGE_DATA = {
         subtitle: "Cinema Without Borders",
         badge: "SPECIAL SCREENING",
         imageUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600",
-        path: "/events/international-film-week",
+        path: "/event/international-film-week",
         description: "Explore extraordinary movies from around the world during our international film week.",
         buttonText: "Learn More"
       }
@@ -751,7 +751,7 @@ const HOME_PAGE_DATA = {
     ],
     action: {
       label: "Explore All",
-      path: "/events"
+      path: "/event"
     },
     featuredItems: [
       {
@@ -762,7 +762,7 @@ const HOME_PAGE_DATA = {
         subtitle: "Stand-up Comedy",
         countText: "+100 events",
         imageUrl: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=1000",
-        path: "/events/stand-up-comedy"
+        path: "/event/stand-up-comedy"
       },
       {
         id: 702,
@@ -772,7 +772,7 @@ const HOME_PAGE_DATA = {
         subtitle: "Live Music",
         countText: "+200 events",
         imageUrl: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1000",
-        path: "/events/live-concert"
+        path: "/event/live-concert"
       },
       {
         id: 703,
@@ -782,7 +782,7 @@ const HOME_PAGE_DATA = {
         subtitle: "Sports",
         countText: "+500 events",
         imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1000",
-        path: "/events/live-cricket"
+        path: "/event/live-cricket"
       }
     ],
     categoryNavigation: [
@@ -842,7 +842,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Stand-up Comedy",
             countText: "+100 events",
             imageUrl: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=1000",
-            path: "/events/samay-raina"
+            path: "/event/samay-raina"
           },
           {
             id: 712,
@@ -850,7 +850,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Live Concert",
             countText: "+200 events",
             imageUrl: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1000",
-            path: "/events/divine-concert"
+            path: "/event/divine-concert"
           },
           {
             id: 713,
@@ -858,7 +858,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Live Music",
             countText: "+150 events",
             imageUrl: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1000",
-            path: "/events/sing-with-kishore"
+            path: "/event/sing-with-kishore"
           },
           {
             id: 714,
@@ -866,7 +866,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Live Comedy",
             countText: "+120 events",
             imageUrl: "https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=1000",
-            path: "/events/main-shayar-toh-nahi"
+            path: "/event/main-shayar-toh-nahi"
           }
         ]
       },
@@ -879,7 +879,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Comedy Show",
             countText: "+100 events",
             imageUrl: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=1000",
-            path: "/events/stand-up-special"
+            path: "/event/stand-up-special"
           },
           {
             id: 722,
@@ -887,7 +887,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Live Comedy",
             countText: "+150 events",
             imageUrl: "https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=1000",
-            path: "/events/comedy-night"
+            path: "/event/comedy-night"
           },
           {
             id: 723,
@@ -895,7 +895,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Open Mic",
             countText: "+80 events",
             imageUrl: "https://images.unsplash.com/photo-1503095396549-807759245b35?w=1000",
-            path: "/events/open-mic-night"
+            path: "/event/open-mic-night"
           },
           {
             id: 724,
@@ -903,7 +903,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Comedy Festival",
             countText: "+250 events",
             imageUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000",
-            path: "/events/comedy-festival"
+            path: "/event/comedy-festival"
           }
         ]
       },
@@ -916,7 +916,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Artificial Intelligence",
             countText: "+100 events",
             imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1000",
-            path: "/events/ai-summit"
+            path: "/event/ai-summit"
           },
           {
             id: 732,
@@ -924,7 +924,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Technology",
             countText: "+200 events",
             imageUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000",
-            path: "/events/developer-conference"
+            path: "/event/developer-conference"
           },
           {
             id: 733,
@@ -932,7 +932,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Innovation",
             countText: "+300 events",
             imageUrl: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1000",
-            path: "/events/startup-expo"
+            path: "/event/startup-expo"
           },
           {
             id: 734,
@@ -940,7 +940,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Cloud & DevOps",
             countText: "+150 events",
             imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000",
-            path: "/events/cloud-summit"
+            path: "/event/cloud-summit"
           }
         ]
       },
@@ -990,7 +990,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Cricket",
             countText: "+500 events",
             imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1000",
-            path: "/events/live-cricket"
+            path: "/event/live-cricket"
           },
           {
             id: 752,
@@ -998,7 +998,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Football",
             countText: "+300 events",
             imageUrl: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1000",
-            path: "/events/football-live"
+            path: "/event/football-live"
           },
           {
             id: 753,
@@ -1006,7 +1006,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Basketball",
             countText: "+150 events",
             imageUrl: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1000",
-            path: "/events/basketball-live"
+            path: "/event/basketball-live"
           }
         ]
       },
@@ -1019,7 +1019,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Drama",
             countText: "+100 events",
             imageUrl: "https://images.unsplash.com/photo-1503095396549-807759245b35?w=1000",
-            path: "/events/live-drama"
+            path: "/event/live-drama"
           },
           {
             id: 762,
@@ -1027,7 +1027,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Musical",
             countText: "+120 events",
             imageUrl: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1000",
-            path: "/events/musical-night"
+            path: "/event/musical-night"
           },
           {
             id: 763,
@@ -1035,7 +1035,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Classics",
             countText: "+80 events",
             imageUrl: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1000",
-            path: "/events/stage-classics"
+            path: "/event/stage-classics"
           }
         ]
       },
@@ -1048,7 +1048,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Photography",
             countText: "+50 events",
             imageUrl: "https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?w=1000",
-            path: "/events/photography-workshop"
+            path: "/event/photography-workshop"
           },
           {
             id: 772,
@@ -1056,7 +1056,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Design",
             countText: "+70 events",
             imageUrl: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1000",
-            path: "/events/design-workshop"
+            path: "/event/design-workshop"
           },
           {
             id: 773,
@@ -1064,7 +1064,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Programming",
             countText: "+90 events",
             imageUrl: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1000",
-            path: "/events/coding-workshop"
+            path: "/event/coding-workshop"
           }
         ]
       },
@@ -1077,7 +1077,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Modern Art",
             countText: "+80 events",
             imageUrl: "https://images.unsplash.com/photo-1549490349-8643362247b5?w=1000",
-            path: "/events/modern-art-expo"
+            path: "/event/modern-art-expo"
           },
           {
             id: 782,
@@ -1085,7 +1085,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Exhibition",
             countText: "+100 events",
             imageUrl: "https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=1000",
-            path: "/events/art-exhibition"
+            path: "/event/art-exhibition"
           },
           {
             id: 783,
@@ -1093,7 +1093,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Creative Arts",
             countText: "+60 events",
             imageUrl: "https://images.unsplash.com/photo-1561839561-b13bcfe95249?w=1000",
-            path: "/events/creative-showcase"
+            path: "/event/creative-showcase"
           }
         ]
       },
@@ -1106,7 +1106,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Music Events",
             countText: "+500 events",
             imageUrl: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1000",
-            path: "/events/music"
+            path: "/event/music"
           },
           {
             id: 792,
@@ -1114,7 +1114,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Comedy Events",
             countText: "+300 events",
             imageUrl: "https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=1000",
-            path: "/events/comedy"
+            path: "/event/comedy"
           },
           {
             id: 793,
@@ -1122,7 +1122,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Sports Events",
             countText: "+700 events",
             imageUrl: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=1000",
-            path: "/events/sports"
+            path: "/event/sports"
           },
           {
             id: 794,
@@ -1130,7 +1130,7 @@ const HOME_PAGE_DATA = {
             subtitle: "Tech Events",
             countText: "+400 events",
             imageUrl: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1000",
-            path: "/events/technology"
+            path: "/event/technology"
           }
         ]
       }

@@ -1,15 +1,21 @@
 import { useContext, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { SeatBookingContext } from "./SeatBookingProvider.jsx";
 import PricesCard from "./Prices.jsx";
 import SmallSeatCard from "./SeatCapacityNormalCard.jsx";
 import LargeSeatCard from "./MaxSeatsLayout.jsx";
 import { addSeatSelectionCartItem } from "./useLocalStorageManager.js";
 import { submitSeatBooking } from "./useSeatBookingApi.js";
+import { recordBookingTransition, saveBookingFallback } from "../FoodDrinksPage/BookingData.js";
 
 const Seats = () => {
-  const { bookingData } = useContext(SeatBookingContext);
+  const { bookingData, EventId, selectedShow } = useContext(SeatBookingContext);
   const navigate = useNavigate();
+  const { movieSlug, eventSlug } = useParams();
+  const routeSlug = movieSlug ?? eventSlug;
+  const contextSlug = EventId && EventId !== "undefined" ? EventId : null;
+  const contentSlug = routeSlug && routeSlug !== "undefined" ? routeSlug : contextSlug;
+  const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
 
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [isLargeView, setIsLargeView] = useState(false);
@@ -66,10 +72,20 @@ const Seats = () => {
     const cartItem = {
       eventId: bookingData.id,
       eventName: bookingData.name,
+      name: bookingData.name,
+      image: bookingData.poster1,
+      poster2: bookingData.poster2,
+      duration: bookingData.duration,
+      ageRating: bookingData.ageRating,
+      normalRating: bookingData.normalRating,
+      imdbRating: bookingData.imdbRating,
+      event_venue_name: bookingData.event_venue_name,
+      event_venue_location_address: bookingData.event_venue_location_address,
+      ticketPrices: bookingData.ticketPrices,
       selectedSeats,
 
-      selectedDate:
-        bookingData.availableDates?.[0] || null,
+      selectedDate: selectedShow?.date?.dateISO || bookingData.date || null,
+      selectedTime: selectedShow?.time || bookingData.time || null,
 
       ticketCounts: {
         adult: data.adult,
@@ -83,14 +99,25 @@ const Seats = () => {
     };
 
     addSeatSelectionCartItem(cartItem);
+    saveBookingFallback(cartItem);
 
     const bookingPayload = {
       eventId: bookingData.id,
       eventName: bookingData.name,
+      name: bookingData.name,
+      image: bookingData.poster1,
+      poster2: bookingData.poster2,
+      duration: bookingData.duration,
+      ageRating: bookingData.ageRating,
+      normalRating: bookingData.normalRating,
+      imdbRating: bookingData.imdbRating,
+      event_venue_name: bookingData.event_venue_name,
+      event_venue_location_address: bookingData.event_venue_location_address,
+      ticketPrices: bookingData.ticketPrices,
       selectedSeats,
 
-      selectedDate:
-        bookingData.availableDates?.[0] || null,
+      selectedDate: selectedShow?.date?.dateISO || bookingData.date || null,
+      selectedTime: selectedShow?.time || bookingData.time || null,
 
       ticketCounts: {
         adult: data.adult,
@@ -102,21 +129,15 @@ const Seats = () => {
       totalAmount: data.totalAmount,
     };
 
-    const result = await submitSeatBooking(bookingPayload);
+    recordBookingTransition("seat-selection", bookingPayload);
+    void submitSeatBooking(bookingPayload);
 
-    if (result.success) {
-      console.info(
-        "Seat booking submission succeeded",
-        result.data
-      );
-    } else {
-      console.warn(
-        "Seat booking submission failed, saved locally",
-        result.fallbackData
-      );
+    const seatSlug = selectedSeats.length > 0 ? selectedSeats.join("-").toLowerCase() : "none";
+    if (!contentSlug) {
+      navigate("/home");
+      return;
     }
-
-    navigate("/food-drinks");
+    navigate(`${contentPath}/seat/${seatSlug}/food-and-drinks`);
   };
 
   /* =====================================================

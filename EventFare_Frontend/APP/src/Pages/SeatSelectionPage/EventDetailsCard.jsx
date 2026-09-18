@@ -1,10 +1,10 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { SeatBookingContext } from "./SeatBookingProvider.jsx";
 import { Star } from "lucide-react";
 const MovieLeftCard = () => {
-  const { bookingData } = useContext(SeatBookingContext);
-  const [selectedDate, setSelectedDate] = useState(bookingData?.availableDates?.[0]);
-  const [selectedTime, setSelectedTime] = useState(null);
+  const { bookingData, selectedShow } = useContext(SeatBookingContext);
+  const selectedDate = selectedShow?.date || bookingData?.availableDates?.find((item) => item.dateISO === bookingData.selectedDate) || bookingData?.availableDates?.[0];
+  const selectedTime = selectedShow?.time || bookingData?.selectedTime || bookingData?.time;
 
   if (!bookingData) return null;
 
@@ -76,9 +76,10 @@ const MovieLeftCard = () => {
                   <span className="text-gray-400 text-sm">{day}</span>
 
                   <button
+                    type="button"
+                    disabled
                     onClick={() => {
-                      setSelectedDate(item);
-                      setSelectedTime(null);
+                      return null;
                     }}
                     className={`mt-2 w-[55px] h-[45px] rounded-xl border ${active ? "bg-blue-600 border-blue-600" : "border-white/30"}`}
                   >
@@ -101,7 +102,8 @@ const MovieLeftCard = () => {
               return (
                 <button
                   key={time}
-                  onClick={() => setSelectedTime(time)}
+                  type="button"
+                  disabled
                   className={`h-[42px] rounded-xl border text-sm ${active ? "bg-blue-600 border-blue-600" : "border-white/30"}`}
                 >
                   {time}

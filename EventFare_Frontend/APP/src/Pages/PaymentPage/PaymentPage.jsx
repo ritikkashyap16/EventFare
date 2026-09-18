@@ -1,14 +1,25 @@
-﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+﻿import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import "./PaymentPage.css";
 
 import Navbar from "../../components/Navbar/Navbar";
 import ProgressSteps from "../../components/ProgressBar/ProgressBar";
 import PaymentMethods from "../../components/PaymentMethods/PaymentMethods";
 import Footer from "../../components/Footer/Footer";
+import { getPaymentPageData } from "./PaymentPage_data";
+import { recordBookingTransition } from "../FoodDrinksPage/BookingData.js";
 
 function PaymentPage() {
   const navigate = useNavigate();
+  const { movieSlug, eventSlug, seatSlug } = useParams();
+  const contentSlug = movieSlug ?? eventSlug;
+  const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
+  const [pageData, setPageData] = useState(() => getPaymentPageData(movieSlug, eventSlug, seatSlug));
+  const { booking, foodItems } = pageData;
+
+  useEffect(() => {
+    setPageData(getPaymentPageData(movieSlug, eventSlug, seatSlug));
+  }, [movieSlug, eventSlug, seatSlug]);
   const [redeemedCoins, setRedeemedCoins] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState("emi"); // Open EMI by default matching reference image
   const [selectedEmiPlan, setSelectedEmiPlan] = useState({
@@ -28,18 +39,22 @@ function PaymentPage() {
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [activePaymentLabel, setActivePaymentLabel] = useState("");
 
-  // Base constants matching screenshot exactly:
-  const baseTicketAdult = 3185;
-  const baseTicketSenior = 1415;
-  const baseTicketChild = 1037;
-  const subtotalTickets = baseTicketAdult + baseTicketSenior + baseTicketChild; // 5637
+  const ticketCounts = booking.ticketCounts || {};
+  const ticketPrices = booking.ticketPrices || { adult: 0, senior: 0, child: 0 };
+  const baseTicketAdult = ticketCounts.adult * ticketPrices.adult;
+  const baseTicketSenior = ticketCounts.senior * ticketPrices.senior;
+  const baseTicketChild = ticketCounts.child * ticketPrices.child;
+  const subtotalTickets = baseTicketAdult + baseTicketSenior + baseTicketChild;
 
-  const foodDrinks = 1499;
-  const convenienceFee = 221;
-  const taxes = 166;
-  const subtotalExtras = foodDrinks + convenienceFee + taxes; // 1887
+  const foodDrinks = foodItems.reduce((total, item) => {
+    const price = Number.parseFloat(String(item.price).replace(/[^0-9.]/g, "")) || 0;
+    return total + price * (item.count || item.quantity || 0);
+  }, 0);
+  const convenienceFee = booking.convenienceFee ?? (foodItems.length > 0 ? 20 : 0);
+  const taxes = booking.taxes ?? Math.round((subtotalTickets + foodDrinks) * 0.1);
+  const subtotalExtras = foodDrinks + convenienceFee + taxes;
 
-  const baseTotal = subtotalTickets + subtotalExtras; // 7524
+  const baseTotal = subtotalTickets + subtotalExtras;
 
   const coinDiscount = redeemedCoins ? 199 : 0;
 
@@ -92,6 +107,20 @@ function PaymentPage() {
     }, 2200);
   };
 
+  const handleViewTicket = () => {
+    recordBookingTransition("payment", {
+      ...booking,
+      foodItems,
+      ticketSubtotal: subtotalTickets,
+      foodSubtotal: foodDrinks,
+      convenienceFee,
+      taxes,
+      total: finalTotal,
+      paymentMethod: activePaymentLabel,
+    });
+    navigate(`${contentPath}/seat/${seatSlug}/food-and-drinks/payment/ticket`);
+  };
+
   return (
     <div className="PaymentPage_payment-page PaymentPage_all PaymentPage_div">
       <div className="PaymentPage_page-background PaymentPage_all PaymentPage_div"></div>
@@ -122,21 +151,21 @@ function PaymentPage() {
           <h4 className="PaymentPage_all PaymentPage_h4">TICKETS</h4>
 
           <div className="PaymentPage_summary-row PaymentPage_all PaymentPage_div">
-            <span className="PaymentPage_all PaymentPage_span">Adult × 2</span>
-            <span className="PaymentPage_all PaymentPage_span">₹3,185</span>
+            <span className="PaymentPage_all PaymentPage_span">Adult × {ticketCounts.adult || 0}</span>
+            <span className="PaymentPage_all PaymentPage_span">₹{baseTicketAdult.toLocaleString()}</span>
           </div>
 
           <div className="PaymentPage_summary-row PaymentPage_all PaymentPage_div">
-            <span className="PaymentPage_all PaymentPage_span">Senior × 1</span>
-            <span className="PaymentPage_all PaymentPage_span">₹1,415</span>
+            <span className="PaymentPage_all PaymentPage_span">Senior × {ticketCounts.senior || 0}</span>
+            <span className="PaymentPage_all PaymentPage_span">₹{baseTicketSenior.toLocaleString()}</span>
           </div>
 
           <div className="PaymentPage_summary-row PaymentPage_all PaymentPage_div">
-            <span className="PaymentPage_all PaymentPage_span">Child × 1</span>
-            <span className="PaymentPage_all PaymentPage_span">₹1,037</span>
+            <span className="PaymentPage_all PaymentPage_span">Child × {ticketCounts.child || 0}</span>
+            <span className="PaymentPage_all PaymentPage_span">₹{baseTicketChild.toLocaleString()}</span>
           </div>
 
-          <p className="PaymentPage_seats PaymentPage_all PaymentPage_p">Seats B6, B7, B8, B9</p>
+          <p className="PaymentPage_seats PaymentPage_all PaymentPage_p">Seats {booking.selectedSeats?.join(", ") || "None"}</p>
 
           <div className="PaymentPage_divider PaymentPage_all PaymentPage_div"></div>
 
@@ -144,17 +173,17 @@ function PaymentPage() {
 
           <div className="PaymentPage_summary-row PaymentPage_all PaymentPage_div">
             <span className="PaymentPage_all PaymentPage_span">Food & Drinks</span>
-            <span className="PaymentPage_all PaymentPage_span">₹1,499</span>
+            <span className="PaymentPage_all PaymentPage_span">₹{foodDrinks.toLocaleString()}</span>
           </div>
 
           <div className="PaymentPage_summary-row PaymentPage_all PaymentPage_div">
             <span className="PaymentPage_all PaymentPage_span">Convenience Fee</span>
-            <span className="PaymentPage_all PaymentPage_span">₹221</span>
+            <span className="PaymentPage_all PaymentPage_span">₹{convenienceFee.toLocaleString()}</span>
           </div>
 
           <div className="PaymentPage_summary-row PaymentPage_all PaymentPage_div">
             <span className="PaymentPage_all PaymentPage_span">Taxes</span>
-            <span className="PaymentPage_all PaymentPage_span">₹166</span>
+            <span className="PaymentPage_all PaymentPage_span">₹{taxes.toLocaleString()}</span>
           </div>
 
           {redeemedCoins && (
@@ -241,10 +270,10 @@ function PaymentPage() {
               <div className="PaymentPage_all PaymentPage_div"><span className="PaymentPage_all PaymentPage_span">Total Paid:</span> <strong className="PaymentPage_all PaymentPage_strong">₹{finalTotal.toLocaleString()}</strong></div>
               <div className="PaymentPage_all PaymentPage_div"><span className="PaymentPage_all PaymentPage_span">Payment Method:</span> <strong className="PaymentPage_all PaymentPage_strong">{activePaymentLabel}</strong></div>
               <div className="PaymentPage_all PaymentPage_div"><span className="PaymentPage_all PaymentPage_span">Booking ID:</span> <strong className="PaymentPage_all PaymentPage_strong">EVF-982415</strong></div>
-              <div className="PaymentPage_all PaymentPage_div"><span className="PaymentPage_all PaymentPage_span">Seats:</span> <strong className="PaymentPage_all PaymentPage_strong">B6, B7, B8, B9</strong></div>
+              <div className="PaymentPage_all PaymentPage_div"><span className="PaymentPage_all PaymentPage_span">Seats:</span> <strong className="PaymentPage_all PaymentPage_strong">{booking.selectedSeats?.join(", ") || "None"}</strong></div>
             </div>
 
-            <button className="PaymentPage_done-btn PaymentPage_all PaymentPage_button" onClick={() => navigate("/ticket-success")}>
+            <button className="PaymentPage_done-btn PaymentPage_all PaymentPage_button" onClick={handleViewTicket}>
               Close & View Ticket
             </button>
           </div>

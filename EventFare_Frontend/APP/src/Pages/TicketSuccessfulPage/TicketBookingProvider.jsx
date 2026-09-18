@@ -1,7 +1,8 @@
 import { createContext, useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 import {
-  getFoodItems,
+  getTicketSuccessfulPageData,
 } from "./TicketSuccessfulPage_data.js";
 
 export const BookingContext = createContext(null);
@@ -9,10 +10,11 @@ export const BookingContext = createContext(null);
 const BookingPage = ({ children }) => {
 
   const [bookingState, setBookingState] = useState({});
+  const { movieSlug, eventSlug } = useParams();
 
   useEffect(() => {
-    getFoodItems(null, setBookingState);
-  }, []);
+    setBookingState(getTicketSuccessfulPageData(movieSlug, eventSlug));
+  }, [movieSlug, eventSlug]);
 
   return (
     <BookingContext.Provider

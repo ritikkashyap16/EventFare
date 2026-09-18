@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect } from "react";
 import SeatSelectionPagebg from '../../assets/SeatSelectionPagebg.png' 
 import Poster from '../../assets/Dummyposter2.jpg' 
+import { getEventPageData } from "../EventPage/EventPage_data.js";
+import { getShowSelection } from "../FoodDrinksPage/BookingData.js";
 
 const DummyData = {
   id: "evt-001",
@@ -248,6 +250,36 @@ seats: [
   ]
 };
 
+export const getSeatSelectionPageData = (contentSlug) => {
+  const eventData = getEventPageData(contentSlug);
+  const showSelection = getShowSelection(contentSlug) || {};
+
+  return {
+    ...DummyData,
+    id: eventData.id,
+    name: eventData.eventName,
+    poster1: eventData.bannerImages?.[0] || DummyData.poster1,
+    poster2: eventData.bannerImages?.[1] || DummyData.poster2,
+    duration: eventData.duration,
+    ageRating: eventData.ageLimit,
+    normalRating: {
+      average: eventData.rating?.average,
+      totalRatings: eventData.rating?.totalRatings,
+    },
+    event_venue_name: showSelection.event_venue_name || eventData.venue?.name || DummyData.event_venue_name,
+    event_venue_location_address: showSelection.event_venue_location_address || eventData.venue?.address || DummyData.event_venue_location_address,
+    date: showSelection.selectedDate || eventData.date,
+    selectedDate: showSelection.selectedDate || eventData.date,
+    time: showSelection.selectedTime || eventData.time,
+    selectedTime: showSelection.selectedTime || eventData.time,
+    imdbRating: showSelection.imdbRating || eventData.rating?.average,
+    availableDates: DummyData.availableDates.map((availableDate) => ({
+      ...availableDate,
+      showtimes: showSelection.showtimes || availableDate.showtimes,
+    })),
+  };
+};
+
 const useSeatBookingDataFetcher = (
   EventId,
   setBookingData,
@@ -281,7 +313,7 @@ const useSeatBookingDataFetcher = (
 
   // ========================= Dummy Data =========================
   useEffect(() => {
-    setBookingData(DummyData);
+    setBookingData(getSeatSelectionPageData(EventId));
     setLoading(false);
   }, [EventId, setBookingData, setLoading]);
 };

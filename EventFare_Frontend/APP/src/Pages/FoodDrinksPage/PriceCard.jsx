@@ -1,9 +1,12 @@
 import { useContext, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { BookingContext } from "./FoodDrinksProvider.jsx";
-import { saveFoodFallback} from "./BookingData.js";
+import { recordBookingTransition, saveFoodFallback} from "./BookingData.js";
 export default function PriceCard({ onAddToCart, onSkip }) {
   const navigate = useNavigate();
+  const { movieSlug, eventSlug, seatSlug } = useParams();
+  const contentSlug = movieSlug ?? eventSlug;
+  const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
   const { bookingState, setBookingState } = useContext(BookingContext);
   const foodData = bookingState?.Fooddata || [];
   const foodCart = bookingState?.foodCart || [];
@@ -49,6 +52,31 @@ export default function PriceCard({ onAddToCart, onSkip }) {
   const convenienceFee = selectedFoods.length > 0 ? 20 : 0;
   const total = subtotal + tax + convenienceFee;
 
+  const continueToPayment = (foods) => {
+    const foodSubtotal = foods.reduce((totalValue, item) => {
+      const price = typeof item.price === "string"
+        ? parseFloat(item.price.replace(/[^0-9.]/g, ""))
+        : parseFloat(item.price);
+      return totalValue + price * item.count;
+    }, 0);
+    const foodTax = foodSubtotal * 0.1;
+    const foodConvenienceFee = foods.length > 0 ? 20 : 0;
+
+    const bookingPayload = {
+      ...bookingState?.bookingData,
+      selectedSeats: bookingState?.bookingData?.selectedSeats || [],
+      foodItems: foods,
+      foodSubtotal,
+      foodTax,
+      foodConvenienceFee,
+      foodTotal: foodSubtotal + foodTax + foodConvenienceFee,
+    };
+
+    recordBookingTransition("food-and-drinks", bookingPayload);
+    saveFoodFallback(foods, contentSlug);
+    navigate(`${contentPath}/seat/${seatSlug}/food-and-drinks/payment`);
+  };
+
   return (
     <div className="w-[20vw] h-full p-4 flex flex-col ml-[-4vw]">
       <h2 className="text-lg font-semibold mb-3">Selected Snacks</h2>
@@ -86,8 +114,8 @@ export default function PriceCard({ onAddToCart, onSkip }) {
         <div className="flex justify-between text-sm mb-3"><span className="text-gray-400">Convenience Fee</span><span>₹{convenienceFee.toFixed(2)}</span></div>
         <div className="flex justify-between border-t border-white/20 pt-3 font-semibold"><span>Total</span><span>₹{total.toFixed(2)}</span></div>
 
-        <button type="button" onClick={() => { saveFoodFallback(selectedFoods); onAddToCart?.(selectedFoods); navigate("/payment"); }} className="w-full mt-4 py-2.5 rounded-sm bg-yellow-300 text-black hover:bg-yellow-600 cursor-pointer text-sm font-semibold">Add to Cart</button>
-        <button type="button" onClick={() => { saveFoodFallback([]); onSkip?.(); navigate("/payment"); }} className="w-full mt-2 py-2 text-sm text-gray-400 border rounded-sm hover:text-white cursor-pointer">Skip</button>
+        <button type="button" onClick={() => { onAddToCart?.(selectedFoods); continueToPayment(selectedFoods); }} className="w-full mt-4 py-2.5 rounded-sm bg-yellow-300 text-black hover:bg-yellow-600 cursor-pointer text-sm font-semibold">Add to Cart</button>
+        <button type="button" onClick={() => { onSkip?.(); continueToPayment([]); }} className="w-full mt-2 py-2 text-sm text-gray-400 border rounded-sm hover:text-white cursor-pointer">Skip</button>
       </div>
     </div>
   );

@@ -26,7 +26,7 @@ export default function HeroSection() {
         <div className="w-[87%] mx-auto">
 
           {/* Event Name */}
-          <h1 className="text-[4.5vh] font-semibold text-white mb-[-10%] font-manrope">
+          <h1 className="text-[5.5vh] font-semibold text-white mb-[-10%] font-manrope">
             {eventData.eventName}
           </h1>
 

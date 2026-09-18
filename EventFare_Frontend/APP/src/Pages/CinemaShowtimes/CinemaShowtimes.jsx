@@ -1,8 +1,10 @@
 ﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import "./CinemaShowtimes.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import { recordBookingTransition, saveShowSelection } from "../FoodDrinksPage/BookingData.js";
+import { getCinemaShowtimesPageData } from "./CinemaShowtimes_data.js";
 
 // SVG Icons
 const StarIcon = () => (
@@ -127,11 +129,49 @@ const COMING_SOON_MOVIES = [
 
 export default function CinemaShowtimes() {
   const navigate = useNavigate();
+  const { movieSlug, eventSlug } = useParams();
+  const pageData = getCinemaShowtimesPageData(movieSlug, eventSlug);
+  const contentSlug = movieSlug ?? eventSlug ?? "f1-the-movie";
+  const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
   const [selectedDate, setSelectedDate] = useState("today");
   const [selectedFormatFilter, setSelectedFormatFilter] = useState("all");
+  const [selectedCinema, setSelectedCinema] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [selectedLocation, setSelectedLocation] = useState("Mumbai");
 
-  const handleContinueBooking = () => {
-    navigate("/ticketbooking");
+  const handleContinueBooking = (cinema, time) => {
+    const selectedCinemaData = cinema || pageData.cinemas.find((item) => item.name === selectedCinema) || pageData.cinemas[0];
+    const selectedDateData = pageData.dates.find((item) => item.key === selectedDate) || pageData.dates[0];
+    const chosenTime = time || selectedTime || selectedCinemaData.times[0];
+
+    const showSelection = {
+      contentSlug,
+      eventId: pageData.id,
+      eventName: pageData.eventName,
+      name: pageData.eventName,
+      duration: pageData.duration,
+      ageRating: pageData.ageLimit,
+      normalRating: {
+        average: pageData.rating?.average,
+        totalRatings: pageData.rating?.totalRatings,
+      },
+      imdbRating: pageData.rating?.average,
+      selectedDate: selectedDateData.value,
+      date: selectedDateData.value,
+      selectedTime: chosenTime,
+      time: chosenTime,
+      showtimes: selectedCinemaData.times,
+      event_venue_name: selectedCinemaData.name,
+      event_venue_location_address: selectedCinemaData.address,
+      cinema: selectedCinemaData.name,
+      format: selectedCinemaData.format,
+      location: selectedLocation,
+    };
+
+    recordBookingTransition("showtimes", showSelection);
+    saveShowSelection(showSelection);
+
+    navigate(`${contentPath}/seat/select`);
   };
 
   return (
@@ -143,33 +183,30 @@ export default function CinemaShowtimes() {
       ========================================== */}
       <section className="CinemaShowtimes_movie-hero-section CinemaShowtimes_all CinemaShowtimes_section">
         <div className="CinemaShowtimes_backdrop-image-container CinemaShowtimes_all CinemaShowtimes_div">
-          <img src={F1_BACKDROP} alt="F1 Movie Backdrop" className="CinemaShowtimes_backdrop-img CinemaShowtimes_all CinemaShowtimes_img" />
+            <img src={pageData.bannerImages?.[0] || F1_BACKDROP} alt={`${pageData.eventName} backdrop`} className="CinemaShowtimes_backdrop-img CinemaShowtimes_all CinemaShowtimes_img" />
           <div className="CinemaShowtimes_backdrop-gradient-overlay CinemaShowtimes_all CinemaShowtimes_div"></div>
         </div>
 
         <div className="CinemaShowtimes_movie-hero-content-wrapper CinemaShowtimes_all CinemaShowtimes_div">
           <div className="CinemaShowtimes_movie-poster-card CinemaShowtimes_all CinemaShowtimes_div">
-            <img src={F1_POSTER} alt="F1 The Movie Poster" className="CinemaShowtimes_poster-img CinemaShowtimes_all CinemaShowtimes_img" />
+            <img src={pageData.bannerImages?.[1] || F1_POSTER} alt={`${pageData.eventName} poster`} className="CinemaShowtimes_poster-img CinemaShowtimes_all CinemaShowtimes_img" />
           </div>
 
           <div className="CinemaShowtimes_movie-hero-info CinemaShowtimes_all CinemaShowtimes_div">
-            <h1 className="CinemaShowtimes_movie-hero-title CinemaShowtimes_all CinemaShowtimes_h1">F1 The Movie</h1>
+            <h1 className="CinemaShowtimes_movie-hero-title CinemaShowtimes_all CinemaShowtimes_h1">{pageData.eventName}</h1>
 
             <div className="CinemaShowtimes_movie-meta-pills CinemaShowtimes_all CinemaShowtimes_div">
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">2h 35m</span>
+              <span className="CinemaShowtimes_all CinemaShowtimes_span">{pageData.duration}</span>
               <span className="CinemaShowtimes_meta-divider CinemaShowtimes_all CinemaShowtimes_span">|</span>
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">PG</span>
+              <span className="CinemaShowtimes_all CinemaShowtimes_span">{pageData.ageLimit}</span>
               <span className="CinemaShowtimes_meta-divider CinemaShowtimes_all CinemaShowtimes_span">|</span>
               <span className="CinemaShowtimes_rating-pill CinemaShowtimes_all CinemaShowtimes_span">
-                <StarIcon /> 7.9
+                <StarIcon /> {pageData.rating?.average}
               </span>
             </div>
 
             <p className="CinemaShowtimes_movie-synopsis-text CinemaShowtimes_all CinemaShowtimes_p">
-              Dubbed "the greatest that never was," Sonny Hayes (Brad Pitt) was FORMULA 1's most
-              promising phenomenon until a sudden accident on the track nearly ended his career.
-              Thirty years later, he is a formula 1 driver-for-hire when he's approached by his
-              former teammate Ruben Cervantes (Javier Bardem), owner of a struggling F...
+              {pageData.description}
               <button className="CinemaShowtimes_btn-more-details CinemaShowtimes_all CinemaShowtimes_button">More Details</button>
             </p>
 
@@ -191,67 +228,76 @@ export default function CinemaShowtimes() {
             <span className="CinemaShowtimes_all CinemaShowtimes_span">Filters</span>
           </button>
 
-          <button className="CinemaShowtimes_nav-arrow-btn CinemaShowtimes_all CinemaShowtimes_button">&lt;</button>
+          <button
+            className="CinemaShowtimes_nav-arrow-btn CinemaShowtimes_all CinemaShowtimes_button"
+            onClick={() => setSelectedDate(pageData.dates[Math.max(0, pageData.dates.findIndex((date) => date.key === selectedDate) - 1)].key)}
+          >&lt;</button>
 
           <div className="CinemaShowtimes_dates-scroll-group CinemaShowtimes_all CinemaShowtimes_div">
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "today" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("today")}
             >
-              Today
+              {pageData.dates[0].day}
             </button>
 
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "tomorrow" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("tomorrow")}
             >
-              Tomorrow
+              {pageData.dates[1].day}
             </button>
 
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "thu10" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("thu10")}
             >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">THU</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">10 JUL</span>
+              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[2].day}</span>
+              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[2].label}</span>
             </button>
 
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "fri11" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("fri11")}
             >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">FRI</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">11 JUL</span>
+              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[3].day}</span>
+              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[3].label}</span>
             </button>
 
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "sat12" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("sat12")}
             >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">SAT</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">12 JUL</span>
+              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[4].day}</span>
+              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[4].label}</span>
             </button>
 
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "sun13" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("sun13")}
             >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">SUN</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">13 JUL</span>
+              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[5].day}</span>
+              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[5].label}</span>
             </button>
 
             <button
               className={`CinemaShowtimes_date-pill ${selectedDate === "mon14" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
               onClick={() => setSelectedDate("mon14")}
             >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">MON</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">14 JUL</span>
+              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[6].day}</span>
+              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[6].label}</span>
             </button>
           </div>
 
-          <button className="CinemaShowtimes_nav-arrow-btn CinemaShowtimes_all CinemaShowtimes_button">&gt;</button>
+          <button
+            className="CinemaShowtimes_nav-arrow-btn CinemaShowtimes_all CinemaShowtimes_button"
+            onClick={() => setSelectedDate(pageData.dates[Math.min(pageData.dates.length - 1, pageData.dates.findIndex((date) => date.key === selectedDate) + 1)].key)}
+          >&gt;</button>
 
-          <button className="CinemaShowtimes_btn-calendar-icon CinemaShowtimes_all CinemaShowtimes_button">
+          <button
+            className="CinemaShowtimes_btn-calendar-icon CinemaShowtimes_all CinemaShowtimes_button"
+            onClick={() => setSelectedDate(pageData.dates[(pageData.dates.findIndex((date) => date.key === selectedDate) + 1) % pageData.dates.length].key)}
+          >
             <CalendarIcon />
             <span className="CinemaShowtimes_all CinemaShowtimes_span">Calendar</span>
           </button>
@@ -264,18 +310,26 @@ export default function CinemaShowtimes() {
           <div className="CinemaShowtimes_dropdowns-row CinemaShowtimes_all CinemaShowtimes_div">
             <div className="CinemaShowtimes_select-dropdown-box CinemaShowtimes_all CinemaShowtimes_div">
               <span className="CinemaShowtimes_dropdown-label CinemaShowtimes_all CinemaShowtimes_span">Select location</span>
-              <div className="CinemaShowtimes_dropdown-trigger CinemaShowtimes_all CinemaShowtimes_div">
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">Mumbai</span>
+              <button
+                type="button"
+                className="CinemaShowtimes_dropdown-trigger CinemaShowtimes_all CinemaShowtimes_div"
+                onClick={() => setSelectedLocation((location) => location === "Mumbai" ? "Delhi" : "Mumbai")}
+              >
+                <span className="CinemaShowtimes_all CinemaShowtimes_span">{selectedLocation}</span>
                 <ChevronDownIcon />
-              </div>
+              </button>
             </div>
 
             <div className="CinemaShowtimes_select-dropdown-box CinemaShowtimes_all CinemaShowtimes_div">
               <span className="CinemaShowtimes_dropdown-label CinemaShowtimes_all CinemaShowtimes_span">Select Cinema</span>
-              <div className="CinemaShowtimes_dropdown-trigger CinemaShowtimes_all CinemaShowtimes_div">
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">Any Cinema</span>
+              <button
+                type="button"
+                className="CinemaShowtimes_dropdown-trigger CinemaShowtimes_all CinemaShowtimes_div"
+                onClick={() => setSelectedCinema((cinema) => cinema ? "" : pageData.cinemas[0].name)}
+              >
+                <span className="CinemaShowtimes_all CinemaShowtimes_span">{selectedCinema || "Any Cinema"}</span>
                 <ChevronDownIcon />
-              </div>
+              </button>
             </div>
           </div>
 
@@ -305,138 +359,48 @@ export default function CinemaShowtimes() {
             SECTION 4: THEATER CARDS LIST
         ========================================== */}
         <section className="CinemaShowtimes_theaters-list-container CinemaShowtimes_all CinemaShowtimes_section">
+          {pageData.cinemas
+            .filter((cinema) => selectedFormatFilter === "all" || cinema.format.toLowerCase().includes(selectedFormatFilter))
+            .map((cinema) => (
+              <div className="CinemaShowtimes_theater-card CinemaShowtimes_all CinemaShowtimes_div" key={`${cinema.name}-${cinema.distance}`}>
+                <div className="CinemaShowtimes_theater-card-header CinemaShowtimes_all CinemaShowtimes_div">
+                  <div className="CinemaShowtimes_all CinemaShowtimes_div">
+                    <h3 className="CinemaShowtimes_theater-name CinemaShowtimes_all CinemaShowtimes_h3">{cinema.name}</h3>
+                    <p className="CinemaShowtimes_theater-address CinemaShowtimes_all CinemaShowtimes_p">
+                      <LocationPinIcon /> {cinema.address}
+                    </p>
+                  </div>
+                  <span className="CinemaShowtimes_distance-badge CinemaShowtimes_all CinemaShowtimes_span">{cinema.distance}</span>
+                </div>
 
-          {/* Theater Card 1 */}
-          <div className="CinemaShowtimes_theater-card CinemaShowtimes_all CinemaShowtimes_div">
-            <div className="CinemaShowtimes_theater-card-header CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_all CinemaShowtimes_div">
-                <h3 className="CinemaShowtimes_theater-name CinemaShowtimes_all CinemaShowtimes_h3">Regal Gallery Place</h3>
-                <p className="CinemaShowtimes_theater-address CinemaShowtimes_all CinemaShowtimes_p">
-                  <LocationPinIcon /> 701 Seventh Street Northwest, Washington, DC
+                <div className="CinemaShowtimes_format-subhead CinemaShowtimes_all CinemaShowtimes_div">{cinema.format}</div>
+                <p className="CinemaShowtimes_amenities-text CinemaShowtimes_all CinemaShowtimes_p">
+                  Reserved seating · Closed caption · Accessibility devices available
                 </p>
+
+                <div className="CinemaShowtimes_slots-and-cta-row CinemaShowtimes_all CinemaShowtimes_div">
+                  <div className="CinemaShowtimes_time-slots-group CinemaShowtimes_all CinemaShowtimes_div">
+                    {cinema.times.map((time) => (
+                      <button
+                        key={time}
+                        className={`CinemaShowtimes_slot-pill ${selectedTime === time && selectedCinema === cinema.name ? "CinemaShowtimes_active-slot" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
+                        onClick={() => {
+                          setSelectedCinema(cinema.name);
+                          setSelectedTime(time);
+                        }}
+                      >
+                        {time}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button className="CinemaShowtimes_btn-continue-cta CinemaShowtimes_all CinemaShowtimes_button" onClick={() => handleContinueBooking(cinema)}>
+                    <span className="CinemaShowtimes_all CinemaShowtimes_span">Continue</span>
+                    <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
+                  </button>
+                </div>
               </div>
-              <span className="CinemaShowtimes_distance-badge CinemaShowtimes_all CinemaShowtimes_span">0.20 mi</span>
-            </div>
-
-            <div className="CinemaShowtimes_format-subhead CinemaShowtimes_all CinemaShowtimes_div">Digital 3D</div>
-            <p className="CinemaShowtimes_amenities-text CinemaShowtimes_all CinemaShowtimes_p">
-              Reserved seating · Closed caption · Accessibility devices available
-            </p>
-
-            <div className="CinemaShowtimes_slots-and-cta-row CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_time-slots-group CinemaShowtimes_all CinemaShowtimes_div">
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">11:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">1:30 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_active-slot CinemaShowtimes_all CinemaShowtimes_button">10:30 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">10:30 PM</button>
-              </div>
-
-              <button className="CinemaShowtimes_btn-continue-cta CinemaShowtimes_all CinemaShowtimes_button" onClick={handleContinueBooking}>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">Continue</span>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Theater Card 2 */}
-          <div className="CinemaShowtimes_theater-card CinemaShowtimes_all CinemaShowtimes_div">
-            <div className="CinemaShowtimes_theater-card-header CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_all CinemaShowtimes_div">
-                <h3 className="CinemaShowtimes_theater-name CinemaShowtimes_all CinemaShowtimes_h3">Regal Majestic & IMAX</h3>
-                <p className="CinemaShowtimes_theater-address CinemaShowtimes_all CinemaShowtimes_p">
-                  <LocationPinIcon /> 900 Ellsworth Drive, Silver Spring, MD 20910
-                </p>
-              </div>
-              <span className="CinemaShowtimes_distance-badge CinemaShowtimes_all CinemaShowtimes_span">1.5 mi</span>
-            </div>
-
-            <div className="CinemaShowtimes_format-subhead CinemaShowtimes_all CinemaShowtimes_div">Digital 3D</div>
-            <p className="CinemaShowtimes_amenities-text CinemaShowtimes_all CinemaShowtimes_p">
-              Reserved seating · Closed caption · Accessibility devices available
-            </p>
-
-            <div className="CinemaShowtimes_slots-and-cta-row CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_time-slots-group CinemaShowtimes_all CinemaShowtimes_div">
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">9:30 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">12:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">3:10 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">5:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">7:20 PM</button>
-              </div>
-
-              <button className="CinemaShowtimes_btn-continue-cta CinemaShowtimes_all CinemaShowtimes_button" onClick={handleContinueBooking}>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">Continue</span>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Theater Card 3 */}
-          <div className="CinemaShowtimes_theater-card CinemaShowtimes_all CinemaShowtimes_div">
-            <div className="CinemaShowtimes_theater-card-header CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_all CinemaShowtimes_div">
-                <h3 className="CinemaShowtimes_theater-name CinemaShowtimes_all CinemaShowtimes_h3">AMC Hoffman Center 22</h3>
-                <p className="CinemaShowtimes_theater-address CinemaShowtimes_all CinemaShowtimes_p">
-                  <LocationPinIcon /> 900 Ellsworth Drive, Silver Spring, MD 20910
-                </p>
-              </div>
-              <span className="CinemaShowtimes_distance-badge CinemaShowtimes_all CinemaShowtimes_span">3.5 mi</span>
-            </div>
-
-            <div className="CinemaShowtimes_format-subhead CinemaShowtimes_all CinemaShowtimes_div">Standard</div>
-            <p className="CinemaShowtimes_amenities-text CinemaShowtimes_all CinemaShowtimes_p">
-              Reserved seating · Closed caption · Accessibility devices available
-            </p>
-
-            <div className="CinemaShowtimes_slots-and-cta-row CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_time-slots-group CinemaShowtimes_all CinemaShowtimes_div">
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">11:50 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">2:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">5:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">7:30 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">9:00 PM</button>
-              </div>
-
-              <button className="CinemaShowtimes_btn-continue-cta CinemaShowtimes_all CinemaShowtimes_button" onClick={handleContinueBooking}>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">Continue</span>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Theater Card 4 */}
-          <div className="CinemaShowtimes_theater-card CinemaShowtimes_all CinemaShowtimes_div">
-            <div className="CinemaShowtimes_theater-card-header CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_all CinemaShowtimes_div">
-                <h3 className="CinemaShowtimes_theater-name CinemaShowtimes_all CinemaShowtimes_h3">Regal Majestic & IMAX</h3>
-                <p className="CinemaShowtimes_theater-address CinemaShowtimes_all CinemaShowtimes_p">
-                  <LocationPinIcon /> 900 Ellsworth Drive, Silver Spring, MD 20910
-                </p>
-              </div>
-              <span className="CinemaShowtimes_distance-badge CinemaShowtimes_all CinemaShowtimes_span">7 mi</span>
-            </div>
-
-            <div className="CinemaShowtimes_format-subhead CinemaShowtimes_all CinemaShowtimes_div">Digital 3D</div>
-            <p className="CinemaShowtimes_amenities-text CinemaShowtimes_all CinemaShowtimes_p">
-              Reserved seating · Closed caption · Accessibility devices available
-            </p>
-
-            <div className="CinemaShowtimes_slots-and-cta-row CinemaShowtimes_all CinemaShowtimes_div">
-              <div className="CinemaShowtimes_time-slots-group CinemaShowtimes_all CinemaShowtimes_div">
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">9:30 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">12:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">3:10 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">5:00 PM</button>
-                <button className="CinemaShowtimes_slot-pill CinemaShowtimes_all CinemaShowtimes_button">7:20 PM</button>
-              </div>
-
-              <button className="CinemaShowtimes_btn-continue-cta CinemaShowtimes_all CinemaShowtimes_button" onClick={handleContinueBooking}>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">Continue</span>
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
-              </button>
-            </div>
-          </div>
-
+            ))}
         </section>
 
         {/* ==========================================

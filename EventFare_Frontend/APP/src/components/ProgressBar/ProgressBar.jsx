@@ -1,6 +1,7 @@
+// let val=Number(prompt("enter"))
 const ProgressBar = ({ currentPage }) => {
-  const pages = ["Seats", "Food & Drinks", "Payment", "Tickets"];
-
+  let pages = ["Seats", "Food & Drinks", "Payment", "Tickets"];
+  // pages=pages.slice(0, val);
   const currentIndex = pages.indexOf(currentPage);
   const maxReached = currentIndex;
 

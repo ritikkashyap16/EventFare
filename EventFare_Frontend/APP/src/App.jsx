@@ -13,29 +13,37 @@ import OrderConfirmation from "./Pages/OrderConfirmation/OrderConfirmation.jsx";
 import CancelRefund from "./Pages/CancelRefund/CancelRefund.jsx";
 import CancellationSuccess from "./Pages/CancellationSuccess/CancellationSuccess.jsx";
 import TermsConditions from "./Pages/TermsConditions/TermsConditions.jsx";
+import PaymentFailed from "./Pages/PaymentFailed/PaymentFailedPage";
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/event" element={<EventPage />} />
-        <Route path="/seats" element={<SeatSelectionPage />} />
-        <Route path="/food-drinks" element={<Food_DrinksPageCaller />} />
-        <Route path="/ticket-success" element={<TicketSuccessfulPage />} />
+        <Route path="/movie/:movieSlug" element={<EventPage />} />
+        <Route path="/movie/:movieSlug/showtimes" element={<CinemaShowtimes />} />
+        <Route path="/movie/:movieSlug/seat/:seatSlug" element={<SeatSelectionPage />} />
+        <Route path="/movie/:movieSlug/seat/:seatSlug/food-and-drinks" element={<Food_DrinksPageCaller />} />
+        <Route path="/movie/:movieSlug/seat/:seatSlug/food-and-drinks/payment" element={<PaymentPage />} />
+        <Route path="/movie/:movieSlug/seat/:seatSlug/food-and-drinks/payment/ticket" element={<TicketSuccessfulPage />} />
+        <Route path="/event/:eventSlug" element={<EventPage />} />
+        <Route path="/event/:eventSlug/showtimes" element={<CinemaShowtimes />} />
+        <Route path="/event/:eventSlug/seat/:seatSlug" element={<SeatSelectionPage />} />
+        <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks" element={<Food_DrinksPageCaller />} />
+        <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment" element={<PaymentPage />} />
+        <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment/ticket" element={<TicketSuccessfulPage />} />
         <Route path="/" element={<AuthPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/home" element={<HomePage/>}/>
         <Route path="/about" element={<AboutUs />} />
         <Route path="/cinema-showtimes" element={<CinemaShowtimes />} />
-        <Route path="/ticketbooking" element={<SeatSelectionPage />} />
-        <Route path="/payment" element={<PaymentPage />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/cancel-refund" element={<CancelRefund />} />
         <Route path="/cancellation-success" element={<CancellationSuccess />} />
         <Route path="/terms" element={<TermsConditions />} />
-        <Route path="/movies/*" element={<EventPage />} />
-        <Route path="/events/*" element={<EventPage />} />
+        <Route path="/movie/*" element={<EventPage />} />
+        <Route path="/event/*" element={<EventPage />} />
         <Route path="/games/*" element={<EventPage />} />
         <Route path="/offers/*" element={<EventPage />} />
+        <Route path="PaymentFailed" element={<PaymentFailed/>} />
       </Routes>
     </BrowserRouter>
   );

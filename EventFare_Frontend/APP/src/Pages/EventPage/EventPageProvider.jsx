@@ -1,23 +1,19 @@
 import { createContext, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import useEventPageDataFetcher from "./EventPage_data";
 
 export const EventContext = createContext(null);
 
 const EventPage = ({ children}) => {
-  const location = useLocation();
-  const { MovieId } = location.state || {};
+  const { movieSlug, eventSlug } = useParams();
+  const contentSlug = movieSlug ?? eventSlug;
 
   const [eventData, setEventData] = useState(null);
   const [loading, setLoading] = useState(true);
 
   // Use This after All Pages are connected if (!MovieId) return <></>;
 
-  useEventPageDataFetcher(
-    MovieId,
-    setEventData,
-    setLoading
-  );
+  useEventPageDataFetcher(contentSlug, setEventData, setLoading);
 
   if (loading) {
     return (
@@ -30,7 +26,7 @@ const EventPage = ({ children}) => {
   return (
     <EventContext.Provider
       value={{
-        MovieId,
+        MovieId: contentSlug,
         eventData,
       }}
     >

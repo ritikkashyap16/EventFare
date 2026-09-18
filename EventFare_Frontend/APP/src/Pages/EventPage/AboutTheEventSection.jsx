@@ -1,13 +1,17 @@
 import { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { EventContext } from "./EventPageProvider.jsx";
 import {
   ConfirmationNumberOutlinedIcon,
   FavoriteBorderIcon,
 } from "./EventIcons.js";
+import { recordBookingTransition } from "../FoodDrinksPage/BookingData.js";
 export default function AboutEvent() {
   const { eventData } = useContext(EventContext);
   const navigate = useNavigate();
+  const { movieSlug, eventSlug } = useParams();
+  const contentSlug = movieSlug ?? eventSlug;
+  const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
   const castMembers = eventData?.cast?.flat?.() ?? [];
 
   if (!eventData) return null;
@@ -37,7 +41,19 @@ export default function AboutEvent() {
 
           <button
   className="w-[15vw] py-[1.5vh] rounded-l bg-red-600 text-black font-semibold flex items-center justify-center gap-2"
-  onClick={() => navigate("/cinema-showtimes")}
+  onClick={() => {
+    recordBookingTransition("event-details", {
+      eventId: eventData.id,
+      eventName: eventData.eventName,
+      eventType: eventData.eventType,
+      genre: eventData.genre,
+      language: eventData.language,
+      rating: eventData.rating,
+      description: eventData.description,
+      venue: eventData.venue,
+    });
+    navigate(`${contentPath}/showtimes`);
+  }}
 >
   <ConfirmationNumberOutlinedIcon fontSize="small" />
   <span>Get Tickets</span>

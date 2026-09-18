@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { verifyOtp } from "./AuthPage_data";
 
 const OTP_EXPIRY_MINUTES = 5;
 const OTP_EXPIRY_SECONDS = OTP_EXPIRY_MINUTES * 60;
 
 export default function OtpCard({ userData, onBack }) {
+  const navigate = useNavigate();
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -124,6 +126,11 @@ export default function OtpCard({ userData, onBack }) {
     console.log("OTP RESPONSE:", response);
 
     setLoading(false);
+
+    if (response.success) {
+      navigate("/home");
+      return;
+    }
 
     setMessage(response.message);
   };
