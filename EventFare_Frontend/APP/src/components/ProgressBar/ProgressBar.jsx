@@ -1,12 +1,12 @@
 // let val=Number(prompt("enter"))
-const ProgressBar = ({ currentPage }) => {
+const ProgressBar = ({ currentPage, className = "" }) => {
   let pages = ["Seats", "Food & Drinks", "Payment", "Tickets"];
   // pages=pages.slice(0, val);
   const currentIndex = pages.indexOf(currentPage);
   const maxReached = currentIndex;
 
   return (
-    <div className="absolute left-[37vw] top-[24vh] w-[56vw]">
+    <div className={`absolute left-[37vw] top-[24vh] w-[56vw] ${className}`}>
       <div className="flex w-full items-center">
 
         {pages.map((page, index) => {

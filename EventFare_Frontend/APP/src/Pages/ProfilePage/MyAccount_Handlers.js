@@ -88,8 +88,8 @@ export const handleVerifyProfileOtp = async ({
     return;
   }
 
-  if (profileOtp.length !== 6) {
-    setProfileOtpMessage("Please enter a valid 6-digit OTP.");
+  if (profileOtp.length !== 4) {
+    setProfileOtpMessage("Please enter a valid 4-digit OTP.");
     return;
   }
 
@@ -159,8 +159,8 @@ export const handleVerifyPasswordOtp = async ({
   setOtp,
   setMessage,
 }) => {
-  if (!otp || otp.length !== 6) {
-    setMessage("Please enter a valid 6-digit OTP.");
+  if (!otp || otp.length !== 4) {
+    setMessage("Please enter a valid 4-digit OTP.");
     return;
   }
 

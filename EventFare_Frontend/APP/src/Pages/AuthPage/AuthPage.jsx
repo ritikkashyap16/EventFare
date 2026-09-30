@@ -6,16 +6,19 @@ import AuthImage from "./AuthImage";
 import SignInCard from "./SignInCard";
 import SignUpCard from "./SignUpCard";
 import OtpCard from "./OtpCard";
+import { useNavigate } from "react-router-dom";
+import { saveAuthSession } from "../../utils/authStorage.js";
 
 
 export default function AuthPage() {
+  const navigate = useNavigate();
 
   const [activeCard, setActiveCard] = useState("signin");
 
   const [otpData, setOtpData] = useState(null);
 
 
-  // When Sign In / Sign Up succeeds
+  // Phone verification starts the only path into account completion.
   const handleOtp = (data) => {
 
     console.log("OTP DATA:", data);
@@ -44,60 +47,33 @@ export default function AuthPage() {
 
       <div className="w-full md:w-1/2 h-screen flex items-center justify-center bg-black px-6">
 
-        {/* =============================== */}
-        {/* SIGN IN */}
-        {/* =============================== */}
-
         {activeCard === "signin" && (
-
-          <SignInCard
-
-            onOtp={handleOtp}
-
-            onSignUp={() => {
-              setActiveCard("signup");
-            }}
-
-          />
-
+          <SignInCard onOtp={handleOtp} />
         )}
-
-
-        {/* =============================== */}
-        {/* SIGN UP */}
-        {/* =============================== */}
 
         {activeCard === "signup" && (
-
           <SignUpCard
-
-            onOtp={handleOtp}
-
-            onSignIn={() => {
-              setActiveCard("signin");
+            userData={otpData}
+            onContinue={(user) => {
+              saveAuthSession(user);
+              navigate("/profile");
             }}
-
           />
-
         )}
 
-
-        {/* =============================== */}
-        {/* OTP */}
-        {/* =============================== */}
-
         {activeCard === "otp" && (
-
           <OtpCard
-
             userData={otpData}
-
-            onBack={() => {
-              setActiveCard("signin");
+            onBack={() => setActiveCard("signin")}
+            onVerified={(result) => {
+              if (result.newUser) {
+                setActiveCard("signup");
+                return;
+              }
+              saveAuthSession(result.user || { phone: otpData.phone });
+              navigate("/profile");
             }}
-
           />
-
         )}
 
       </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { initialMyAccountData } from "./ProfilePage_data.js";
+import { getAuthSession } from "../../utils/authStorage.js";
 import {
   handleEditProfile,
   handleChange,
@@ -17,7 +18,18 @@ import SecuritySettings from "./MyAccountSecuritySettings.jsx";
 import ProfileOtpPopup from "./ProfileOtpPopup.jsx";
 
 export default function MyAccount() {
-  const [accountData, setAccountData] = useState(initialMyAccountData);
+  const [accountData, setAccountData] = useState(() => {
+    const session = getAuthSession();
+    return {
+      ...initialMyAccountData,
+      profile: {
+        ...initialMyAccountData.profile,
+        fullName: session?.name || session?.fullName || initialMyAccountData.profile.fullName,
+        email: session?.email || initialMyAccountData.profile.email,
+        phoneNumber: session?.phone ? `+91 ${session.phone}` : initialMyAccountData.profile.phoneNumber,
+      },
+    };
+  });
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);

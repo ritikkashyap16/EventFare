@@ -1,3 +1,5 @@
+import OtpInput from "../../components/OtpInput.jsx";
+
 export default function ProfileOtpPopup({
   open,
   otp,
@@ -16,19 +18,12 @@ export default function ProfileOtpPopup({
         </h2>
 
         <p className="text-gray-300 text-[13px] mt-[8px]">
-          Enter the 6-digit OTP sent to your registered phone number.
+          Enter the 4-digit OTP sent to your registered phone number.
         </p>
 
-        <input
-          type="text"
-          inputMode="numeric"
-          maxLength={6}
-          autoFocus
-          value={otp}
-          onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-          placeholder="Enter 6-digit OTP"
-          className="w-full h-[45px] mt-[20px] bg-zinc-900 border border-zinc-800 rounded-[9px] px-[15px] text-white text-[14px] outline-none focus:border-yellow-300 tracking-[4px]"
-        />
+        <div className="mt-5">
+          <OtpInput value={otp} onChange={setOtp} />
+        </div>
 
         {message && (
           <p className="text-red-400 text-[12px] mt-[8px]">

@@ -30,7 +30,8 @@ function App() {
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks" element={<Food_DrinksPageCaller />} />
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment" element={<PaymentPage />} />
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment/ticket" element={<TicketSuccessfulPage />} />
-        <Route path="/" element={<AuthPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<AuthPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/home" element={<HomePage/>}/>
         <Route path="/about" element={<AboutUs />} />

@@ -74,13 +74,13 @@ export async function editProfile(data) {
 // OTP FUNCTIONS
 // ===============================
 
-let dummyOtp = "123456";
+let dummyOtp = "1234";
 
 
 // Generate and send dummy OTP
 export function sendDummyOtp(setOtp) {
   const generatedOtp = Math.floor(
-    100000 + Math.random() * 900000
+    1000 + Math.random() * 9000
   ).toString();
 
   dummyOtp = generatedOtp;
@@ -96,7 +96,7 @@ export function sendDummyOtp(setOtp) {
 
 // Get currently generated dummy OTP
 export function getDummyOtp() {
-  return "123456";
+  return dummyOtp;
 }
 
 

@@ -1,4 +1,5 @@
 import { Shield, Lock } from "lucide-react";
+import OtpInput from "../../components/OtpInput.jsx";
 
 export default function SecuritySettings({
   accountData,
@@ -79,7 +80,7 @@ export default function SecuritySettings({
                     OTP sent to {accountData.profile.phoneNumber}
                   </div>
 
-                  <input type="text" inputMode="numeric" maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))} placeholder="Enter 6-digit OTP" className="w-full h-[45px] bg-zinc-950 border border-zinc-800 rounded-[9px] px-[15px] text-white text-[14px] outline-none tracking-[4px]" />
+                  <OtpInput value={otp} onChange={setOtp} />
 
                   <button type="button" onClick={onVerifyOtp} className="w-full h-[45px] rounded-[9px] bg-yellow-300 text-black text-[14px] font-semibold">
                     Verify OTP & Change Password

@@ -1,21 +1,18 @@
 // src/Auth/OtpCard.jsx
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { verifyOtp } from "./AuthPage_data";
+import OtpInput from "../../components/OtpInput.jsx";
 
 const OTP_EXPIRY_MINUTES = 5;
 const OTP_EXPIRY_SECONDS = OTP_EXPIRY_MINUTES * 60;
 
-export default function OtpCard({ userData, onBack }) {
-  const navigate = useNavigate();
-  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+export default function OtpCard({ userData, onBack, onVerified }) {
+  const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [timeLeft, setTimeLeft] = useState(OTP_EXPIRY_SECONDS);
-
-  const inputRefs = useRef([]);
 
   // OTP TIMER
   useEffect(() => {
@@ -45,67 +42,11 @@ export default function OtpCard({ userData, onBack }) {
       .padStart(2, "0")}`;
   };
 
-  // OTP INPUT
-  const handleChange = (value, index) => {
-    if (!/^\d*$/.test(value)) return;
-
-    const newOtp = [...otp];
-
-    newOtp[index] = value.slice(-1);
-
-    setOtp(newOtp);
-    setMessage("");
-
-    if (value && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  // BACKSPACE
-  const handleKeyDown = (e, index) => {
-    if (
-      e.key === "Backspace" &&
-      !otp[index] &&
-      index > 0
-    ) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
-
-  // PASTE OTP
-  const handlePaste = (e) => {
-    e.preventDefault();
-
-    const pastedData = e.clipboardData
-      .getData("text")
-      .replace(/\D/g, "")
-      .slice(0, 6);
-
-    if (!pastedData) return;
-
-    const newOtp = ["", "", "", "", "", ""];
-
-    pastedData.split("").forEach((digit, index) => {
-      newOtp[index] = digit;
-    });
-
-    setOtp(newOtp);
-
-    const nextIndex = Math.min(
-      pastedData.length,
-      5
-    );
-
-    inputRefs.current[nextIndex]?.focus();
-  };
-
   // VERIFY OTP
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const otpValue = otp.join("");
-
-    if (otpValue.length !== 6) {
+    if (!/^\d{4}$/.test(otp)) {
       setMessage("Please enter the complete OTP");
       return;
     }
@@ -119,7 +60,7 @@ export default function OtpCard({ userData, onBack }) {
     setMessage("");
 
     const response = await verifyOtp({
-      otp: otpValue,
+      otp,
       ...userData,
     });
 
@@ -128,7 +69,10 @@ export default function OtpCard({ userData, onBack }) {
     setLoading(false);
 
     if (response.success) {
-      navigate("/home");
+      onVerified({
+        newUser: response.data?.newUser ?? response.newUser,
+        user: response.data?.user ?? response.user,
+      });
       return;
     }
 
@@ -141,13 +85,12 @@ export default function OtpCard({ userData, onBack }) {
 
     console.log("RESEND OTP FOR:", userData);
 
-    setOtp(["", "", "", "", "", ""]);
+    setOtp("");
 
     setMessage("OTP resent successfully");
 
     setTimeLeft(OTP_EXPIRY_SECONDS);
 
-    inputRefs.current[0]?.focus();
   };
 
   return (
@@ -170,7 +113,7 @@ export default function OtpCard({ userData, onBack }) {
         </h1>
 
         <p className="text-gray-400 mt-3">
-          We sent a 5-digit code to your number.
+          We sent a 4-digit code to your number.
           Enter it below to verify your account.
         </p>
 
@@ -195,36 +138,7 @@ export default function OtpCard({ userData, onBack }) {
         </div>
 
         {/* OTP BOXES */}
-        <div
-          className="flex justify-center gap-3"
-          onPaste={handlePaste}
-        >
-          {otp.map((digit, index) => (
-            <input
-              key={index}
-              ref={(el) => {
-                inputRefs.current[index] = el;
-              }}
-              type="text"
-              inputMode="numeric"
-              maxLength={1}
-              value={digit}
-              onChange={(e) =>
-                handleChange(
-                  e.target.value,
-                  index
-                )
-              }
-              onKeyDown={(e) =>
-                handleKeyDown(
-                  e,
-                  index
-                )
-              }
-              className="w-12 h-14 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-xl text-center outline-none focus:border-zinc-600 transition"
-            />
-          ))}
-        </div>
+        <OtpInput value={otp} onChange={(value) => { setOtp(value); setMessage(""); }} />
 
         {/* VERIFY */}
         <button
@@ -268,14 +182,14 @@ export default function OtpCard({ userData, onBack }) {
           </p>
         )}
 
-        {/* BACK TO SIGN UP - BOTTOM LEFT */}
+        {/* Return to phone entry */}
         <button
           type="button"
           onClick={onBack}
           className="flex items-center gap-2 mt-7 text-gray-400 text-sm hover:text-white cursor-pointer transition"
         >
           <ArrowLeft size={17} strokeWidth={2} />
-          <span>Back to Sign Up</span>
+          <span>Back to login</span>
         </button>
 
       </form>

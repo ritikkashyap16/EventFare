@@ -1,7 +1,7 @@
 import { User, Ticket, Wallet, Gift, HelpCircle, Settings, LogOut } from "lucide-react";
 import Profilee from "../../assets/cast2.png";
 
-export default function ProfilePage_Sidebar({ activePage, setActivePage }) {
+export default function ProfilePage_Sidebar({ activePage, setActivePage, session, onLogout }) {
   const menuItems = [
     { name: "MyAccount", label: "My Account", icon: User },
     { name: "MyTickets", label: "My Tickets", icon: Ticket },
@@ -12,7 +12,7 @@ export default function ProfilePage_Sidebar({ activePage, setActivePage }) {
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-[24vw] min-w-[288px] max-w-[387px] bg-[#0101084D] border-r border-zinc-800 px-7 py-7">
+    <aside className="fixed left-0 top-0 h-screen w-[24vw] min-w-[288px] max-w-[387px] overflow-y-auto bg-[#0101084D] border-r border-zinc-800 px-7 py-7">
       <div className="w-full flex flex-col items-start">
         <div className="w-full flex justify-center mt-10">
           <div className="flex items-center gap-4 ml-[2vw] mt-10">
@@ -20,8 +20,8 @@ export default function ProfilePage_Sidebar({ activePage, setActivePage }) {
               <img src={Profilee} alt="Profile" className="w-full h-full object-cover" />
             </div>
             <div className="min-w-0 flex flex-col justify-center">
-              <h2 className="text-white text-base font-semibold truncate">Chandrika</h2>
-              <p className="text-zinc-500 text-xs mt-1 truncate">chandrika@gmail.com</p>
+              <h2 className="text-white text-base font-semibold truncate">{session.name || session.fullName || "Account"}</h2>
+              <p className="text-zinc-500 text-xs mt-1 truncate">{session.email || ""}</p>
             </div>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function ProfilePage_Sidebar({ activePage, setActivePage }) {
             );
           })}
 
-          <button type="button" className="w-[60%] flex items-center justify-start gap-3 px-6 py-3 rounded-xl mt-9 text-red-500 bg-[#141418] hover:bg-zinc-900 ml-[-5vw]">
+          <button type="button" onClick={onLogout} className="w-[60%] flex items-center justify-start gap-3 px-6 py-3 rounded-xl mt-9 text-red-500 bg-[#141418] hover:bg-zinc-900 ml-[-5vw]">
             <LogOut size={20} strokeWidth={2} />
             <span className="text-sm font-medium">Log Out</span>
           </button>

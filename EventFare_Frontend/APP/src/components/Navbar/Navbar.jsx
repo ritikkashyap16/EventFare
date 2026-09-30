@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.svg";
+import { getAuthSession } from "../../utils/authStorage.js";
 
 const SearchIcon = () => (
   <svg
@@ -100,7 +101,7 @@ const Navbar = () => {
           </div>
 
           {/* Profile */}
-          <button type="button" onClick={() => navigate("/profile")} aria-label="Open profile" className="bg-red-800 border-0 p-1.5 rounded-full cursor-pointer">
+          <button type="button" onClick={() => navigate(getAuthSession() ? "/profile" : "/login")} aria-label="Open profile" className="bg-red-800 border-0 p-1.5 rounded-full cursor-pointer">
             <ProfileIcon />
           </button>
 
