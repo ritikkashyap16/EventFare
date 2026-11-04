@@ -1,0 +1,186 @@
+/* ========================================================
+   LOGOUT CONFIRMATION & TRANSITION MODAL STYLES (EXACT REFERENCE MOCKUPS)
+======================================================== */
+
+.logout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: logoutFadeIn 0.2s ease-out;
+}
+
+@keyframes logoutFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.logout-modal-card {
+  background: #121115;
+  border: 1px solid #27232d;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 440px;
+  padding: 34px 30px 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  animation: logoutScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: padding 0.2s ease;
+}
+
+.logout-modal-card.is-logging-out {
+  padding: 42px 30px 38px;
+}
+
+@keyframes logoutScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.logout-modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  color: #8c8c9e;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.logout-modal-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.logout-modal-icon-wrap {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+}
+
+.logout-modal-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.logout-modal-subtitle {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #8c8c9e;
+  margin: 0 auto 26px auto;
+  max-width: 330px;
+}
+
+.logout-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.logout-modal-cancel-btn {
+  background: #111014;
+  border: 1px solid #3a3442;
+  border-radius: 10px;
+  height: 44px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.logout-modal-cancel-btn:hover {
+  background: #1c1822;
+  border-color: #554a61;
+}
+
+.logout-modal-confirm-btn {
+  background: linear-gradient(90deg, #d8a834 0%, #e8be48 50%, #f6cb57 100%);
+  border: none;
+  border-radius: 10px;
+  height: 44px;
+  color: #121013;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(220, 179, 66, 0.28);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.logout-modal-confirm-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(220, 179, 66, 0.4);
+}
+
+/* ========================================================
+   LOGGING YOU OUT TRANSITION STATE
+======================================================== */
+.logout-modal-loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  animation: logoutFadeIn 0.25s ease-out;
+}
+
+.logout-modal-spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 4.5px solid rgba(250, 204, 21, 0.2);
+  border-top-color: #facc15;
+  border-right-color: #fde047;
+  box-shadow: 0 0 25px rgba(250, 204, 21, 0.35);
+  animation: logoutSpin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  margin-bottom: 22px;
+}
+
+@keyframes logoutSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

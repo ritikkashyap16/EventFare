@@ -1,253 +1,113 @@
-// src/Auth/AccountInformationCard.jsx
-
 import { useState } from "react";
+import { signin } from "./AuthPage_data";
 
-export default function AccountInformationCard({ userData, onContinue }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+export default function SignInCard({ onOtp, onGoogleSignIn }) {
+  const [phone, setPhone] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const trimmedName = name.trim();
-  const trimmedEmail = email.trim();
-
-  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
-
-  const hasName = trimmedName.length > 0;
-  const hasValidEmail = isValidEmail;
-
-  const completion =
-    hasName && hasValidEmail
-      ? 100
-      : hasName || hasValidEmail
-      ? 75
-      : 50;
-
-  const canSave = hasName && hasValidEmail;
-
-  const handleCompleteSignup = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage("");
-
-    if (!hasName) {
-      setMessage("Please enter your name.");
+    if (!phone || phone.trim().length < 10) {
+      setError("Please enter a valid 10-digit phone number.");
       return;
     }
+    setError("");
+    setLoading(true);
 
-    if (!hasValidEmail) {
-      setMessage("Please enter a valid email address.");
-      return;
-    }
-
-    const updatedUserData = {
-      ...userData,
-      name: trimmedName,
-      email: trimmedEmail,
-    };
-
-    console.log("ACCOUNT INFORMATION:", updatedUserData);
-
-    if (onContinue) {
-      onContinue(updatedUserData);
-    }
-  };
-
-  const handleSkip = () => {
-    setMessage("");
-
-    const updatedUserData = {
-      ...userData,
-      name: trimmedName,
-      email: trimmedEmail,
-    };
-
-    if (onContinue) {
-      onContinue(updatedUserData);
-    }
-  };
-
-  const handleContinue = () => {
-    setMessage("");
-
-    const updatedUserData = {
-      ...userData,
-      name: trimmedName,
-      email: trimmedEmail,
-    };
-
-    if (onContinue) {
-      onContinue(updatedUserData);
+    try {
+      const res = await signin({ phone });
+      if (res.success) {
+        onOtp({ phone });
+      } else {
+        setError(res.message || "Something went wrong");
+      }
+    } catch (err) {
+      setError("Failed to send OTP");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="w-full max-w-[30.8rem] text-white scale-[0.75] origin-center">
-
-      {/* LOGO */}
-      <div className="text-center mb-7">
+    <div className="w-full max-w-sm flex flex-col items-center justify-center text-white">
+      {/* Logo */}
+      <div className="mb-7">
         <img
           src="/images/logo.svg"
-          alt="EventsFare"
-          className="w-50 mx-auto"
+          alt="Events Fare"
+          className="h-8 w-auto object-contain"
         />
       </div>
 
-      {/* ACCOUNT INFORMATION CARD */}
-      <div className="w-full h-[100vh] rounded-2xl p-[5%] flex flex-col">
+      {/* Heading */}
+      <h1 className="text-2xl font-bold text-white mb-7">Sign In</h1>
 
-        {/* TOP INFORMATION CARD */}
-        <div className="w-full border border-zinc-800 rounded-xl p-[5%] bg-[#25252C]">
+      {/* Continue with Google */}
+      <button
+        type="button"
+        onClick={onGoogleSignIn || (() => onOtp({ phone: "9999999999" }))}
+        className="w-full bg-[#0c0c0e] hover:bg-[#18181b] border border-zinc-800 text-white text-sm font-medium py-3 px-4 rounded-lg flex items-center justify-center gap-3 transition cursor-pointer mb-6"
+      >
+        <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+          <path
+            fill="#4285F4"
+            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.25v3.13C3.26 21.3 7.37 24 12 24z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M5.28 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.63H1.25C.45 8.24 0 10.06 0 12s.45 3.76 1.25 5.37l4.03-3.13z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.25 6.63l4.03 3.13c.95-2.85 3.6-4.96 6.72-4.96z"
+          />
+        </svg>
+        <span>Continue with Google</span>
+      </button>
 
-          <div className="flex items-center justify-between gap-[4%]">
-
-            <h1 className="text-xl font-medium text-white">
-              Account Information
-            </h1>
-
-            <span className="text-yellow-300 text-lg font-semibold whitespace-nowrap">
-              {completion}% complete
-            </span>
-
-          </div>
-
-          {/* PROGRESS BAR */}
-          <div className="w-full h-[0.7rem] bg-zinc-800 rounded-full mt-[5%] overflow-hidden">
-            <div
-              className="h-full bg-yellow-300 rounded-full transition-all duration-500"
-              style={{ width: `${completion}%` }}
-            />
-          </div>
-
-          {/* INFORMATION MESSAGE */}
-          <div className="w-full border border-yellow-300/10 rounded-lg p-[5%] mt-[7%]">
-
-            <div className="flex items-start gap-[5%]">
-
-              <div className="w-[1.8rem] h-[1.8rem] min-w-[1.8rem] border-2 border-white rounded-full flex items-center justify-center text-white text-sm font-semibold">
-                !
-              </div>
-
-              <p className="text-base leading-relaxed text-white">
-                Add your email to redeem codes & gift vouchers at checkout
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* FORM */}
-        <form
-          onSubmit={handleCompleteSignup}
-          className="w-full flex flex-col flex-1 mt-[7%]"
-        >
-
-          {/* NAME */}
-          <div className="w-full">
-
-            <div className="flex items-center justify-between gap-[4%] mb-[2%]">
-
-              <label className="text-lg font-semibold text-white">
-                Name
-              </label>
-
-              <span className="text-base text-white">
-                Required
-              </span>
-
-            </div>
-
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setMessage("");
-              }}
-              placeholder="Enter your name"
-              className="w-full h-[3.62rem] bg-zinc-900 border border-zinc-700 rounded-lg px-[5%] text-base text-white placeholder:text-gray-500 outline-none focus:border-zinc-500 transition"
-            />
-
-          </div>
-
-          {/* EMAIL */}
-          <div className="w-full mt-[5%]">
-
-            <div className="flex items-center justify-between gap-[4%] mb-[2%]">
-
-              <label className="text-lg font-semibold text-white">
-                Email Address
-              </label>
-
-              <span className="text-base text-white">
-                Required
-              </span>
-
-            </div>
-
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setMessage("");
-              }}
-              placeholder="you@example.com"
-              className="w-full h-[3.62rem] bg-zinc-900 border border-zinc-700 rounded-lg px-[5%] text-base text-white placeholder:text-gray-500 outline-none focus:border-zinc-500 transition"
-            />
-
-          </div>
-
-          {/* HELPER TEXT */}
-          <p className="text-sm text-white mt-[3%] leading-relaxed">
-            Your email is only used to deliver redeem codes and gift vouchers.
-          </p>
-
-          {/* ERROR */}
-          {message && (
-            <p className="text-red-400 text-sm text-center mt-[2%]">
-              {message}
-            </p>
-          )}
-
-          {/* COMPLETE + SKIP */}
-          <div className="w-full flex gap-[4%] mt-auto">
-
-            <button
-              type="submit"
-              disabled={!canSave}
-              className={`flex-1 h-[3.62rem] text-black rounded-lg text-lg font-semibold transition ${
-                canSave
-                  ? "bg-yellow-300 hover:bg-yellow-200 cursor-pointer"
-                  : "bg-yellow-500 cursor-not-allowed"
-              }`}
-            >
-              Complete Signup
-            </button>
-
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="w-[25%] h-[3.62rem] bg-transparent border border-zinc-700 rounded-lg text-white text-lg font-semibold cursor-pointer hover:bg-zinc-900 transition"
-            >
-              Skip
-            </button>
-
-          </div>
-
-          {/* CONTINUE TO DASHBOARD */}
-          <button
-            type="button"
-            onClick={handleContinue}
-            className="w-full h-[3.62rem] mt-[7%] bg-transparent border border-zinc-700 rounded-lg text-white text-lg font-semibold cursor-pointer hover:bg-zinc-900 transition"
-          >
-            Continue to Dashboard
-          </button>
-
-        </form>
-
+      {/* Divider */}
+      <div className="w-full flex items-center gap-4 mb-6">
+        <div className="h-[1px] bg-zinc-800 flex-1" />
+        <span className="text-xs text-zinc-500 font-medium tracking-wider">OR</span>
+        <div className="h-[1px] bg-zinc-800 flex-1" />
       </div>
 
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="w-full space-y-6">
+        <div>
+          <label className="block text-xs text-gray-300 font-medium mb-2 text-left">
+            Phone Number
+          </label>
+          <div className="flex items-center bg-[#131316] border border-zinc-800 rounded-lg px-3.5 py-3 focus-within:border-zinc-600 transition">
+            <span className="text-gray-300 text-sm font-medium mr-2.5">+91</span>
+            <span className="text-zinc-600 mr-2.5 font-light">|</span>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                setError("");
+              }}
+              placeholder=""
+              className="bg-transparent text-white placeholder-zinc-500 text-sm outline-none w-full"
+            />
+          </div>
+          {error && <p className="text-red-400 text-xs mt-1.5 text-left">{error}</p>}
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-[#ffff55] hover:bg-[#efef45] text-black font-semibold text-sm py-3 px-4 rounded-lg transition cursor-pointer disabled:opacity-50"
+        >
+          {loading ? "Signing in..." : "Sign in"}
+        </button>
+      </form>
     </div>
   );
 }

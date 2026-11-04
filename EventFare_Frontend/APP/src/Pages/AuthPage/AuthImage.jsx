@@ -1,18 +1,15 @@
-// src/Auth/AuthImage.jsx
+export default function AuthImage({ activeCard = "signin" }) {
+  const imgSrc = activeCard === "otp" ? "/images/otpConcertBg.png" : "/images/loginpageBg.jpg";
 
-export default function AuthImage() {
   return (
     <div className="hidden md:block relative w-1/2 h-screen overflow-hidden">
-
       <img
-        src="/images/loginpageBg.jpg"
+        src={imgSrc}
         alt="EventsFare"
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover transition-opacity duration-300"
       />
-
-      {/* Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/30 to-black"></div>
-
+      {/* Dark gradient overlay blending into black on the right */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/40 to-black"></div>
     </div>
   );
 }

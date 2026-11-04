@@ -5,7 +5,7 @@ import Food_DrinksPageCaller from "./Pages/FoodDrinksPage/FoodDrinksPage.jsx";
 import TicketSuccessfulPage from "./Pages/TicketSuccessfulPage/TicketSuccessfulPage.jsx";
 import AuthPage from "./Pages/AuthPage/AuthPage.jsx";
 import ProfilePage from "./Pages/ProfilePage/ProfilePage.jsx";
-import HomePage from "./Pages/HomePage/HomePage.jsx"
+import HomePage from "./Pages/HomePage/HomePage.jsx";
 import AboutUs from "./Pages/AboutUs/AboutUs.jsx";
 import CinemaShowtimes from "./Pages/CinemaShowtimes/CinemaShowtimes.jsx";
 import PaymentPage from "./Pages/PaymentPage/PaymentPage.jsx";
@@ -13,7 +13,14 @@ import OrderConfirmation from "./Pages/OrderConfirmation/OrderConfirmation.jsx";
 import CancelRefund from "./Pages/CancelRefund/CancelRefund.jsx";
 import CancellationSuccess from "./Pages/CancellationSuccess/CancellationSuccess.jsx";
 import TermsConditions from "./Pages/TermsConditions/TermsConditions.jsx";
+import ActivateEFWallet from "./Pages/ProfilePage/ActivateEFWallet.jsx";
+import InTheatresPage from "./Pages/InTheatres/InTheatresPage.jsx";
+import FavouritesPage from "./Pages/Favourites/FavouritesPage.jsx";
+import WishlistPage from "./Pages/Wishlist/WishlistPage.jsx";
 import PaymentFailed from "./Pages/PaymentFailed/PaymentFailedPage";
+import NotFound from "./Pages/NotFound.jsx";
+import ServerError from "./Pages/ServerError.jsx";
+
 function App() {
   return (
     <BrowserRouter>
@@ -30,21 +37,33 @@ function App() {
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks" element={<Food_DrinksPageCaller />} />
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment" element={<PaymentPage />} />
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment/ticket" element={<TicketSuccessfulPage />} />
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<AuthPage />} />
         <Route path="/login" element={<AuthPage />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/home" element={<HomePage/>}/>
+        <Route path="/wallet/activate" element={<ActivateEFWallet />} />
+        <Route path="/ef-wallet-activate" element={<ActivateEFWallet />} />
+        <Route path="/home" element={<HomePage />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/cinema-showtimes" element={<CinemaShowtimes />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/cancel-refund" element={<CancelRefund />} />
         <Route path="/cancellation-success" element={<CancellationSuccess />} />
         <Route path="/terms" element={<TermsConditions />} />
+        <Route path="/in-theatres" element={<InTheatresPage />} />
+        <Route path="/in-theaters" element={<InTheatresPage />} />
+        <Route path="/favourites" element={<FavouritesPage />} />
+        <Route path="/favorites" element={<FavouritesPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/movie/*" element={<EventPage />} />
         <Route path="/event/*" element={<EventPage />} />
         <Route path="/games/*" element={<EventPage />} />
         <Route path="/offers/*" element={<EventPage />} />
-        <Route path="PaymentFailed" element={<PaymentFailed/>} />
+        <Route path="/PaymentFailed" element={<PaymentFailed />} />
+        <Route path="/payment-failed" element={<PaymentFailed />} />
+        <Route path="/paymentfailed" element={<PaymentFailed />} />
+        <Route path="/500" element={<ServerError />} />
+        <Route path="/404" element={<NotFound />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

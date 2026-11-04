@@ -1,347 +1,556 @@
-﻿import "./AboutUs.css";
-import Navbar from "../../components/Navbar/Navbar";
+import React, { useState, useRef, useEffect } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+  Calendar,
+  Megaphone,
+  Target,
+  Star,
+  Zap,
+  Ticket,
+  Users,
+  Heart,
+  Bookmark,
+  Wallet,
+  LogOut,
+  LogIn,
+  Infinity as InfinityIcon,
+  ArrowUpRight,
+  Play,
+  Search,
+  User,
+} from "lucide-react";
 import Footer from "../../components/Footer/Footer";
-
-
-
-const SparkleIcon = ({ color = "#ffff4a" }) => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 2v20M2 12h20M6 6l12 12M6 18L18 6" />
-  </svg>
-);
-
-const ArrowUpRight = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="7" y1="17" x2="17" y2="7" />
-    <polyline points="7 7 17 7 17 17" />
-  </svg>
-);
-
-const PlayIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-    <polygon points="5 3 19 12 5 21 5 3" />
-  </svg>
-);
+import { getAuthSession, clearAuthSession } from "../../utils/authStorage.js";
+import logo from "../../assets/logo.svg";
 
 export default function AboutUs() {
+  const navigate = useNavigate();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
+
+  const session = getAuthSession();
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setProfileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleLogout = () => {
+    clearAuthSession();
+    setProfileOpen(false);
+    navigate("/home");
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      navigate(`/home?search=${encodeURIComponent(searchQuery)}`);
+    }
+  };
+
   return (
-    <div className="AboutUs_about-us-page AboutUs_all AboutUs_div">
-      {/* Background Glow Overlay */}
-      <div className="AboutUs_about-bg-glow AboutUs_all AboutUs_div"></div>
+    <div className="min-h-screen bg-[#050508] text-white font-sans selection:bg-yellow-400 selection:text-black overflow-x-hidden">
+      {/* ========================================================
+          TOP NAVIGATION BAR
+      ======================================================== */}
+      <header className="relative z-50 w-full bg-[#050508]/80 backdrop-blur-md border-b border-zinc-900/60">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          {/* Left: Logo & Search */}
+          <div className="flex items-center gap-5">
+            <Link to="/home" className="flex items-center">
+              <img src={logo} alt="Events Fare" className="h-6 w-auto object-contain" />
+            </Link>
 
-      <Navbar />
-
-      <main className="AboutUs_about-main-content AboutUs_all AboutUs_main">
-        
-        <section className="AboutUs_about-hero-section AboutUs_all AboutUs_section">
-          <div className="AboutUs_story-pill-badge AboutUs_all AboutUs_div">
-            <SparkleIcon color="#ffff4a" />
-            <span className="AboutUs_all AboutUs_span">OUR STORY</span>
+            {/* Circular Search Icon */}
+            <div className="relative flex items-center">
+              {searchOpen ? (
+                <form onSubmit={handleSearchSubmit} className="flex items-center">
+                  <input
+                    type="text"
+                    autoFocus
+                    placeholder="Search events, movies..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onBlur={() => !searchQuery && setSearchOpen(false)}
+                    className="w-48 sm:w-64 bg-zinc-900/90 text-xs text-white rounded-full pl-9 pr-4 py-2 border border-zinc-700 outline-none focus:border-yellow-400 transition"
+                  />
+                  <Search size={14} className="absolute left-3 text-zinc-400 pointer-events-none" />
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label="Search"
+                  className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-black hover:bg-zinc-200 transition cursor-pointer shadow-sm"
+                >
+                  <Search size={15} strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
           </div>
 
-          <h1 className="AboutUs_about-hero-title AboutUs_all AboutUs_h1">
-            We make every <br />
-            <span className="AboutUs_yellow-gradient-text AboutUs_all AboutUs_span">moment count.</span>
-          </h1>
+          {/* Right Navigation Links */}
+          <nav className="flex items-center gap-6 sm:gap-8 text-xs sm:text-sm font-medium text-zinc-300">
+            <Link to="/home" className="hover:text-white transition">
+              Home
+            </Link>
+            <Link to="/home" className="hover:text-white transition">
+              Events
+            </Link>
+            <Link to="/home" className="hover:text-white transition">
+              Artist
+            </Link>
+            <div className="relative group cursor-pointer flex items-center gap-1 hover:text-white transition">
+              <span>Info</span>
+              <span className="text-[10px] leading-none">▾</span>
+              {/* Dropdown */}
+              <div className="absolute top-full right-0 mt-2 w-36 bg-zinc-900 border border-zinc-800 rounded-lg py-2 shadow-xl opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition">
+                <Link to="/about" className="block px-4 py-1.5 text-xs text-white hover:bg-zinc-800">
+                  About Us
+                </Link>
+                <Link to="/terms" className="block px-4 py-1.5 text-xs text-zinc-400 hover:text-white hover:bg-zinc-800">
+                  Terms & Conditions
+                </Link>
+              </div>
+            </div>
 
-          <p className="AboutUs_about-hero-description AboutUs_all AboutUs_p">
-            EventsFare is a gateway to unforgettable experiences — connecting passionate
-            organizers with people who live for great events.
+            {/* Profile Menu Container */}
+            <div className="relative" ref={profileRef}>
+              <button
+                type="button"
+                onClick={() => setProfileOpen(!profileOpen)}
+                aria-label="Open profile"
+                className="flex items-center gap-2 text-zinc-300 hover:text-white transition cursor-pointer"
+              >
+                <span className="hidden sm:inline">{session ? session.name || "Profile" : "Sign in"}</span>
+                <div className="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-500 transition">
+                  <User size={15} />
+                </div>
+              </button>
+
+              {profileOpen && (
+                <div className="absolute right-0 top-full mt-3 w-56 bg-[#141117] border border-[#2c2230] rounded-xl shadow-2xl py-2 z-50 text-white animate-in fade-in slide-in-from-top-2 duration-150">
+                  {session && (
+                    <div className="px-4 py-2 border-b border-[#231b26]">
+                      <div className="font-semibold text-sm text-white truncate">
+                        {session.name || session.fullName || "User Account"}
+                      </div>
+                      {session.email && (
+                        <div className="text-xs text-zinc-400 truncate mt-0.5">
+                          {session.email}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="py-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        navigate(session ? "/profile" : "/login");
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                    >
+                      <User size={15} />
+                      <span>My Profile</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        navigate("/favourites");
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                    >
+                      <Heart size={15} />
+                      <span>Your Favourites</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        navigate("/wishlist");
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                    >
+                      <Bookmark size={15} />
+                      <span>Your Wishlist</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        navigate(session ? "/profile" : "/login", { state: { activePage: "EFWallet" } });
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                    >
+                      <Wallet size={15} />
+                      <span>EF Wallet</span>
+                    </button>
+                  </div>
+
+                  <div className="border-t border-[#231b26] pt-1">
+                    {session ? (
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full px-4 py-2 text-left text-sm text-red-400 hover:text-red-300 hover:bg-[#2e141a] flex items-center gap-3 transition cursor-pointer"
+                      >
+                        <LogOut size={15} />
+                        <span>Log Out</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileOpen(false);
+                          navigate("/login");
+                        }}
+                        className="w-full px-4 py-2 text-left text-sm text-emerald-400 hover:text-emerald-300 hover:bg-[#12281e] flex items-center gap-3 transition cursor-pointer"
+                      >
+                        <LogIn size={15} />
+                        <span>Sign In</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* ========================================================
+          HERO SECTION (With Full Background Image)
+      ======================================================== */}
+      <section className="relative w-full pt-20 sm:pt-28 pb-28 sm:pb-36 overflow-hidden bg-black flex items-center">
+        {/* Full Hero Background Graphic */}
+        <div className="absolute inset-0 w-full h-full pointer-events-none select-none z-0">
+          <img
+            src="/images/about-hero-bg.jpg"
+            alt="Hero Background"
+            className="w-full h-full object-cover object-right-bottom"
+          />
+          {/* Subtle gradient on small screens to guarantee 100% text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent sm:hidden" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+          <div className="max-w-xl">
+            {/* Main Headline */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+              We make every <br />
+              <span className="text-[#ffff33]">moment count.</span>
+            </h1>
+
+            {/* Subheading */}
+            <p className="mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg">
+              EventsFare is a gateway to unforgettable experiences. Connecting passionate organizers
+              with people who live for great events.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigate("/home")}
+                className="inline-flex items-center gap-2.5 bg-[#ffff40] hover:bg-[#ffea20] text-black font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-md cursor-pointer"
+              >
+                <Play size={13} fill="currentColor" />
+                <span>Explore Events</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate("/home")}
+                className="inline-flex items-center gap-2 bg-black/60 hover:bg-zinc-900 border border-zinc-700/80 hover:border-zinc-500 text-white font-medium text-xs sm:text-sm px-6 py-3 rounded-full transition cursor-pointer backdrop-blur-sm"
+              >
+                <span>For Organizers</span>
+                <ArrowUpRight size={15} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          STATS SECTION (4 Clean Dark Cards)
+      ======================================================== */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 mt-8 sm:mt-12 mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl py-6 px-4 text-center hover:border-zinc-700 transition">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">2M+</h3>
+            <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-1">Tickets Sold</p>
+          </div>
+
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl py-6 px-4 text-center hover:border-zinc-700 transition">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">50K+</h3>
+            <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-1">Events Hosted</p>
+          </div>
+
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl py-6 px-4 text-center hover:border-zinc-700 transition">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">500+</h3>
+            <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-1">Cities Covered</p>
+          </div>
+
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl py-6 px-4 text-center hover:border-zinc-700 transition">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">98%</h3>
+            <p className="text-xs sm:text-sm text-zinc-400 font-medium mt-1">Satisfaction Rate</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          OUR MISSION & OUR VISION
+      ======================================================== */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Our Mission */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-3xl p-8 sm:p-10 flex flex-col justify-between hover:border-zinc-700 transition">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+                Our Mission
+              </h2>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#ffff33] mb-5 leading-snug">
+                Simplify. Connect. <br />
+                Celebrate.
+              </h3>
+              <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                At EventsFare, our mission is to simplify event planning and discovery — making
+                memorable experiences accessible to everyone. We empower organizers with intuitive
+                tools and connect attendees to a vibrant world of events, fostering community and
+                joy through shared moments.
+              </p>
+            </div>
+          </div>
+
+          {/* Our Vision */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-3xl p-8 sm:p-10 flex flex-col justify-between hover:border-zinc-700 transition">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+                Our Vision
+              </h2>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#ffff33] mb-5 leading-snug">
+                A world full of shared <br />
+                moments.
+              </h3>
+              <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                We envision a world where every great event finds its perfect audience. EventsFare
+                strives to be the most trusted and loved events platform — where discovery is
+                effortless, booking is seamless, and every experience creates a lasting memory worth
+                cherishing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          COMMUNITY CALLOUT BANNER
+      ======================================================== */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 mb-20">
+        <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 sm:px-8 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-5 hover:border-zinc-700 transition">
+          <p className="text-white text-sm sm:text-base font-medium leading-relaxed text-center sm:text-left">
+            EventsFare brings{" "}
+            <span className="text-[#ffff33] font-bold">organizers</span> and{" "}
+            <span className="text-[#ffff33] font-bold">users</span> together to discover{" "}
+            <span className="text-[#ffff33] font-bold">unforgettable moments.</span>
           </p>
 
-          <div className="AboutUs_about-hero-cta-group AboutUs_all AboutUs_div">
-            <button className="AboutUs_btn-yellow-explore AboutUs_all AboutUs_button">
-              <PlayIcon />
-              <span className="AboutUs_all AboutUs_span">Explore Events</span>
-            </button>
-            <button className="AboutUs_btn-dark-organizers AboutUs_all AboutUs_button">
-              <span className="AboutUs_all AboutUs_span">For Organizers</span>
-              <ArrowUpRight />
-            </button>
-          </div>
-        </section>
-
-        <section className="AboutUs_about-stats-grid AboutUs_all AboutUs_section">
-          <div className="AboutUs_stat-card AboutUs_all AboutUs_div">
-            <div className="AboutUs_stat-icon-wrap AboutUs_yellow-bg AboutUs_all AboutUs_div">🏷️</div>
-            <div className="AboutUs_stat-info AboutUs_all AboutUs_div">
-              <h3 className="AboutUs_all AboutUs_h3">2M+</h3>
-              <p className="AboutUs_all AboutUs_p">Tickets Sold</p>
-            </div>
-          </div>
-
-          <div className="AboutUs_stat-card AboutUs_all AboutUs_div">
-            <div className="AboutUs_stat-icon-wrap AboutUs_cyan-bg AboutUs_all AboutUs_div">👥</div>
-            <div className="AboutUs_stat-info AboutUs_all AboutUs_div">
-              <h3 className="AboutUs_all AboutUs_h3">50K+</h3>
-              <p className="AboutUs_all AboutUs_p">Events Hosted</p>
-            </div>
-          </div>
-
-          <div className="AboutUs_stat-card AboutUs_all AboutUs_div">
-            <div className="AboutUs_stat-icon-wrap AboutUs_gold-bg AboutUs_all AboutUs_div">⭐</div>
-            <div className="AboutUs_stat-info AboutUs_all AboutUs_div">
-              <h3 className="AboutUs_all AboutUs_h3">500+</h3>
-              <p className="AboutUs_all AboutUs_p">Cities Covered</p>
-            </div>
-          </div>
-
-          <div className="AboutUs_stat-card AboutUs_all AboutUs_div">
-            <div className="AboutUs_stat-icon-wrap AboutUs_green-bg AboutUs_all AboutUs_div">💛</div>
-            <div className="AboutUs_stat-info AboutUs_all AboutUs_div">
-              <h3 className="AboutUs_all AboutUs_h3">98%</h3>
-              <p className="AboutUs_all AboutUs_p">Satisfaction Rate</p>
-            </div>
-          </div>
-        </section>
-
-      
-        {/* ==========================================
-            SECTION 3: MISSION & VISION CARDS
-        ========================================== */}
-        <section className="AboutUs_mission-vision-grid AboutUs_all AboutUs_section">
-          {/* Our Mission Card */}
-          <div className="AboutUs_mv-card AboutUs_mission-card AboutUs_all AboutUs_div">
-            <div className="AboutUs_mv-card-header AboutUs_all AboutUs_div">
-              <div className="AboutUs_mv-pill-badge AboutUs_yellow-pill AboutUs_all AboutUs_div">
-                <span className="AboutUs_all AboutUs_span">OUR MISSION</span>
-              </div>
-              <div className="AboutUs_mv-icon-circle AboutUs_yellow-circle AboutUs_all AboutUs_div">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d2e038" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" />
-                  <circle cx="12" cy="12" r="6" />
-                  <circle cx="12" cy="12" r="2" />
-                </svg>
-              </div>
-            </div>
-
-            <h2 className="AboutUs_all AboutUs_h2">Simplify. Connect. Celebrate.</h2>
-            <div className="AboutUs_mv-accent-bar AboutUs_yellow-accent-bar AboutUs_all AboutUs_div"></div>
-
-            <p className="AboutUs_all AboutUs_p">
-              At EventsFare, our mission is to simplify event planning and
-              discovery — making memorable experiences accessible to
-              everyone. We empower organizers with intuitive tools and
-              connect attendees to a vibrant world of events, fostering
-              community and joy through shared moments.
-            </p>
-          </div>
-
-          {/* Our Vision Card */}
-          <div className="AboutUs_mv-card AboutUs_vision-card AboutUs_all AboutUs_div">
-            <div className="AboutUs_mv-card-header AboutUs_all AboutUs_div">
-              <div className="AboutUs_mv-pill-badge AboutUs_purple-pill AboutUs_all AboutUs_div">
-                <span className="AboutUs_all AboutUs_span">OUR VISION</span>
-              </div>
-              <div className="AboutUs_mv-icon-circle AboutUs_purple-circle AboutUs_all AboutUs_div">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </div>
-            </div>
-
-            <h2 className="AboutUs_all AboutUs_h2">A world full of shared moments.</h2>
-            <div className="AboutUs_mv-accent-bar AboutUs_purple-accent-bar AboutUs_all AboutUs_div"></div>
-
-            <p className="AboutUs_all AboutUs_p">
-              We envision a world where every great event finds its perfect
-              audience. EventsFare strives to be the most trusted and loved
-              events platform — where discovery is effortless, booking is
-              seamless, and every experience creates a lasting memory worth
-              cherishing.
-            </p>
-          </div>
-        </section>
-
-      
-        <section className="AboutUs_about-quote-banner AboutUs_all AboutUs_section">
-          <div className="AboutUs_quote-left-content AboutUs_all AboutUs_div">
-            <span className="AboutUs_quote-mark AboutUs_all AboutUs_span">“</span>
-            <p className="AboutUs_quote-text AboutUs_all AboutUs_p">
-              EventsFare brings <strong className="AboutUs_yellow-bold AboutUs_all AboutUs_strong">organizers</strong> and{" "}
-              <strong className="AboutUs_purple-bold AboutUs_all AboutUs_strong">users</strong> together to discover{" "}
-              <span className="AboutUs_pink-gradient-text AboutUs_all AboutUs_span">unforgettable moments.</span>
-            </p>
-          </div>
-          <button className="AboutUs_quote-cta-btn AboutUs_all AboutUs_button">
-            <span className="AboutUs_all AboutUs_span">Get Started</span>
-            <ArrowUpRight />
+          <button
+            type="button"
+            onClick={() => navigate("/home")}
+            className="inline-flex items-center gap-1.5 bg-[#e5b348] hover:bg-[#f5c358] text-black font-bold text-xs sm:text-sm px-6 py-2.5 rounded-xl whitespace-nowrap transition cursor-pointer shadow-sm shrink-0"
+          >
+            <span>Get Started</span>
+            <ArrowUpRight size={16} />
           </button>
-        </section>
+        </div>
+      </section>
 
-    
-        <section className="AboutUs_who-we-serve-section AboutUs_all AboutUs_section">
-          <div className="AboutUs_serve-header-row AboutUs_all AboutUs_div">
-            <div className="AboutUs_all AboutUs_div">
-              <span className="AboutUs_section-sublabel AboutUs_all AboutUs_span">ABOUT THE PLATFORM</span>
-              <h2 className="AboutUs_section-main-heading AboutUs_all AboutUs_h2">Who we serve</h2>
+      {/* ========================================================
+          WHO WE SERVE SECTION (3 Vertical Cards with Photos)
+      ======================================================== */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 mb-24">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-center mb-10">
+          Who We Serve
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Card 1: Organizers */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-7 flex flex-col items-center hover:border-zinc-700 transition">
+            <span className="text-[10px] font-bold tracking-wider text-[#ffff33] uppercase mb-1.5">
+              BUILT TO EMPOWER CREATORS
+            </span>
+            <h3 className="text-2xl font-extrabold text-white mb-5">Organizers</h3>
+
+            {/* Avatar Photo */}
+            <div className="w-16 h-16 rounded-full overflow-hidden border border-zinc-700/80 mb-6 shadow-md">
+              <img
+                src="/images/about-organizer.png"
+                alt="Organizers"
+                className="w-full h-full object-cover"
+              />
             </div>
-            <p className="AboutUs_serve-header-desc AboutUs_all AboutUs_p">
-              EventsFare is designed for both event organizers and event attendees to thrive in
-              one seamless ecosystem.
+
+            {/* Features */}
+            <div className="w-full space-y-3.5 pt-2">
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Calendar size={15} className="text-[#ffff33] shrink-0" />
+                <span>Easy event creation & management</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Megaphone size={15} className="text-[#ffff33] shrink-0" />
+                <span>Powerful promotional tools</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Target size={15} className="text-[#ffff33] shrink-0" />
+                <span>Trusted audience engagement</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Users */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-7 flex flex-col items-center hover:border-zinc-700 transition">
+            <span className="text-[10px] font-bold tracking-wider text-[#ffff33] uppercase mb-1.5">
+              BUILT FOR EXPERIENCE SEEKERS
+            </span>
+            <h3 className="text-2xl font-extrabold text-white mb-5">Users</h3>
+
+            {/* Avatar Photo */}
+            <div className="w-16 h-16 rounded-full overflow-hidden border border-zinc-700/80 mb-6 shadow-md">
+              <img
+                src="/images/about-user.png"
+                alt="Users"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Features */}
+            <div className="w-full space-y-3.5 pt-2">
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Star size={15} className="text-[#ffff33] shrink-0" />
+                <span>Personalized recommendations</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Zap size={15} className="text-[#ffff33] shrink-0" />
+                <span>Seamless booking & payment</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Ticket size={15} className="text-[#ffff33] shrink-0" />
+                <span>Tickets always at your fingertip</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: Together */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-7 flex flex-col items-center hover:border-zinc-700 transition">
+            <span className="text-[10px] font-bold tracking-wider text-[#ffff33] uppercase mb-1.5">
+              WHERE IT ALL COMES TOGETHER
+            </span>
+            <h3 className="text-2xl font-extrabold text-white mb-5">Together</h3>
+
+            {/* Avatar Photo */}
+            <div className="w-16 h-16 rounded-full overflow-hidden border border-zinc-700/80 mb-6 shadow-md">
+              <img
+                src="/images/about-together.png"
+                alt="Together"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Features */}
+            <div className="w-full space-y-3.5 pt-2">
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Users size={15} className="text-[#ffff33] shrink-0" />
+                <span>A trusted, growing community</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <Heart size={15} className="text-[#ffff33] shrink-0" />
+                <span>Engagement & honest feedback</span>
+              </div>
+              <div className="flex items-center gap-3 text-zinc-300 text-xs sm:text-[13px]">
+                <InfinityIcon size={15} className="text-[#ffff33] shrink-0" />
+                <span>Memories that last forever</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          OUR VALUES SECTION (6 Clean Dark Cards)
+      ======================================================== */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 mb-24">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight text-left mb-8">
+          Our Values
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {/* Value 1: Speed */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 text-left hover:border-zinc-700 transition">
+            <h4 className="text-base sm:text-lg font-bold text-white mb-2">Speed</h4>
+            <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
+              Lightning-fast booking, from discovery to confirmation in seconds.
             </p>
           </div>
 
-          <div className="AboutUs_serve-cards-grid AboutUs_all AboutUs_div">
-         
-            <div className="AboutUs_serve-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_serve-icon-box AboutUs_yellow-icon-box AboutUs_all AboutUs_div">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffff4a" strokeWidth="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                </svg>
-              </div>
-
-              <span className="AboutUs_serve-tag AboutUs_yellow-tag AboutUs_all AboutUs_span">BUILT FOR EVENT CREATORS</span>
-              <h3 className="AboutUs_all AboutUs_h3">Organizers</h3>
-
-              <p className="AboutUs_serve-card-desc AboutUs_all AboutUs_p">
-                Organizers can create, publish and manage events, track ticket sales and distribution
-                through a clear, easy-to-use analytics dashboard.
-              </p>
-
-              <div className="AboutUs_serve-features-list AboutUs_all AboutUs_div">
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">⚡ Easy event creation & management</span>
-                </div>
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">📈 Powerful promotional tools</span>
-                </div>
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">📊 Real-time audience engagement</span>
-                </div>
-              </div>
-            </div>
-
-           
-            <div className="AboutUs_serve-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_serve-icon-box AboutUs_purple-icon-box AboutUs_all AboutUs_div">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-              </div>
-
-              <span className="AboutUs_serve-tag AboutUs_purple-tag AboutUs_all AboutUs_span">BUILT FOR EXPERIENCE SEEKERS</span>
-              <h3 className="AboutUs_all AboutUs_h3">Users</h3>
-
-              <p className="AboutUs_serve-card-desc AboutUs_all AboutUs_p">
-                Users can discover and book tickets for their favorite events, like live concerts,
-                sports, and festivals with ease — all from one place, right at their fingertips.
-              </p>
-
-              <div className="AboutUs_serve-features-list AboutUs_all AboutUs_div">
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">🎯 Personalized event recommendations</span>
-                </div>
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">⚡ Effortless booking & fast checkout</span>
-                </div>
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">🎟️ Instant digital tickets at fingertips</span>
-                </div>
-              </div>
-            </div>
-
-            
-            <div className="AboutUs_serve-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_serve-icon-box AboutUs_red-icon-box AboutUs_all AboutUs_div">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </div>
-
-              <span className="AboutUs_serve-tag AboutUs_red-tag AboutUs_all AboutUs_span">WHERE IT ALL COMES TOGETHER</span>
-              <h3 className="AboutUs_all AboutUs_h3">Together</h3>
-
-              <p className="AboutUs_serve-card-desc AboutUs_all AboutUs_p">
-                EventsFare bridges the gap between organizers and attendees to make every event
-                experience seamless, exciting and memorable for everyone involved in the community.
-              </p>
-
-              <div className="AboutUs_serve-features-list AboutUs_all AboutUs_div">
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">👥 Inclusive, growing community</span>
-                </div>
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">💬 Transparent 2-way feedback</span>
-                </div>
-                <div className="AboutUs_feature-chip AboutUs_all AboutUs_div">
-                  <span className="AboutUs_all AboutUs_span">🤝 Win-win for all stakeholders</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-       
-        <section className="AboutUs_our-values-section AboutUs_all AboutUs_section">
-          <div className="values-header AboutUs_all AboutUs_div">
-            <span className="AboutUs_section-sublabel AboutUs_all AboutUs_span">WHAT WE STAND FOR</span>
-            <h2 className="AboutUs_section-main-heading AboutUs_all AboutUs_h2">Our values</h2>
+          {/* Value 2: Trust */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 text-left hover:border-zinc-700 transition">
+            <h4 className="text-base sm:text-lg font-bold text-white mb-2">Trust</h4>
+            <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
+              Secure payments, verified events, and transparent policies every step.
+            </p>
           </div>
 
-          <div className="AboutUs_values-grid AboutUs_all AboutUs_div">
-
-            <div className="AboutUs_value-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_value-icon-circle AboutUs_green-icon AboutUs_all AboutUs_div">⚡</div>
-              <div className="AboutUs_value-body AboutUs_all AboutUs_div">
-                <h4 className="AboutUs_all AboutUs_h4">Speed</h4>
-                <p className="AboutUs_all AboutUs_p">Fast, responsive booking — no friction from click to ticket confirmation.</p>
-              </div>
-            </div>
-
-           
-            <div className="AboutUs_value-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_value-icon-circle AboutUs_purple-icon AboutUs_all AboutUs_div">🛡️</div>
-              <div className="AboutUs_value-body AboutUs_all AboutUs_div">
-                <h4 className="AboutUs_all AboutUs_h4">Trust</h4>
-                <p className="AboutUs_all AboutUs_p">Secure payments, verified events, and transparent policy guidelines.</p>
-              </div>
-            </div>
-
-           
-            <div className="AboutUs_value-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_value-icon-circle AboutUs_red-icon AboutUs_all AboutUs_div">😊</div>
-              <div className="AboutUs_value-body AboutUs_all AboutUs_div">
-                <h4 className="AboutUs_all AboutUs_h4">Delight</h4>
-                <p className="AboutUs_all AboutUs_p">Thoughtfully designed features that make every interaction enjoyable.</p>
-              </div>
-            </div>
-
-          
-            <div className="AboutUs_value-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_value-icon-circle AboutUs_teal-icon AboutUs_all AboutUs_div">🌐</div>
-              <div className="AboutUs_value-body AboutUs_all AboutUs_div">
-                <h4 className="AboutUs_all AboutUs_h4">Accessibility</h4>
-                <p className="AboutUs_all AboutUs_p">Empowering everyone — seamless for all devices, locations, and users.</p>
-              </div>
-            </div>
-
-           
-            <div className="AboutUs_value-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_value-icon-circle AboutUs_orange-icon AboutUs_all AboutUs_div">🚀</div>
-              <div className="AboutUs_value-body AboutUs_all AboutUs_div">
-                <h4 className="AboutUs_all AboutUs_h4">Growth</h4>
-                <p className="AboutUs_all AboutUs_p">Empowering event organizers to reach, earn and expand their audience.</p>
-              </div>
-            </div>
-
-           
-            <div className="AboutUs_value-card AboutUs_all AboutUs_div">
-              <div className="AboutUs_value-icon-circle AboutUs_blue-icon AboutUs_all AboutUs_div">🌟</div>
-              <div className="AboutUs_value-body AboutUs_all AboutUs_div">
-                <h4 className="AboutUs_all AboutUs_h4">Excellence</h4>
-                <p className="AboutUs_all AboutUs_p">Setting high standards for event discovery, ticketing, and support.</p>
-              </div>
-            </div>
+          {/* Value 3: Delight */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 text-left hover:border-zinc-700 transition">
+            <h4 className="text-base sm:text-lg font-bold text-white mb-2">Delight</h4>
+            <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
+              Beautiful, intuitive experiences that make you look forward to every event.
+            </p>
           </div>
-        </section>
-      </main>
 
+          {/* Value 4: Accessibility */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 text-left hover:border-zinc-700 transition">
+            <h4 className="text-base sm:text-lg font-bold text-white mb-2">Accessibility</h4>
+            <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
+              Great events for everyone across cities, budgets, and interests.
+            </p>
+          </div>
+
+          {/* Value 5: Growth */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 text-left hover:border-zinc-700 transition">
+            <h4 className="text-base sm:text-lg font-bold text-white mb-2">Growth</h4>
+            <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
+              Empowering organizers to grow their reach and revenue effortlessly.
+            </p>
+          </div>
+
+          {/* Value 6: Excellence */}
+          <div className="bg-[#0c0c11] border border-zinc-800/80 rounded-2xl p-6 text-left hover:border-zinc-700 transition">
+            <h4 className="text-base sm:text-lg font-bold text-white mb-2">Excellence</h4>
+            <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed">
+              Setting the standard for event discovery, booking, and experience.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          FOOTER (With Theater Seats Background)
+      ======================================================== */}
       <Footer />
     </div>
   );

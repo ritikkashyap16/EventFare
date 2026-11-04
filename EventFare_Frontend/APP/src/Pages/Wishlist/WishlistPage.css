@@ -1,0 +1,646 @@
+/* ========================================================
+   YOUR WISHLIST PAGE STYLES (MATCHING REFERENCE MOCKUP)
+======================================================== */
+
+.wish-page-root {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #070507;
+  color: #ffffff;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  background-image: radial-gradient(ellipse 70% 35% at 50% 0%, rgba(146, 20, 36, 0.22) 0%, rgba(18, 9, 14, 0.75) 50%, #070507 90%);
+  background-repeat: no-repeat;
+}
+
+/* ========================================================
+   NAVBAR
+======================================================== */
+.wish-navbar {
+  width: 100%;
+  padding: 20px 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 50;
+  background: transparent;
+}
+
+.wish-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.wish-brand-link {
+  display: flex;
+  align-items: center;
+}
+
+.wish-brand-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* White Circular Search Button */
+.wish-search-container {
+  display: flex;
+  align-items: center;
+}
+
+.wish-search-circle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #070507;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.wish-search-circle-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(0.95);
+}
+
+.wish-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  animation: wishSearchSlide 0.2s ease-out;
+}
+
+@keyframes wishSearchSlide {
+  from {
+    opacity: 0;
+    width: 60px;
+  }
+  to {
+    opacity: 1;
+    width: 220px;
+  }
+}
+
+.wish-search-input {
+  width: 220px;
+  background: #181318;
+  border: 1px solid #362530;
+  border-radius: 20px;
+  padding: 6px 36px 6px 14px;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.wish-search-input:focus {
+  border-color: #ef4444;
+}
+
+.wish-search-icon-inside {
+  position: absolute;
+  right: 12px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.wish-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #d1d5db;
+}
+
+.wish-nav-link {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.wish-nav-link:hover {
+  color: #ffffff;
+}
+
+.wish-dropdown-wrap {
+  position: relative;
+}
+
+.wish-dropdown-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #d1d5db;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.wish-dropdown-btn:hover {
+  color: #ffffff;
+}
+
+.wish-dropdown-arrow {
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+.wish-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  width: 170px;
+  background: #151013;
+  border: 1px solid #2e1c23;
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  z-index: 100;
+}
+
+.wish-dropdown-item {
+  display: block;
+  padding: 9px 18px;
+  color: #9ca3af;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.wish-dropdown-item:hover {
+  background: #24141b;
+  color: #ffffff;
+}
+
+/* Profile Dropdown Wrap */
+.wish-profile-wrap {
+  position: relative;
+}
+
+.wish-auth-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e5e7eb;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.wish-auth-btn:hover {
+  color: #ffffff;
+}
+
+.wish-avatar-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: transparent;
+}
+
+/* The Profile Dropdown Menu */
+.wish-profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  width: 230px;
+  background: #141117;
+  border: 1px solid #2c2230;
+  border-radius: 14px;
+  padding: 8px 0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+  z-index: 100;
+  animation: wishDropSlide 0.18s ease-out;
+}
+
+@keyframes wishDropSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wish-profile-dropdown-user {
+  padding: 10px 16px 8px;
+}
+
+.wish-profile-dropdown-user .name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.wish-profile-dropdown-user .email {
+  font-size: 11.5px;
+  color: #8c8c9e;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-profile-dropdown-divider {
+  height: 1px;
+  background: #231b26;
+  margin: 6px 0;
+}
+
+.wish-profile-item {
+  width: 100%;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d1d5db;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.wish-profile-item:hover {
+  background: #231926;
+  color: #ffffff;
+}
+
+.wish-profile-item.active {
+  background: #291b26;
+  color: #facc15;
+}
+
+.wish-profile-item.logout-red {
+  color: #f87171;
+}
+
+.wish-profile-item.logout-red:hover {
+  background: #2e141a;
+  color: #ef4444;
+}
+
+.wish-profile-item.signin-green {
+  color: #34d399;
+}
+
+/* ========================================================
+   MAIN CONTENT
+======================================================== */
+.wish-main-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 48px 60px;
+  width: 100%;
+}
+
+.wish-header-section {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 28px;
+}
+
+.wish-page-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+}
+
+.wish-page-subtitle {
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+  max-width: 600px;
+}
+
+/* Category Button */
+.wish-category-wrapper {
+  position: relative;
+  align-self: flex-start;
+}
+
+.wish-category-btn {
+  background: #110e13;
+  border: 1px solid #271f28;
+  border-radius: 8px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.wish-category-btn:hover {
+  background: #18131a;
+  border-color: #443346;
+}
+
+.wish-cat-arrow {
+  color: #8c8c9e;
+  transition: transform 0.2s ease;
+}
+
+.wish-cat-arrow.open {
+  transform: rotate(180deg);
+}
+
+.wish-category-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  width: 190px;
+  background: #141117;
+  border: 1px solid #2e2231;
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8);
+  z-index: 100;
+}
+
+.wish-cat-item {
+  width: 100%;
+  padding: 9px 16px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #d1d5db;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+  font-family: inherit;
+}
+
+.wish-cat-item:hover {
+  background: #231b26;
+  color: #ffffff;
+}
+
+.wish-cat-item.selected {
+  background: #271b26;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ========================================================
+   GRID (5 Columns)
+======================================================== */
+.wish-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px 18px;
+  margin-bottom: 40px;
+}
+
+.wish-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.wish-poster-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 2.92;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141016;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+.wish-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wish-poster-wrap:hover .wish-poster-img {
+  transform: scale(1.04);
+}
+
+.wish-new-release-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.wish-card-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wish-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 3px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.wish-card-title:hover {
+  color: #ef4444;
+}
+
+.wish-card-lang {
+  font-size: 12.5px;
+  color: #9ca3af;
+  line-height: 1.35;
+}
+
+.wish-card-genre {
+  font-size: 12.5px;
+  color: #9ca3af;
+  line-height: 1.35;
+}
+
+.wish-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wish-btn-book {
+  background: #c82333;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.wish-btn-book:hover {
+  background: #dc2626;
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.wish-btn-readmore {
+  background: #0d0a0f;
+  border: 1px solid #261f28;
+  color: #d1d5db;
+  border-radius: 6px;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.wish-btn-readmore:hover {
+  border-color: #48394b;
+  color: #ffffff;
+  background: #17121b;
+}
+
+/* ========================================================
+   LOAD MORE SECTION
+======================================================== */
+.wish-load-more-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px 0 50px;
+}
+
+.wish-load-more-btn {
+  background: #0f0c12;
+  border: 1px solid #362939;
+  border-radius: 8px;
+  padding: 10px 38px;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.wish-load-more-btn:hover {
+  background: #1a1420;
+  border-color: #554159;
+  transform: translateY(-1px);
+}
+
+.wish-all-loaded-pill {
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: #151118;
+  border: 1px solid #271f2a;
+  color: #8c8c9e;
+  font-size: 12px;
+}
+
+.wish-counter-text {
+  font-size: 13px;
+  color: #8c8c9e;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .wish-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .wish-navbar {
+    padding: 16px 24px;
+  }
+  .wish-main-container {
+    padding: 16px 24px 60px;
+  }
+  .wish-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .wish-page-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 680px) {
+  .wish-nav-right {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .wish-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .wish-card-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

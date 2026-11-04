@@ -1,335 +1,613 @@
-﻿/* ==========================================
-   TERMS & CONDITIONS PAGE STYLES
-========================================== */
+/* ========================================================
+   TERMS & CONDITIONS PAGE STYLES (MATCHING REFERENCE DESIGN)
+======================================================== */
 
-.TermsConditions_terms-page {
+.tc-page-root {
   min-height: 100vh;
-  background-color: #06060a;
+  background-color: #07070a;
   color: #ffffff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ==========================================
+   TOP NAVIGATION BAR
+========================================== */
+.tc-navbar-wrapper {
+  width: 100%;
+  background: rgba(7, 7, 10, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tc-navbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tc-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.tc-brand-logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.tc-brand-logo-img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+.tc-search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tc-search-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.tc-search-circle-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.04);
+}
+
+.tc-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tc-search-input {
+  width: 220px;
+  background: #14141e;
+  color: #ffffff;
+  font-size: 12px;
+  border-radius: 9999px;
+  padding: 6px 14px 6px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.tc-search-input:focus {
+  border-color: #d2e038;
+}
+
+.tc-search-icon-inside {
+  position: absolute;
+  left: 12px;
+  color: #8c8c9e;
+  pointer-events: none;
+}
+
+.tc-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.tc-nav-link {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.tc-nav-link:hover {
+  color: #ffffff;
+}
+
+.tc-nav-dropdown-wrapper {
   position: relative;
 }
 
-.TermsConditions_terms-main-wrapper {
-  max-width: 980px;
+.tc-nav-dropdown-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #d1d5db;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tc-nav-dropdown-btn:hover {
+  color: #ffffff;
+}
+
+.tc-dropdown-arrow {
+  font-size: 11px;
+  margin-top: 1px;
+}
+
+.tc-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 160px;
+  background: #111219;
+  border: 1px solid #20222f;
+  border-radius: 10px;
+  padding: 6px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  z-index: 100;
+}
+
+.tc-dropdown-item {
+  display: block;
+  padding: 8px 16px;
+  color: #9ca3af;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.tc-dropdown-item:hover,
+.tc-dropdown-item.active {
+  background: #1c1d29;
+  color: #ffffff;
+}
+
+.tc-nav-auth-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.15s ease;
+}
+
+.tc-nav-auth-link:hover {
+  color: #ffffff;
+}
+
+.tc-avatar-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+/* Profile Dropdown Container & Menu */
+.tc-profile-wrap {
+  position: relative;
+}
+
+.tc-auth-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d1d5db;
+  background: transparent;
+  border: none;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.tc-auth-btn:hover {
+  color: #ffffff;
+}
+
+.tc-profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  width: 230px;
+  background: #141117;
+  border: 1px solid #2c2230;
+  border-radius: 14px;
+  padding: 8px 0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+  z-index: 100;
+  animation: tcDropSlide 0.18s ease-out;
+}
+
+@keyframes tcDropSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tc-profile-dropdown-user {
+  padding: 10px 16px 8px;
+}
+
+.tc-profile-dropdown-user .name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tc-profile-dropdown-user .email {
+  font-size: 11.5px;
+  color: #8c8c9e;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tc-profile-dropdown-divider {
+  height: 1px;
+  background: #231b26;
+  margin: 6px 0;
+}
+
+.tc-profile-item {
+  width: 100%;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #d1d5db;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.tc-profile-item:hover {
+  background: #231926;
+  color: #ffffff;
+}
+
+.tc-profile-item.logout-red {
+  color: #f87171;
+}
+
+.tc-profile-item.logout-red:hover {
+  background: #2e141a;
+  color: #ef4444;
+}
+
+.tc-profile-item.signin-green {
+  color: #34d399;
+}
+
+/* ==========================================
+   MAIN CONTENT CONTAINER
+========================================== */
+.tc-content-container {
+  max-width: 960px;
   margin: 0 auto;
-  padding: 120px 24px 80px;
+  padding: 28px 24px 60px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+}
+
+/* Shared Card Styling */
+.tc-card {
+  background: #0f1015;
+  border: 1px solid #1c1d27;
+  border-radius: 16px;
+  padding: 26px 30px;
 }
 
 /* ==========================================
    1. HEADER METADATA CARD
 ========================================== */
-.TermsConditions_terms-header-card {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 20px;
-  padding: 28px 32px;
+.tc-header-card {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
-.TermsConditions_terms-header-top {
+.tc-header-top-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 20px;
-}
-
-.TermsConditions_title-left {
-  display: flex;
-  align-items: center;
   gap: 16px;
 }
 
-.TermsConditions_icon-box-yellow {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: #181a0e;
-  border: 1px solid #2e3314;
+.tc-header-title-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.tc-header-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
-.TermsConditions_title-text .TermsConditions_h1 {
-  font-size: 24px;
-  font-weight: 800;
+.tc-main-heading {
+  font-size: 21px;
+  font-weight: 700;
   color: #ffffff;
   margin: 0 0 4px 0;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.3px;
 }
 
-.TermsConditions_title-text .TermsConditions_p {
-  font-size: 13px;
+.tc-sub-heading {
+  font-size: 12.5px;
   color: #8c8c9e;
   margin: 0;
 }
 
-.TermsConditions_badge-yellow-binding {
-  background: #181a0e;
-  border: 1.5px solid #d2e038;
-  color: #d2e038;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 20px;
-  display: flex;
+.tc-badge-binding {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid #d2e038;
+  background: rgba(210, 224, 56, 0.04);
+  color: #d2e038;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.TermsConditions_badge-yellow-binding .TermsConditions_dot {
+.tc-badge-dot {
   font-size: 14px;
   line-height: 1;
 }
 
-/* Metadata 4-Column Grid */
-.TermsConditions_terms-meta-grid {
+.tc-meta-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding-top: 10px;
+  gap: 16px;
+  padding-top: 6px;
 }
 
-.TermsConditions_meta-col {
+.tc-meta-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 0;
-  border-right: none;
+  gap: 5px;
 }
 
-.TermsConditions_meta-col.no-border {
-  border-right: none;
-}
-
-.TermsConditions_meta-label {
-  font-size: 11px;
+.tc-meta-label {
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #666678;
+  color: #646477;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
 }
 
-.TermsConditions_meta-value {
-  font-size: 15px;
+.tc-meta-value {
+  font-size: 13.5px;
   font-weight: 600;
   color: #ffffff;
 }
 
 /* ==========================================
-   2. SECTION CARDS SHARED STYLES
+   2. SECTION CARDS
 ========================================== */
-.TermsConditions_terms-section-card {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 20px;
-  padding: 32px;
+.tc-section-card {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
-.TermsConditions_section-header-row {
+.tc-section-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 10px;
 }
 
-.TermsConditions_section-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.TermsConditions_section-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #181a0e;
-  border: 1px solid #2e3314;
+.tc-section-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.TermsConditions_section-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: #666677;
-  letter-spacing: 0.5px;
-}
-
-.TermsConditions_section-title-wrap .TermsConditions_h2 {
-  font-size: 20px;
+.tc-section-title {
+  font-size: 16.5px;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
-  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: -0.2px;
 }
 
-/* Section Body Typography */
-.TermsConditions_section-content-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.tc-section-num {
   font-size: 14px;
-  line-height: 1.65;
-  color: #9d9db0;
-}
-
-.TermsConditions_section-content-body .TermsConditions_p {
-  margin: 0;
-}
-
-.TermsConditions_section-content-body .TermsConditions_strong {
-  color: #ffffff;
-}
-
-/* Warning Yellow Box */
-.TermsConditions_terms-warning-box {
-  background: #181a0e;
-  border: 1px solid #363b14;
-  border-radius: 12px;
-  padding: 16px 20px;
-}
-
-.TermsConditions_terms-warning-box .TermsConditions_p {
-  color: #ffff4a;
   font-weight: 600;
+  color: #8c8c9e;
+}
+
+.tc-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   font-size: 13.5px;
+  line-height: 1.65;
+  color: #9c9cb0;
+}
+
+.tc-section-body p {
+  margin: 0;
+}
+
+.tc-section-body strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Warning Yellow/Olive Callout Box */
+.tc-warning-callout {
+  background: #14160c;
+  border: 1px solid #d2e038;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 2px 0;
+}
+
+.tc-warning-callout p {
+  color: #facc15;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.5;
   margin: 0;
 }
 
-/* Representations List (Numbered Chips) */
-.TermsConditions_representations-list {
+/* Representations & Prohibited Lists */
+.tc-chip-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   margin-top: 4px;
 }
 
-.TermsConditions_rep-item-chip {
-  background: #141420;
-  border: 1px solid #222234;
-  border-radius: 12px;
-  padding: 12px 18px;
+.tc-chip-item {
+  background: #13141d;
+  border: 1px solid #1d1f2b;
+  border-radius: 10px;
+  padding: 11px 16px;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  font-size: 13.5px;
-  color: #d1d1e0;
+  font-size: 13px;
   line-height: 1.5;
+  color: #cfcfe0;
 }
 
-.TermsConditions_rep-num {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #181a0e;
-  border: 1px solid #2e3314;
+.tc-chip-num {
   color: #d2e038;
-  font-size: 11px;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-/* Prohibited List (Red Cross Chips) */
-.TermsConditions_prohibited-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.TermsConditions_prohibited-item-chip {
-  background: #141420;
-  border: 1px solid #222234;
-  border-radius: 12px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  font-size: 13.5px;
-  color: #d1d1e0;
+  font-size: 13px;
+  min-width: 14px;
   line-height: 1.5;
+  flex-shrink: 0;
 }
 
-.TermsConditions_red-cross {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #1e1214;
-  border: 1px solid #3b1c20;
-  color: #f87171;
-  font-size: 10px;
+/* Prohibited Activities Red Cross List */
+.tc-prohibited-chip {
+  background: #161215;
+  border: 1px solid #2b171c;
+}
+
+.tc-prohibited-x {
+  color: #ef4444;
+  font-size: 11.5px;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  min-width: 14px;
+  line-height: 1.5;
   flex-shrink: 0;
   margin-top: 1px;
 }
 
-.TermsConditions_mt-16 {
-  margin-top: 8px;
+.tc-mt-4 {
+  margin-top: 6px;
 }
 
-/* Bottom Copyright Strip */
-.TermsConditions_terms-bottom-copyright {
+/* ==========================================
+   BOTTOM COPYRIGHT NOTICE
+========================================== */
+.tc-bottom-copyright {
   text-align: center;
-  font-size: 12.5px;
-  color: #666677;
-  padding: 20px 0 10px;
+  font-size: 12px;
+  color: #555566;
+  padding: 24px 10px 10px;
+  letter-spacing: 0.1px;
 }
 
-/* Responsive Media Queries */
-@media (max-width: 800px) {
-  .TermsConditions_terms-meta-grid {
+/* ==========================================
+   RESPONSIVE QUERIES
+========================================== */
+@media (max-width: 860px) {
+  .tc-meta-row {
     grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
 
-  .TermsConditions_meta-col {
-    border-bottom: 1px solid #222234;
+  .tc-content-container {
+    padding: 24px 16px 50px;
   }
 
-  .TermsConditions_meta-col:nth-child(2) {
-    border-right: none;
+  .tc-card {
+    padding: 22px 20px;
   }
 }
 
-@media (max-width: 600px) {
-  .TermsConditions_terms-main-wrapper {
-    padding: 100px 16px 60px;
+@media (max-width: 640px) {
+  .tc-nav-right {
+    gap: 16px;
+    font-size: 12.5px;
   }
 
-  .TermsConditions_terms-header-top {
+  .tc-header-top-row {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .TermsConditions_terms-meta-grid {
+  .tc-meta-row {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .TermsConditions_meta-col {
-    border-right: none;
+  .tc-card {
+    padding: 20px 16px;
   }
 
-  .TermsConditions_terms-section-card {
-    padding: 24px 20px;
+  .tc-main-heading {
+    font-size: 19px;
+  }
+
+  .tc-section-title {
+    font-size: 15.5px;
   }
 }
-

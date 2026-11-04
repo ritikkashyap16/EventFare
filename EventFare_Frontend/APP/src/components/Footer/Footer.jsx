@@ -1,7 +1,15 @@
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 import { footerLinks } from "./FooterLink.js";
 
 function FooterColumn({ title, links }) {
+  const getHref = (link) => {
+    if (link === "About Us") return "/about";
+    if (link === "Terms of Service" || link === "Terms & Conditions") return "/terms";
+    if (link === "In Theaters" || link === "In Theatres") return "/in-theatres";
+    return "#";
+  };
+
   return (
     <div className="flex min-w-[120px]  flex-col gap-10">
       <h4 className="font-manrope text-base font-medium text-neutral-50">
@@ -9,15 +17,26 @@ function FooterColumn({ title, links }) {
       </h4>
 
       <div className="flex flex-col gap-4">
-        {links.map((link) => (
-          <a
-            key={link}
-            href="#"
-            className="font-manrope text-sm text-neutral-300 transition visited:text-neutral-300 hover:text-white"
-          >
-            {link}
-          </a>
-        ))}
+        {links.map((link) => {
+          const to = getHref(link);
+          return to !== "#" ? (
+            <Link
+              key={link}
+              to={to}
+              className="font-manrope text-sm text-neutral-300 transition visited:text-neutral-300 hover:text-white"
+            >
+              {link}
+            </Link>
+          ) : (
+            <a
+              key={link}
+              href="#"
+              className="font-manrope text-sm text-neutral-300 transition visited:text-neutral-300 hover:text-white"
+            >
+              {link}
+            </a>
+          );
+        })}
       </div>
     </div>
   );

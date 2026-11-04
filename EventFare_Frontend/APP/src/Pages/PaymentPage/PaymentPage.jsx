@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar/Navbar.jsx";
 import ProgressSteps from "../../components/ProgressBar/ProgressBar.jsx";
 import PaymentMethods from "../../components/PaymentMethods/PaymentMethods.jsx";
 import Footer from "../../components/Footer/Footer.jsx";
+import OffersModal from "./OffersModal.jsx";
 import { getPaymentPageData } from "./PaymentPage_data.js";
 import { recordBookingTransition } from "../FoodDrinksPage/BookingData.js";
 
@@ -21,39 +22,6 @@ function PaymentLoaderModal({ activePaymentLabel, onComplete }) {
         <div className="PaymentPage_modal-spinner" />
         <h3>Redirecting to Gateway...</h3>
         <p>Processing via {activePaymentLabel}</p>
-      </div>
-    </div>
-  );
-}
-
-function AvailableOffersModal({ onClose, currentlyAppliedCode, onSelectOffer }) {
-  const offers = [
-    { code: "EVENT500", amount: 500, type: "fixed" },
-    { code: "WELCOME10", amount: 10, type: "percentage" },
-    { code: "FAREC50", amount: 250, type: "fixed" },
-  ];
-
-  return (
-    <div className="PaymentPage_custom-modal-overlay" onClick={onClose}>
-      <div className="PaymentPage_offers-modal" onClick={(event) => event.stopPropagation()}>
-        <div className="PaymentPage_offers-modal-header">
-          <h3>Available Offers</h3>
-          <button type="button" onClick={onClose}>×</button>
-        </div>
-        {offers.map((offer) => (
-          <button
-            type="button"
-            className={`PaymentPage_offer-row${currentlyAppliedCode === offer.code ? " PaymentPage_offer-selected" : ""}`}
-            key={offer.code}
-            onClick={() => {
-              onSelectOffer({ ...offer });
-              onClose();
-            }}
-          >
-            <span><strong>{offer.code}</strong><small>{offer.type === "percentage" ? `${offer.amount}% off` : `₹${offer.amount} off`}</small></span>
-            <span>{currentlyAppliedCode === offer.code ? "Applied" : "Apply"}</span>
-          </button>
-        ))}
       </div>
     </div>
   );
@@ -134,6 +102,10 @@ function PaymentPage() {
     if (!code) return;
 
     const couponsMap = {
+      UPI150: { code: "UPI150", amount: 150, type: "fixed" },
+      HDFC10: { code: "HDFC10", amount: 300, type: "fixed" },
+      AXIS200: { code: "AXIS200", amount: 200, type: "fixed" },
+      PAYTM100: { code: "PAYTM100", amount: 100, type: "fixed" },
       FIRST10: { code: "FIRST10", amount: 835, type: "fixed" },
       MOVIE20: { code: "MOVIE20", amount: 1505, type: "fixed" },
       WEEKEND15: { code: "WEEKEND15", amount: 1129, type: "fixed" },
@@ -328,12 +300,14 @@ function PaymentPage() {
       )}
 
       {showOffersModal && (
-        <AvailableOffersModal
+        <OffersModal
+          isOpen={showOffersModal}
           onClose={() => setShowOffersModal(false)}
           currentlyAppliedCode={appliedCoupon?.code}
           onSelectOffer={(selectedOfferData) => {
             handleApplyCoupon(selectedOfferData);
           }}
+          orderTotal={baseTotal}
         />
       )}
 

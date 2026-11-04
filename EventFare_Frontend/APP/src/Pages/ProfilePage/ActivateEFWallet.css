@@ -1,0 +1,906 @@
+/* ========================================================
+   ACTIVATE EF WALLET PAGE STYLES (MATCHING REFERENCE MOCKUPS)
+======================================================== */
+
+.wallet-act-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #070507;
+  color: #ffffff;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(138, 22, 38, 0.28) 0%, rgba(18, 10, 14, 0.8) 55%, #070507 90%);
+  background-repeat: no-repeat;
+}
+
+/* TOP NAVBAR */
+.wallet-act-nav {
+  width: 100%;
+  background: transparent;
+  padding: 20px 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 50;
+}
+
+.wallet-act-nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.wallet-act-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.wallet-act-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.wallet-act-nav-link {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  cursor: pointer;
+}
+
+.wallet-act-nav-link:hover {
+  color: #ffffff;
+}
+
+.wallet-act-dropdown-wrap {
+  position: relative;
+}
+
+.wallet-act-dropdown-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #d1d5db;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.wallet-act-dropdown-btn:hover {
+  color: #ffffff;
+}
+
+.wallet-act-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  width: 170px;
+  background: #151013;
+  border: 1px solid #2e1c23;
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  z-index: 100;
+}
+
+.wallet-act-dropdown-item {
+  display: block;
+  padding: 9px 18px;
+  color: #9ca3af;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.wallet-act-dropdown-item:hover {
+  background: #24141b;
+  color: #ffffff;
+}
+
+.wallet-act-avatar-circle {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.wallet-act-avatar-circle:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+/* MAIN CONTENT WRAPPER */
+.wallet-act-main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 44px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* STEPPER */
+.wallet-act-stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wallet-act-step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wallet-act-step-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+/* Dot Colors */
+.wallet-act-step-dot.active-red {
+  background-color: #a8261e;
+}
+
+.wallet-act-step-dot.active-gold {
+  background-color: #dcb342;
+}
+
+.wallet-act-step-dot.active-green {
+  background-color: #10b981;
+}
+
+.wallet-act-step-dot.inactive-gray {
+  background-color: #8c8c9e;
+}
+
+/* Label Colors */
+.wallet-act-step-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.wallet-act-step-label.white {
+  color: #ffffff;
+}
+
+.wallet-act-step-label.gold {
+  color: #dcb342;
+}
+
+.wallet-act-step-label.gray {
+  color: #9ca3af;
+}
+
+/* Connecting Lines */
+.wallet-act-step-line {
+  height: 1.5px;
+  width: 70px;
+  transition: background-color 0.2s ease;
+}
+
+.wallet-act-step-line.gold {
+  background-color: #dcb342;
+}
+
+.wallet-act-step-line.purple {
+  background-color: #7b629c;
+}
+
+/* TWO COLUMN GRID */
+.wallet-act-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* When in Consent or Details step, align to top */
+.wallet-act-grid.consent-step,
+.wallet-act-grid.details-step {
+  align-items: flex-start;
+}
+
+/* LEFT COLUMN */
+.wallet-act-heading {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.14;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.8px;
+}
+
+.wallet-act-subheading {
+  font-size: 14.5px;
+  color: #a0a0b0;
+  margin: 0 0 32px 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.wallet-act-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.wallet-act-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wallet-act-feature-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #171316;
+  border: 1px solid #282025;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dcb342;
+  flex-shrink: 0;
+}
+
+.wallet-act-feature-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 3px 0;
+}
+
+.wallet-act-feature-desc {
+  font-size: 13px;
+  color: #8c8c9e;
+  margin: 0;
+}
+
+/* STEP 1 (INTRO) PRIMARY BUTTON */
+.wallet-act-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 38px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #d8a834 0%, #e8be48 50%, #f6cb57 100%);
+  color: #121013;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(220, 179, 66, 0.28);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wallet-act-intro-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(220, 179, 66, 0.4);
+}
+
+/* RIGHT COLUMN - 3D WALLET ILLUSTRATION (INTRO STEP) */
+.wallet-act-illustration-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.wallet-act-illustration-img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 35px rgba(220, 38, 38, 0.18));
+  animation: floatIllustration 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatIllustration {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}
+
+/* RIGHT COLUMN - BEFORE YOU START CARD (CONSENT STEP) */
+.wallet-act-card {
+  background: #121013;
+  border: 1px solid #231c21;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-act-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 24px 0;
+}
+
+.wallet-act-consent-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 32px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wallet-act-custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #1c171b;
+  border: 1.5px solid #8e8e9e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.15s ease;
+}
+
+.wallet-act-custom-checkbox.checked {
+  background: #251d23;
+  border-color: #dcb342;
+  color: #dcb342;
+}
+
+.wallet-act-consent-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c4c4d2;
+  margin: 0;
+}
+
+.wallet-act-privacy-link {
+  color: #dcb342;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  margin-top: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.wallet-act-privacy-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+.wallet-act-primary-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.wallet-act-primary-btn.enabled {
+  background: linear-gradient(90deg, #d8a834 0%, #e8be48 50%, #f6cb57 100%);
+  color: #121013;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(220, 179, 66, 0.3);
+}
+
+.wallet-act-primary-btn.enabled:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.wallet-act-primary-btn.disabled {
+  background: #221c20;
+  color: #646472;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.wallet-act-note {
+  text-align: center;
+  font-size: 12px;
+  color: #727282;
+  margin: 16px 0 0 0;
+}
+
+/* ========================================================
+   STEP 3: ENTER DETAILS EXACT LAYOUT (MATCHING REFERENCE IMAGE)
+======================================================== */
+.wallet-act-details-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-act-input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.wallet-act-input-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.wallet-act-input-control {
+  width: 100%;
+  background: #171317;
+  border: 1px solid #2b2128;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #ffffff;
+  font-size: 14.5px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wallet-act-input-control:focus {
+  border-color: #dcb342;
+  box-shadow: 0 0 0 2px rgba(220, 179, 66, 0.15);
+}
+
+.wallet-act-input-control::placeholder {
+  color: #555566;
+  font-weight: 500;
+}
+
+.wallet-act-input-helper {
+  font-size: 12px;
+  color: #7e7e90;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.wallet-act-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.wallet-act-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #d8a834 0%, #e8be48 50%, #f6cb57 100%);
+  color: #121013;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(220, 179, 66, 0.25);
+  transition: all 0.2s ease;
+  width: fit-content;
+  margin-top: 20px;
+}
+
+.wallet-act-verify-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.wallet-act-verify-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* RIGHT COLUMN - INFO CARDS (STEP 3) */
+.wallet-act-right-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 20px;
+}
+
+.wallet-act-info-card {
+  background: #121013;
+  border: 1px solid #231c21;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.wallet-act-info-card.with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.wallet-act-lock-icon {
+  color: #dcb342;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.wallet-act-info-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+
+.wallet-act-info-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9ea0b2;
+  margin: 0;
+}
+
+/* ========================================================
+   VERIFYING DETAILS SCREEN (MATCHING REFERENCE SCREENSHOT)
+======================================================== */
+.wallet-act-verifying-screen {
+  min-height: calc(75vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px 80px;
+  animation: wallet-act-fade-in 0.35s ease-out;
+}
+
+@keyframes wallet-act-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wallet-act-verifying-spinner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 5px solid #a81c2b;
+  border-top-color: #ef4444;
+  border-right-color: #f43f5e;
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.45), inset 0 0 10px rgba(184, 24, 40, 0.2);
+  animation: wallet-act-spin 0.95s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes wallet-act-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.wallet-act-verifying-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.wallet-act-verifying-desc {
+  font-size: 15px;
+  font-weight: 400;
+  color: #8c8c9e;
+  margin: 0;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+/* ========================================================
+   SCREEN 5: ACTIVATED SUCCESS SCREEN (MATCHING REFERENCE IMAGE)
+======================================================== */
+.wallet-act-success-screen {
+  min-height: calc(75vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px 80px;
+  animation: wallet-act-fade-in 0.35s ease-out;
+}
+
+.wallet-act-success-check-circle {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  filter: drop-shadow(0 0 16px rgba(74, 222, 128, 0.35));
+}
+
+.wallet-act-success-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.wallet-act-success-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: #8c8c9e;
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+  max-width: 480px;
+}
+
+.wallet-act-success-btn {
+  padding: 14px 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #d8a834 0%, #e8be48 50%, #f6cb57 100%);
+  color: #121013;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(220, 179, 66, 0.28);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-bottom: 18px;
+}
+
+.wallet-act-success-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(220, 179, 66, 0.4);
+}
+
+.wallet-act-wallet-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dcb342;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  opacity: 0.85;
+}
+
+.wallet-act-wallet-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ========================================================
+   SCREEN 6: VERIFICATION FAILED SCREEN (MATCHING REFERENCE IMAGE)
+======================================================== */
+.wallet-act-failed-screen {
+  min-height: calc(75vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px 80px;
+  animation: wallet-act-fade-in 0.35s ease-out;
+}
+
+.wallet-act-failed-cross-circle {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.4));
+}
+
+.wallet-act-failed-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.wallet-act-failed-subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: #8c8c9e;
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+.wallet-act-retry-btn {
+  padding: 14px 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #d8a834 0%, #e8be48 50%, #f6cb57 100%);
+  color: #121013;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(220, 179, 66, 0.28);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  margin-bottom: 18px;
+}
+
+.wallet-act-retry-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(220, 179, 66, 0.4);
+}
+
+.wallet-act-failed-support {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.wallet-act-help-text {
+  color: #8c8c9e;
+}
+
+.wallet-act-support-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #dcb342;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wallet-act-support-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE QUERIES */
+@media (max-width: 960px) {
+  .wallet-act-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .wallet-act-nav {
+    padding: 16px 24px;
+  }
+
+  .wallet-act-main {
+    padding: 20px 24px 60px;
+  }
+
+  .wallet-act-heading {
+    font-size: 34px;
+  }
+
+  .wallet-act-illustration-wrap {
+    order: -1;
+  }
+
+  .wallet-act-illustration-img {
+    max-width: 320px;
+  }
+
+  .wallet-act-right-info-stack {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wallet-act-nav-right {
+    gap: 16px;
+    font-size: 13px;
+  }
+
+  .wallet-act-stepper {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wallet-act-step-line {
+    width: 36px;
+  }
+
+  .wallet-act-heading {
+    font-size: 28px;
+  }
+
+  .wallet-act-intro-btn,
+  .wallet-act-verify-btn {
+    width: 100%;
+  }
+
+  .wallet-act-form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wallet-act-card {
+    padding: 24px 20px;
+  }
+
+  .wallet-act-verifying-title {
+    font-size: 24px;
+  }
+
+  .wallet-act-verifying-desc {
+    font-size: 14px;
+  }
+
+  .wallet-act-success-title {
+    font-size: 26px;
+  }
+
+  .wallet-act-success-subtitle {
+    font-size: 14px;
+  }
+
+  .wallet-act-success-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .wallet-act-failed-title {
+    font-size: 26px;
+  }
+
+  .wallet-act-failed-subtitle {
+    font-size: 14px;
+  }
+
+  .wallet-act-retry-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}

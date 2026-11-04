@@ -1,0 +1,467 @@
+/* ========================================================
+   OFFERS & COUPONS MODAL STYLES (EXACT REFERENCE DESIGN)
+======================================================== */
+
+.om-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: omFadeIn 0.2s ease-out;
+}
+
+@keyframes omFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.om-modal {
+  background: #111013;
+  border: 1px solid #231f28;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #ffffff;
+  animation: omScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes omScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ========================================================
+   HEADER
+======================================================== */
+.om-header {
+  padding: 22px 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.om-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.om-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.om-subtitle {
+  font-size: 12.5px;
+  color: #8c8c9e;
+  margin: 4px 0 0 0;
+  line-height: 1.4;
+}
+
+.om-close-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.om-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ========================================================
+   COUPON INPUT ROW
+======================================================== */
+.om-input-form {
+  padding: 0 24px 16px;
+}
+
+.om-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #0c0b0e;
+  border: 1px solid #241e28;
+  border-radius: 8px;
+  height: 42px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.om-input-wrapper:focus-within {
+  border-color: #facc15;
+}
+
+.om-input-control {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13.5px;
+  padding: 0 16px;
+  font-family: inherit;
+}
+
+.om-input-control::placeholder {
+  color: #645d6a;
+}
+
+.om-input-apply-btn {
+  border: none;
+  border-left: 1px solid #241e28;
+  background: #16141a;
+  color: #9ca3af;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 22px;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.om-input-apply-btn.active {
+  background: #221c27;
+  color: #ffffff;
+}
+
+.om-input-apply-btn:hover {
+  background: #2b2332;
+  color: #ffffff;
+}
+
+.om-input-error {
+  color: #ef4444;
+  font-size: 11.5px;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+/* ========================================================
+   CATEGORY PILLS
+======================================================== */
+.om-categories-row {
+  padding: 0 24px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.om-categories-row::-webkit-scrollbar {
+  display: none;
+}
+
+.om-category-pill {
+  background: #121015;
+  border: 1px solid #241f28;
+  border-radius: 20px;
+  padding: 6px 16px;
+  color: #9ca3af;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.om-category-pill:hover {
+  border-color: #3d3344;
+  color: #ffffff;
+}
+
+.om-category-pill.selected {
+  border: 1.5px solid #facc15;
+  background: #17141b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ========================================================
+   SECTION LABEL
+======================================================== */
+.om-section-label {
+  padding: 0 24px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #facc15;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ========================================================
+   OFFERS SCROLLABLE LIST
+======================================================== */
+.om-offers-scroll {
+  padding: 0 24px 12px;
+  max-height: 350px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #2b2331 transparent;
+}
+
+.om-offers-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.om-offers-scroll::-webkit-scrollbar-thumb {
+  background: #2b2331;
+  border-radius: 4px;
+}
+
+.om-offer-card {
+  background: #121015;
+  border: 1px solid #221c26;
+  border-radius: 12px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.om-offer-card:hover {
+  background: #16131a;
+  border-color: #3c3042;
+}
+
+/* Recommended card highlighted with Gold/Yellow border */
+.om-offer-card.recommended-card {
+  border: 1.5px solid #facc15;
+}
+
+.om-offer-card.recommended-card:hover {
+  border-color: #fde047;
+}
+
+.om-offer-icon-box {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.om-offer-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.om-offer-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.om-offer-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.om-recommended-badge {
+  background: #facc15;
+  color: #070507;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.om-offer-desc {
+  font-size: 12px;
+  color: #8c8c9e;
+  margin: 4px 0 10px;
+  line-height: 1.35;
+}
+
+.om-offer-footer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.om-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #17141b;
+  border: 1px dashed #3a3242;
+  border-radius: 5px;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.om-code-pill:hover {
+  border-color: #facc15;
+  background: #1d1923;
+}
+
+.om-code-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.om-copy-icon {
+  color: #8c8c9e;
+  transition: color 0.15s ease;
+}
+
+.om-code-pill:hover .om-copy-icon {
+  color: #ffffff;
+}
+
+.om-expiry-text {
+  font-size: 11.5px;
+  color: #8c8c9e;
+}
+
+.om-offer-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.om-save-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #facc15;
+  white-space: nowrap;
+}
+
+.om-apply-btn {
+  background: #16141a;
+  border: 1px solid #362e3d;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 18px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.om-apply-btn:hover {
+  background: #231c28;
+  border-color: #55445e;
+}
+
+.om-apply-btn.recommended-apply {
+  background: #dcb342;
+  border: none;
+  color: #121013;
+  font-weight: 700;
+}
+
+.om-apply-btn.recommended-apply:hover {
+  filter: brightness(1.1);
+}
+
+.om-apply-btn.applied {
+  background: #10b981;
+  border: none;
+  color: #ffffff;
+}
+
+/* ========================================================
+   MODAL FOOTER NOTE
+======================================================== */
+.om-footer-note {
+  border-top: 1px solid #201a24;
+  padding: 14px 24px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8c8c9e;
+  font-size: 12px;
+  background: #0e0d10;
+}
+
+.om-info-icon {
+  flex-shrink: 0;
+  color: #8c8c9e;
+}
+
+/* Responsive adjustments */
+@media (max-width: 520px) {
+  .om-header {
+    padding: 18px 16px 12px;
+  }
+
+  .om-input-form,
+  .om-categories-row,
+  .om-section-label,
+  .om-offers-scroll {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .om-footer-note {
+    padding: 12px 16px 16px;
+    font-size: 11px;
+  }
+
+  .om-offer-card {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .om-offer-action {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

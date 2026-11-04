@@ -1,7 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { User, Ticket, Wallet, Gift, HelpCircle, Settings, LogOut } from "lucide-react";
 import Profilee from "../../assets/cast2.png";
+import { isWalletActivated } from "../../utils/authStorage.js";
 
 export default function ProfilePage_Sidebar({ activePage, setActivePage, session, onLogout }) {
+  const navigate = useNavigate();
+
   const menuItems = [
     { name: "MyAccount", label: "My Account", icon: User },
     { name: "MyTickets", label: "My Tickets", icon: Ticket },
@@ -10,6 +14,14 @@ export default function ProfilePage_Sidebar({ activePage, setActivePage, session
     { name: "HelpAndSupport", label: "Help & Support", icon: HelpCircle },
     { name: "Settings", label: "Settings", icon: Settings },
   ];
+
+  const handleMenuClick = (name) => {
+    if (name === "EFWallet" && !isWalletActivated(session)) {
+      navigate("/wallet/activate");
+      return;
+    }
+    setActivePage(name);
+  };
 
   return (
     <aside className="fixed left-0 top-0 h-screen w-[24vw] min-w-[288px] max-w-[387px] overflow-y-auto bg-[#0101084D] border-r border-zinc-800 px-7 py-7">
@@ -32,7 +44,12 @@ export default function ProfilePage_Sidebar({ activePage, setActivePage, session
             const isActive = activePage === item.name;
 
             return (
-              <button key={item.name} type="button" onClick={() => setActivePage(item.name)} className={`w-full flex items-center justify-start gap-3 px-6 py-3 rounded-xl mt-3 transition ${isActive ? "text-[#FCFC65]" : "text-zinc-300 hover:text-[#FCFC65]"}`}>
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => handleMenuClick(item.name)}
+                className={`w-full flex items-center justify-start gap-3 px-6 py-3 rounded-xl mt-3 transition ${isActive ? "text-[#FCFC65]" : "text-zinc-300 hover:text-[#FCFC65]"}`}
+              >
                 <Icon size={20} strokeWidth={2} />
                 <span className="text-sm font-medium">{item.label}</span>
               </button>

@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { User, Heart, Bookmark, Wallet, LogOut, LogIn } from "lucide-react";
 import logo from "../../assets/logo.svg";
-import { getAuthSession } from "../../utils/authStorage.js";
+import { getAuthSession, clearAuthSession } from "../../utils/authStorage.js";
 
 const SearchIcon = () => (
   <svg
@@ -36,32 +37,66 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const profileRef = useRef(null);
+  const locationRef = useRef(null);
+  const session = getAuthSession();
 
   const navItems = [
-    { name: "Home", id: "home", arrow: false },
+    { name: "Home", id: "home", path: "/home", arrow: false },
     { name: "Categories", id: "categories", arrow: true },
     { name: "Events", id: "events", arrow: true },
     { name: "Sports", id: "sports", arrow: true },
+    { name: "About Us", path: "/about", arrow: false },
   ];
 
-  const navigateToSection = (id) => {
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setProfileOpen(false);
+      }
+      if (locationRef.current && !locationRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleNavClick = (item) => {
+    if (item.path) {
+      navigate(item.path);
+      return;
+    }
     navigate("/home");
-    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 0);
+    window.setTimeout(() => document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" }), 0);
+  };
+
+  const handleLogout = () => {
+    clearAuthSession();
+    setProfileOpen(false);
+    navigate("/home");
   };
 
   return (
-    <nav className="absolute top-5 left-0 w-full z-50 ">
+    <nav className="absolute top-5 left-0 w-full z-50">
       <div className="mx-auto w-[95vw] h-full min-h-[5vh] flex items-center justify-between">
         {/* Logo */}
-        <img src={logo} alt="Logo" className="h-6 w-auto" />
+        <img
+          src={logo}
+          alt="Logo"
+          className="h-6 w-auto cursor-pointer"
+          onClick={() => navigate("/home")}
+        />
 
         <div className="flex items-center gap-7">
           {/* Navigation */}
           {navItems.map((item) => (
             <button
-              key={item.id}
-              onClick={() => navigateToSection(item.id)}
-              className="text-white bg-transparent border-0 flex items-center gap-1 ml-3 hover:text-gray-500 transition cursor-pointer"
+              key={item.name}
+              onClick={() => handleNavClick(item)}
+              className="text-white bg-transparent border-0 flex items-center gap-1 ml-3 hover:text-gray-400 transition cursor-pointer"
             >
               {item.name}
 
@@ -72,26 +107,26 @@ const Navbar = () => {
           ))}
 
           {/* Location */}
-          <div className="relative">
+          <div className="relative" ref={locationRef}>
             <button
               onClick={() => setOpen(!open)}
-              className="text-white bg-transparent border-0 flex items-center hover:text-gray-500 cursor-pointer transition gap-1"
+              className="text-white bg-transparent border-0 flex items-center hover:text-gray-400 cursor-pointer transition gap-1"
             >
               Location
               <span className="text-lg leading-none -mt-1">⌵</span>
             </button>
 
             {open && (
-              <div className="absolute top-full mt-2 w-40 rounded-md bg-white shadow-lg py-2">
+              <div className="absolute top-full mt-2 w-40 rounded-md bg-white shadow-lg py-2 z-50">
                 <button
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                  className="block w-full px-4 py-2 text-left text-zinc-800 hover:bg-gray-100 transition cursor-pointer"
                   onClick={() => setOpen(false)}
                 >
                   Hyderabad
                 </button>
 
                 <button
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                  className="block w-full px-4 py-2 text-left text-zinc-800 hover:bg-gray-100 transition cursor-pointer"
                   onClick={() => setOpen(false)}
                 >
                   Bangalore
@@ -100,10 +135,109 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Profile */}
-          <button type="button" onClick={() => navigate(getAuthSession() ? "/profile" : "/login")} aria-label="Open profile" className="bg-red-800 border-0 p-1.5 rounded-full cursor-pointer">
-            <ProfileIcon />
-          </button>
+          {/* Profile Dropdown Container */}
+          <div className="relative" ref={profileRef}>
+            <button
+              type="button"
+              onClick={() => setProfileOpen(!profileOpen)}
+              aria-label="Open profile options"
+              className="bg-red-800 hover:bg-red-700 transition border-0 p-2 rounded-full cursor-pointer flex items-center justify-center shadow-md"
+            >
+              <ProfileIcon />
+            </button>
+
+            {profileOpen && (
+              <div className="absolute right-0 top-full mt-3 w-56 bg-[#141117] border border-[#2c2230] rounded-xl shadow-2xl py-2 z-50 text-white animate-in fade-in slide-in-from-top-2 duration-150">
+                {session && (
+                  <div className="px-4 py-2 border-b border-[#231b26]">
+                    <div className="font-semibold text-sm text-white truncate">
+                      {session.name || session.fullName || "User Account"}
+                    </div>
+                    {session.email && (
+                      <div className="text-xs text-zinc-400 truncate mt-0.5">
+                        {session.email}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="py-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      navigate(session ? "/profile" : "/login");
+                    }}
+                    className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                  >
+                    <User size={15} />
+                    <span>My Profile</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      navigate("/favourites");
+                    }}
+                    className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                  >
+                    <Heart size={15} />
+                    <span>Your Favourites</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      navigate("/wishlist");
+                    }}
+                    className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                  >
+                    <Bookmark size={15} />
+                    <span>Your Wishlist</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      navigate(session ? "/profile" : "/login", { state: { activePage: "EFWallet" } });
+                    }}
+                    className="w-full px-4 py-2 text-left text-sm text-zinc-300 hover:text-white hover:bg-[#231926] flex items-center gap-3 transition cursor-pointer"
+                  >
+                    <Wallet size={15} />
+                    <span>EF Wallet</span>
+                  </button>
+                </div>
+
+                <div className="border-t border-[#231b26] pt-1">
+                  {session ? (
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full px-4 py-2 text-left text-sm text-red-400 hover:text-red-300 hover:bg-[#2e141a] flex items-center gap-3 transition cursor-pointer"
+                    >
+                      <LogOut size={15} />
+                      <span>Log Out</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        navigate("/login");
+                      }}
+                      className="w-full px-4 py-2 text-left text-sm text-emerald-400 hover:text-emerald-300 hover:bg-[#12281e] flex items-center gap-3 transition cursor-pointer"
+                    >
+                      <LogIn size={15} />
+                      <span>Sign In</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Search */}
           <div className="flex items-center gap-2">
