@@ -25,7 +25,7 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
       {!embedded && <Navbar />}
 
       <main className="CancellationSuccess_cancellation-success-wrapper CancellationSuccess_all CancellationSuccess_main">
-        {/* Top Success Badge */}
+      
         <div className="CancellationSuccess_success-badge-circle CancellationSuccess_all CancellationSuccess_div">
           <div className="CancellationSuccess_inner-check-icon CancellationSuccess_all CancellationSuccess_div">
             <DoubleCheckIcon />
@@ -38,7 +38,6 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
           Your ticket has been cancelled and a refund of <strong className="CancellationSuccess_all CancellationSuccess_strong">₹620</strong> is being processed.
         </p>
 
-        {/* Card 1: Refund Summary */}
         <div className="CancellationSuccess_success-card refund-summary-card CancellationSuccess_all CancellationSuccess_div">
           <h3 className="CancellationSuccess_card-title CancellationSuccess_all CancellationSuccess_h3">Refund Summary</h3>
 
@@ -71,12 +70,11 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
           </div>
         </div>
 
-        {/* Card 2: Refund Timeline */}
         <div className="CancellationSuccess_success-card refund-timeline-card CancellationSuccess_all CancellationSuccess_div">
           <h3 className="CancellationSuccess_card-title CancellationSuccess_all CancellationSuccess_h3">Refund Timeline</h3>
 
           <div className="CancellationSuccess_timeline-stepper-list CancellationSuccess_all CancellationSuccess_div">
-            {/* Step 1 */}
+           
             <div className="CancellationSuccess_timeline-step completed CancellationSuccess_all CancellationSuccess_div">
               <div className="CancellationSuccess_timeline-marker CancellationSuccess_all CancellationSuccess_div">
                 <div className="CancellationSuccess_step-circle CancellationSuccess_active-circle CancellationSuccess_all CancellationSuccess_div">
@@ -90,7 +88,6 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
               </div>
             </div>
 
-            {/* Step 2 */}
             <div className="CancellationSuccess_timeline-step completed CancellationSuccess_all CancellationSuccess_div">
               <div className="CancellationSuccess_timeline-marker CancellationSuccess_all CancellationSuccess_div">
                 <div className="CancellationSuccess_step-circle CancellationSuccess_active-circle CancellationSuccess_all CancellationSuccess_div">
@@ -104,7 +101,6 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
               </div>
             </div>
 
-            {/* Step 3 */}
             <div className="CancellationSuccess_timeline-step pending CancellationSuccess_all CancellationSuccess_div">
               <div className="CancellationSuccess_timeline-marker CancellationSuccess_all CancellationSuccess_div">
                 <div className="CancellationSuccess_step-circle CancellationSuccess_inactive-circle CancellationSuccess_all CancellationSuccess_div"></div>
@@ -116,7 +112,6 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
               </div>
             </div>
 
-            {/* Step 4 */}
             <div className="CancellationSuccess_timeline-step pending no-line CancellationSuccess_all CancellationSuccess_div">
               <div className="CancellationSuccess_timeline-marker CancellationSuccess_all CancellationSuccess_div">
                 <div className="CancellationSuccess_step-circle CancellationSuccess_inactive-circle CancellationSuccess_all CancellationSuccess_div"></div>
@@ -129,7 +124,6 @@ export default function CancellationSuccess({ embedded = false, onClose }) {
           </div>
         </div>
 
-        {/* Action Button */}
         <button
           className="CancellationSuccess_btn-back-to-bookings CancellationSuccess_all CancellationSuccess_button"
           onClick={onClose || (() => navigate("/profile"))}

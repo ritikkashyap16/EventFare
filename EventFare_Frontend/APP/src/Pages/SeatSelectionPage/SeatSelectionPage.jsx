@@ -10,11 +10,9 @@ const SeatBookingPageCaller = () => {
       <SeatBookingPage>
         <Navbar />
         <TopBackground />
-        <main className="mx-auto w-[95vw] max-w-[1500px] h-[130vh] flex flex-col gap-10 px-4 py-8 lg:flex-row lg:items-start">
-          <div className="w-fit">
+        <main className="mx-auto w-[95vw] max-w-[1232px] flex flex-col gap-10 py-8 pb-24 lg:flex-row lg:items-start">
             <EventDetails />
-          </div>
-          <div className="w-full lg:w-[66%]">
+          <div className="flex-1 min-w-0">
             <Seats />
           </div>
         </main>

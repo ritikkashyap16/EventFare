@@ -1,191 +1,721 @@
-import { useMemo, useRef, useState } from "react";
-import { Bell, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+// import { useMemo, useState } from "react";
+// import { Link } from "react-router-dom";
+// import { Bell, ChevronDown } from "lucide-react";
+// import { useHomePage } from "./HomePageContext";
+
+// const TABS = [
+//   { key: "nowShowing", label: "Now Showing" },
+//   { key: "comingSoon", label: "Coming Soon" },
+//   { key: "techEvents", label: "Tech Events" },
+//   { key: "offers", label: "Offers" },
+// ];
+// const FILTER_TABS = ["nowShowing", "comingSoon"];
+
+// const ORDER_OPTIONS = [
+//   { value: "", label: "Release Date" },
+//   { value: "newest", label: "Newest first" },
+//   { value: "oldest", label: "Oldest first" },
+// ];
+
+// const focusRing =
+//   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+// const btnBase = `inline-flex h-[clamp(2.25rem,2.5vw,3rem)] cursor-pointer items-center justify-center rounded-md px-[clamp(1rem,1.6vw,2rem)] text-[clamp(0.7rem,0.8vw,0.95rem)] no-underline transition ${focusRing}`;
+// const primaryBtn = `${btnBase} border-0 bg-gradient-to-b from-red-600 to-red-800 font-bold uppercase text-white hover:opacity-90`;
+// const outlineBtn = `${btnBase} border border-red-700 bg-black font-semibold text-white hover:bg-red-700/20`;
+
+// const titleClass =
+//   "mt-[clamp(0.9rem,1.4vw,1.75rem)] truncate text-[clamp(0.95rem,1.2vw,1.4rem)] font-normal uppercase text-white";
+// const metaClass = "mt-1.5 truncate text-[clamp(0.7rem,0.8vw,0.95rem)] text-white/55";
+
+// const nameOf = (item) => item.title || item.name;
+
+// const uniqueById = (items) => {
+//   const seen = new Set();
+//   return items.filter((item) => {
+//     if (seen.has(item.id)) return false;
+//     seen.add(item.id);
+//     return true;
+//   });
+// };
+
+// const toTime = (value) => {
+//   const time = Date.parse(value);
+//   return Number.isNaN(time) ? null : time;
+// };
+
+// const Poster = ({ item, aspect = "aspect-[0.77]" }) => {
+//   const [failed, setFailed] = useState(false);
+//   const src = item.posterUrl || item.imageUrl;
+//   const badge = item.badge || (item.isNew ? "New Release" : "");
+
+//   return (
+//     <Link
+//       to={item.path ?? "#"}
+//       aria-label={nameOf(item)}
+//       className={`relative block overflow-hidden rounded-md bg-gradient-to-br from-zinc-800 to-zinc-950 ${aspect} ${focusRing}`}
+//     >
+//       {src && !failed && (
+//         <img
+//           src={src}
+//           alt=""
+//           loading="lazy"
+//           onError={() => setFailed(true)}
+//           className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+//         />
+//       )}
+//       {badge && (
+//         <span className="absolute left-0 top-0 bg-red-700 px-2 py-1 text-[clamp(0.6rem,0.7vw,0.8rem)] font-semibold leading-none text-white">
+//           {badge}
+//         </span>
+//       )}
+//     </Link>
+//   );
+// };
+
+// const CardText = ({ item, children }) => (
+//   <>
+//     <h3 className={titleClass}>{nameOf(item)}</h3>
+//     {item.subtitle && <p className={metaClass}>{item.subtitle}</p>}
+//     {children}
+//   </>
+// );
+
+// const MovieCard = ({ item }) => (
+//   <article className="group">
+//     <Poster item={item} />
+//     <CardText item={item}>
+//       {item.language && <p className={metaClass}>{item.language}</p>}
+//       {item.genre && <p className={metaClass}>{item.genre}</p>}
+//     </CardText>
+//     <div className="mt-[clamp(1rem,1.5vw,1.75rem)] flex flex-wrap items-center gap-3">
+//       <Link to={item.path ?? "#"} className={primaryBtn}>
+//         {item.actions?.primary || "Book"}
+//       </Link>
+//       <Link to={item.path ?? "#"} className={outlineBtn}>
+//         {item.actions?.secondary || "Read More"}
+//       </Link>
+//     </div>
+//   </article>
+// );
+
+// const ComingSoonCard = ({ item, notified, onNotify }) => (
+//   <article className="group">
+//     <Poster item={item} />
+//     <CardText item={item}>
+//       {item.language && <p className={metaClass}>{item.language}</p>}
+//       {item.genre && <p className={metaClass}>{item.genre}</p>}
+//       {(item.releaseText || item.releaseDate) && (
+//         <p className={metaClass}>{item.releaseText || `Releasing on ${item.releaseDate}`}</p>
+//       )}
+//     </CardText>
+//     <div className="mt-[clamp(1rem,1.5vw,1.75rem)] flex items-center gap-3">
+//       <Link to={item.path ?? "#"} className={outlineBtn}>
+//         {item.actions?.primary || "Read More"}
+//       </Link>
+//       <button
+//         type="button"
+//         onClick={() => onNotify(item.id)}
+//         aria-pressed={notified}
+//         aria-label={`Notify me about ${nameOf(item)}`}
+//         className={`flex h-[clamp(2.25rem,2.5vw,3rem)] w-[clamp(2.25rem,2.5vw,3rem)] cursor-pointer items-center justify-center rounded-md border border-red-700 text-white transition ${focusRing} ${
+//           notified ? "bg-red-700" : "bg-black hover:bg-red-700/20"
+//         }`}
+//       >
+//         <Bell size={15} fill={notified ? "currentColor" : "none"} />
+//       </button>
+//     </div>
+//   </article>
+// );
+
+// const EventCard = ({ item }) => (
+//   <article className="group">
+//     <Poster item={item} />
+//     <CardText item={item}>
+//       {item.eventDate && <p className={metaClass}>{item.eventDate}</p>}
+//       {item.eventTime && <p className={metaClass}>{item.eventTime}</p>}
+//       {item.venue && <p className={metaClass}>{item.venue}</p>}
+//     </CardText>
+//     <Link to={item.path ?? "#"} className={`${primaryBtn} mt-[clamp(1rem,1.5vw,1.75rem)]`}>
+//       {item.actions?.primary || "Read More"}
+//     </Link>
+//   </article>
+// );
+
+// const OfferCard = ({ item }) => (
+//   <article className="group">
+//     <Poster item={item} aspect="aspect-[16/10]" />
+//     <CardText item={item}>
+//       {item.validTill && <p className={metaClass}>Valid till {item.validTill}</p>}
+//     </CardText>
+//     <Link to={item.path ?? "#"} className={`${primaryBtn} mt-[clamp(1rem,1.5vw,1.75rem)]`}>
+//       {item.actions?.primary || "Learn more"}
+//     </Link>
+//   </article>
+// );
+
+// const CARD_BY_TAB = {
+//   nowShowing: MovieCard,
+//   comingSoon: ComingSoonCard,
+//   techEvents: EventCard,
+//   offers: OfferCard,
+// };
+
+// const FilterSelect = ({ label, value, onChange, options }) => (
+//   <div className="relative shrink-0">
+//     <select
+//       value={value}
+//       onChange={(e) => onChange(e.target.value)}
+//       aria-label={label}
+//       className={`h-[clamp(2.5rem,2.8vw,3.4rem)] w-[clamp(8rem,11.5vw,14rem)] cursor-pointer appearance-none rounded-sm border border-white/70 bg-black pl-4 pr-10 text-[clamp(0.8rem,0.9vw,1.05rem)] text-white outline-none ${focusRing}`}
+//     >
+//       {options.map((option) => (
+//         <option key={option.value} value={option.value}>
+//           {option.label}
+//         </option>
+//       ))}
+//     </select>
+//     <ChevronDown
+//       size={16}
+//       aria-hidden="true"
+//       className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white"
+//     />
+//   </div>
+// );
+
+// const MovieSection = () => {
+//   const { homeData } = useHomePage();
+//   const listing = homeData?.movieListing;
+
+//   const [activeTab, setActiveTab] = useState("nowShowing");
+//   const [category, setCategory] = useState("");
+//   const [order, setOrder] = useState("");
+//   const [notified, setNotified] = useState(() => new Set());
+
+//   const itemsByTab = useMemo(
+//     () => ({
+   
+//       nowShowing:
+//         listing?.nowShowing?.items ??
+//         uniqueById([
+//           ...(listing?.musicStudio?.items ?? []),
+//           ...(listing?.laughterTherapy?.items ?? []),
+//         ]),
+//       comingSoon: listing?.comingSoon?.items ?? [],
+//       techEvents: listing?.techEvents?.items ?? [],
+//       offers: listing?.offers?.items ?? listing?.games?.items ?? [],
+//     }),
+//     [listing]
+//   );
+
+//   const activeItems = itemsByTab[activeTab];
+//   const showFilters = FILTER_TABS.includes(activeTab);
+
+//   const categoryOptions = useMemo(() => {
+//     const genres = [...new Set(activeItems.map((item) => item.genre).filter(Boolean))];
+//     return [{ value: "", label: "Category" }, ...genres.map((g) => ({ value: g, label: g }))];
+//   }, [activeItems]);
+
+//   const visibleItems = useMemo(() => {
+//     let items =
+//       showFilters && category ? activeItems.filter((item) => item.genre === category) : activeItems;
+
+//     if (showFilters && order) {
+//       const dir = order === "newest" ? -1 : 1;
+//       items = [...items].sort((a, b) => {
+//         const ta = toTime(a.releaseDate);
+//         const tb = toTime(b.releaseDate);
+//         return ta === null || tb === null ? 0 : (ta - tb) * dir;
+//       });
+//     }
+//     return items;
+//   }, [activeItems, category, order, showFilters]);
+
+//   const changeTab = (key) => {
+//     setActiveTab(key);
+//     setCategory("");
+//     setOrder("");
+//   };
+
+//   const toggleNotify = (id) =>
+//     setNotified((prev) => {
+//       const next = new Set(prev);
+//       if (next.has(id)) next.delete(id);
+//       else next.add(id);
+//       return next;
+//     });
+
+//   if (!Object.values(itemsByTab).some((items) => items.length)) return null;
+
+//   const Card = CARD_BY_TAB[activeTab];
+//   const gridCols =
+//     activeTab === "offers"
+//       ? "sm:grid-cols-2 lg:grid-cols-3"
+//       : "grid-cols-2 md:grid-cols-3 lg:grid-cols-5";
+
+//   return (
+//     <section
+//       id="events"
+//       className="w-full bg-black px-[4vw] pb-24 pt-8 font-['Open_Sans'] text-white"
+//     >
+//       <div
+//         role="tablist"
+//         aria-label="Event categories"
+//         className="flex flex-wrap justify-between gap-x-6 border-b-2 border-red-800"
+//       >
+//         {TABS.map((tab) => {
+//           const isActive = activeTab === tab.key;
+//           return (
+//             <button
+//               key={tab.key}
+//               id={`tab-${tab.key}`}
+//               type="button"
+//               role="tab"
+//               aria-selected={isActive}
+//               aria-controls="movie-section-panel"
+//               onClick={() => changeTab(tab.key)}
+//               className={`-mb-[2px] cursor-pointer border-0 border-b-4 bg-transparent px-1 pb-3 text-[clamp(1.1rem,2.1vw,2.5rem)] font-medium text-white transition-colors ${focusRing} ${
+//                 isActive ? "border-red-600" : "border-transparent hover:text-white/75"
+//               }`}
+//             >
+//               {tab.label}
+//             </button>
+//           );
+//         })}
+//       </div>
+
+//       <div id="movie-section-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
+//         {showFilters && (
+//           <div className="mt-8 flex flex-wrap justify-end gap-[1vw]">
+//             <FilterSelect
+//               label="Filter by category"
+//               value={category}
+//               onChange={setCategory}
+//               options={categoryOptions}
+//             />
+//             <FilterSelect
+//               label="Sort by release date"
+//               value={order}
+//               onChange={setOrder}
+//               options={ORDER_OPTIONS}
+//             />
+//           </div>
+//         )}
+
+//         {visibleItems.length === 0 ? (
+//           <p className="py-20 text-center text-white/60">
+//             {activeItems.length === 0
+//               ? "Nothing here yet. Check back soon."
+//               : "No titles match this filter. Try a different category."}
+//           </p>
+//         ) : (
+//           <ul
+//             className={`mt-[clamp(1.5rem,3vw,3.5rem)] grid gap-x-[2.5vw] gap-y-[clamp(2.5rem,5vw,6rem)] ${gridCols}`}
+//           >
+//             {visibleItems.map((item) => (
+//               <li key={item.id}>
+//                 <Card item={item} notified={notified.has(item.id)} onNotify={toggleNotify} />
+//               </li>
+//             ))}
+//           </ul>
+//         )}
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default MovieSection;
+
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Bell, Bookmark, ChevronDown, Heart } from "lucide-react";
 import { useHomePage } from "./HomePageContext";
-import { useNavigate } from "react-router-dom";
-const MovieSection = () => {
-  const { homeData } = useHomePage();
-  const navigate = useNavigate();
-  const listing = homeData?.movieListing ?? {};
-  const [activeTab, setActiveTab] = useState("musicStudio");
-  const [genre, setGenre] = useState("All Genres");
-  const [language, setLanguage] = useState("All Languages");
-  const comingSoonRef = useRef(null);
-  const mainItemsRef = useRef(null);
-  const musicStudioItems = listing?.musicStudio?.items ?? [];
-  const laughterTherapyItems = listing?.laughterTherapy?.items ?? [];
-  const techEventItems = listing?.techEvents?.items ?? [];
-  const gameItems = listing?.games?.items ?? [];
-  const comingSoonItems = listing?.comingSoon?.items ?? [];
-  const activeItems = activeTab === "musicStudio" ? musicStudioItems : activeTab === "laughterTherapy" ? laughterTherapyItems : activeTab === "techEvents" ? techEventItems : gameItems;
-  const mainIsMovieType = activeTab === "musicStudio" || activeTab === "laughterTherapy";
-  const navigation = listing?.navigation?.filter((item) => ["musicStudio", "laughterTherapy", "techEvents", "games"].includes(item.key)) ?? [
-    { key: "musicStudio", label: "Music Studio" },
-    { key: "laughterTherapy", label: "Laughter Therapy" },
-    { key: "techEvents", label: "Tech Events" },
-    { key: "games", label: "Games" }
-  ];
-  const genres = useMemo(() => {
-    const dataGenres = listing?.filters?.genres ?? [];
-    const itemGenres = activeItems.map((item) => item.genre).filter(Boolean);
-    const merged = [...dataGenres, ...itemGenres].filter((item) => item !== "All Genres");
-    return ["All Genres", ...Array.from(new Set(merged))];
-  }, [listing?.filters?.genres, activeItems]);
-  const languages = useMemo(() => {
-    const dataLanguages = listing?.filters?.languages ?? [];
-    const itemLanguages = activeItems.map((item) => item.language).filter(Boolean);
-    const merged = [...dataLanguages, ...itemLanguages].filter((item) => item !== "All Languages");
-    return ["All Languages", ...Array.from(new Set(merged))];
-  }, [listing?.filters?.languages, activeItems]);
-  const filteredMainItems = useMemo(() => {
-    if (!mainIsMovieType) return activeItems;
-    return activeItems.filter((item) => {
-      const genreMatch = genre === "All Genres" || item.genre === genre;
-      const languageMatch = language === "All Languages" || item.language === language;
-      return genreMatch && languageMatch;
-    });
-  }, [activeItems, genre, language, mainIsMovieType]);
-  const filteredComingSoonItems = comingSoonItems;
-  const changeTab = (tab) => {
-    setActiveTab(tab);
-    setGenre("All Genres");
-    setLanguage("All Languages");
+import { isSaved, subscribeLists, toggleSaved } from "../../utils/listStorage.js";
+
+const TABS = [
+  { key: "nowShowing", label: "Now Showing" },
+  { key: "comingSoon", label: "Coming Soon" },
+  { key: "techEvents", label: "Tech Events" },
+  { key: "offers", label: "Offers" },
+];
+const FILTER_TABS = ["nowShowing", "comingSoon"];
+
+const ORDER_OPTIONS = [
+  { value: "", label: "Release Date" },
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
+];
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+const btnBase = `inline-flex h-[clamp(2.25rem,2.5vw,3rem)] cursor-pointer items-center justify-center rounded-md px-[clamp(1rem,1.6vw,2rem)] text-[clamp(0.7rem,0.8vw,0.95rem)] no-underline transition ${focusRing}`;
+const primaryBtn = `${btnBase} border-0 bg-gradient-to-b from-red-600 to-red-800 font-bold uppercase text-white hover:opacity-90`;
+const outlineBtn = `${btnBase} border border-red-700 bg-black font-semibold text-white hover:bg-red-700/20`;
+
+const titleClass =
+  "mt-[clamp(0.9rem,1.4vw,1.75rem)] truncate text-[clamp(0.95rem,1.2vw,1.4rem)] font-normal uppercase text-white";
+const metaClass = "mt-1.5 truncate text-[clamp(0.7rem,0.8vw,0.95rem)] text-white/55";
+
+const nameOf = (item) => item.title || item.name;
+
+const uniqueById = (items) => {
+  const seen = new Set();
+  return items.filter((item) => {
+    if (seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+};
+
+const toTime = (value) => {
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? null : time;
+};
+
+const toSavedMovie = (item) => ({
+  id: item.id,
+  slug: item.slug || item.id,
+  path: item.path,
+  title: nameOf(item),
+  poster: item.posterUrl || item.imageUrl,
+  language: item.language,
+  genre: item.genre,
+  isNew: Boolean(item.badge || item.isNew),
+});
+
+const SaveButtons = ({ item }) => {
+  const read = () => ({
+    favourites: isSaved("favourites", item.id),
+    wishlist: isSaved("wishlist", item.id),
+  });
+  const [saved, setSaved] = useState(read);
+
+  useEffect(() => {
+    setSaved(read());
+    return subscribeLists(() => setSaved(read()));
+  }, [item.id]);
+
+  const toggle = (type) => (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleSaved(type, toSavedMovie(item));
   };
-  const handleCardClick = (item) => {
-    if (item?.path) {
-      navigate(item.path);
-    }
-  };
-  const handleNotify = (item) => {
-    alert(`You will be notified when ${item?.title || item?.name || "this item"} is available.`);
-  };
-  const scrollRight = () => {
-    mainItemsRef.current?.scrollBy({ left: 320, behavior: "smooth" });
-  };
-  const scrollComingSoon = (direction) => {
-    if (!comingSoonRef.current) return;
-    comingSoonRef.current.scrollBy({
-      left: direction === "right" ? 320 : -320,
-      behavior: "smooth"
-    });
-  };
-  const renderSelect = (value, setValue, options, width) => (
-    <div className="relative shrink-0">
-      <select value={value} onChange={(e) => setValue(e.target.value)} className="h-[42px] appearance-none whitespace-nowrap rounded-md bg-white px-[0.8vw] pr-[2.3vw] text-[0.7vw] font-medium text-black outline-none" style={{ width }}>
-        {options.map((option) => (
-          <option key={option} value={option}>{option}</option>
-        ))}
-      </select>
-      <ChevronDown size={15} className="pointer-events-none absolute right-[0.7vw] top-1/2 -translate-y-1/2 text-black" />
+
+  const iconBtn = `flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-black/65 text-white backdrop-blur-sm transition hover:bg-black/85 ${focusRing}`;
+
+  return (
+    <div className="absolute right-2 top-2 z-10 flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={toggle("favourites")}
+        aria-pressed={saved.favourites}
+        aria-label={saved.favourites ? "Remove from favourites" : "Add to favourites"}
+        className={iconBtn}
+      >
+        <Heart
+          size={16}
+          className={saved.favourites ? "text-red-500" : "text-white"}
+          fill={saved.favourites ? "currentColor" : "none"}
+        />
+      </button>
+      <button
+        type="button"
+        onClick={toggle("wishlist")}
+        aria-pressed={saved.wishlist}
+        aria-label={saved.wishlist ? "Remove from wishlist" : "Add to wishlist"}
+        className={iconBtn}
+      >
+        <Bookmark
+          size={16}
+          className={saved.wishlist ? "text-yellow-300" : "text-white"}
+          fill={saved.wishlist ? "currentColor" : "none"}
+        />
+      </button>
     </div>
   );
-  const renderMovieCard = (item) => (
-    <article key={item.id} className="group w-[12vw] min-w-[10vw] shrink-0">
-      <div role="button" tabIndex={0} onClick={() => handleCardClick(item)} onKeyDown={(event) => event.key === "Enter" && handleCardClick(item)} className="block w-full text-left">
-        <div className="relative aspect-[0.7] w-full overflow-hidden rounded-md bg-zinc-900">
-          <img src={item.posterUrl || item.imageUrl} alt={item.title || item.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-          {item.badge && <span className="absolute left-0 top-0 rounded-br-md bg-red-600 px-[0.45vw] py-[0.25vw] text-[0.48vw] font-semibold uppercase text-white">{item.badge}</span>}
-        </div>
-      </div>
-      <h3 className="mt-[0.65vw] truncate text-[0.72vw] font-bold uppercase text-white">{item.title || item.name}</h3>
-      {item.subtitle && <p className="mt-[0.15vw] truncate text-[0.55vw] text-white/55">{item.subtitle}</p>}
-      <p className="mt-[0.3vw] truncate text-[0.55vw] text-white/70">{item.language || "Hindi"}</p>
-      <p className="mt-[0.15vw] truncate text-[0.55vw] text-white/70">{item.genre || "Music"}</p>
-      <div className="mt-[0.75vw] flex items-center gap-[0.45vw]">
-        <button type="button" onClick={() => handleCardClick(item)} className="h-[28px] rounded-sm bg-red-600 px-[0.75vw] text-[0.5vw] font-bold uppercase text-white transition hover:bg-red-700">{item.actions?.primary || "Book"}</button>
-        <button type="button" onClick={() => handleCardClick(item)} className="h-[28px] rounded-sm border border-red-600 px-[0.7vw] text-[0.5vw] font-bold uppercase text-white transition hover:bg-red-600">{item.actions?.secondary || "Read More"}</button>
-      </div>
-    </article>
-  );
-  const renderComingSoonCard = (item) => (
-    <article key={item.id} className="group w-[10.9vw] min-w-[10.9vw] shrink-0">
-      <div role="button" tabIndex={0} onClick={() => handleCardClick(item)} onKeyDown={(event) => event.key === "Enter" && handleCardClick(item)} className="block w-full text-left">
-        <div className="relative aspect-[0.7] w-full overflow-hidden rounded-md bg-zinc-900">
-          <img src={item.posterUrl || item.imageUrl} alt={item.title || item.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-        </div>
-      </div>
-      <h3 className="mt-[0.65vw] truncate text-[0.72vw] font-bold uppercase text-white">{item.title || item.name}</h3>
-      {item.subtitle && <p className="mt-[0.15vw] truncate text-[0.55vw] text-white/55">{item.subtitle}</p>}
-      <p className="mt-[0.3vw] truncate text-[0.55vw] text-white/70">{item.language || "Hindi"}</p>
-      <p className="mt-[0.15vw] truncate text-[0.55vw] text-white/70">{item.genre || "Action"}</p>
-      <p className="mt-[0.2vw] truncate text-[0.55vw] text-white/70">{item.releaseText || (item.releaseDate ? `Releasing on ${item.releaseDate}` : "Releasing Soon")}</p>
-      <div className="mt-[0.75vw] flex items-center gap-[0.45vw]">
-        <button type="button" onClick={() => handleCardClick(item)} className="h-[28px] rounded-sm border border-red-600 px-[0.7vw] text-[0.5vw] font-bold uppercase text-white transition hover:bg-red-600">{item.actions?.primary || "Read More"}</button>
-        <button type="button" onClick={() => handleNotify(item)} aria-label={`Notify me for ${item.title || item.name}`} className="flex h-[28px] w-[31px] items-center justify-center rounded-sm border border-red-600 text-white transition hover:bg-red-600"><Bell size={12} /></button>
-      </div>
-    </article>
-  );
-  const renderEventCard = (item) => (
-    <article key={item.id} className="group w-[14vw] min-w-[14vw] shrink-0">
-      <div role="button" tabIndex={0} onClick={() => handleCardClick(item)} onKeyDown={(event) => event.key === "Enter" && handleCardClick(item)} className="block w-full text-left">
-        <div className="relative aspect-[0.72] w-full overflow-hidden rounded-md bg-zinc-900">
-          <img src={item.posterUrl || item.imageUrl} alt={item.title || item.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-          {item.badge && <span className="absolute left-0 top-0 rounded-br-md bg-red-600 px-[0.5vw] py-[0.3vw] text-[0.48vw] font-semibold uppercase text-white">{item.badge}</span>}
-        </div>
-      </div>
-      <h3 className="mt-[0.65vw] truncate text-[0.72vw] font-bold uppercase text-white">{item.title || item.name}</h3>
-      {item.subtitle && <p className="mt-[0.2vw] truncate text-[0.55vw] text-white/60">{item.subtitle}</p>}
-      {item.eventDate && <p className="mt-[0.25vw] truncate text-[0.55vw] text-white/65">{item.eventDate}</p>}
-      {item.eventTime && <p className="mt-[0.15vw] text-[0.55vw] text-white/60">{item.eventTime}</p>}
-      {item.venue && <p className="mt-[0.15vw] truncate text-[0.55vw] text-white/55">{item.venue}</p>}
-      <button type="button" onClick={() => handleCardClick(item)} className="mt-[0.75vw] h-[28px] rounded-sm bg-red-600 px-[0.8vw] text-[0.5vw] font-bold uppercase text-white transition hover:bg-red-700">{item.actions?.primary || "Read More"}</button>
-    </article>
-  );
-  const renderGameCard = (item) => (
-    <article key={item.id} className="group w-[14vw] min-w-[14vw] shrink-0">
-      <div role="button" tabIndex={0} onClick={() => handleCardClick(item)} onKeyDown={(event) => event.key === "Enter" && handleCardClick(item)} className="block w-full text-left">
-        <div className="relative aspect-[0.72] w-full overflow-hidden rounded-md bg-zinc-900">
-          <img src={item.posterUrl || item.imageUrl} alt={item.title || item.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-        </div>
-      </div>
-      <h3 className="mt-[0.65vw] truncate text-[0.72vw] font-bold uppercase text-white">{item.title || item.name}</h3>
-      {item.subtitle && <p className="mt-[0.2vw] truncate text-[0.55vw] text-white/60">{item.subtitle}</p>}
-      {item.gameType && <p className="mt-[0.25vw] truncate text-[0.55vw] text-white/65">{item.gameType}</p>}
-      {item.difficulty && <p className="mt-[0.15vw] truncate text-[0.55vw] text-white/55">Difficulty: {item.difficulty}</p>}
-      <div className="mt-[0.75vw] flex items-center gap-[0.45vw]">
-        <button type="button" onClick={() => handleCardClick(item)} className="h-[28px] rounded-sm bg-red-600 px-[0.8vw] text-[0.5vw] font-bold uppercase text-white transition hover:bg-red-700">{item.actions?.primary || "Play Now"}</button>
-        <button type="button" onClick={() => handleCardClick(item)} className="h-[28px] rounded-sm border border-red-600 px-[0.7vw] text-[0.5vw] font-bold uppercase text-white transition hover:bg-red-600">{item.actions?.secondary || "Read More"}</button>
-      </div>
-    </article>
-  );
-  const renderMainContent = () => {
-    if (activeTab === "techEvents") {
-      return <div className="relative mt-[2vw] w-full"><div ref={mainItemsRef} className="flex w-full gap-[1.8vw] overflow-x-auto pb-[1vw] scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>{activeItems.map(renderEventCard)}</div>{activeItems.length > 5 && <button type="button" onClick={scrollRight} aria-label="Next tech events" className="absolute right-[0.5vw] top-[40%] flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg"><ChevronRight size={19} /></button>}</div>;
-    }
-    if (activeTab === "games") {
-      return <div className="relative mt-[2vw] w-full"><div ref={mainItemsRef} className="flex w-full gap-[1.8vw] overflow-x-auto pb-[1vw] scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>{activeItems.map(renderGameCard)}</div>{activeItems.length > 5 && <button type="button" onClick={scrollRight} aria-label="Next games" className="absolute right-[0.5vw] top-[40%] flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg"><ChevronRight size={19} /></button>}</div>;
-    }
-    return <div className="mt-[2vw] grid w-full grid-cols-5 gap-x-[2vw] gap-y-[3vw]">{filteredMainItems.map(renderMovieCard)}</div>;
-  };
+};
+
+const Poster = ({ item, aspect = "aspect-[0.77]", showSave = false }) => {
+  const [failed, setFailed] = useState(false);
+  const src = item.posterUrl || item.imageUrl;
+  const badge = item.badge || (item.isNew ? "New Release" : "");
+
   return (
-    <section className="w-[100vw] overflow-hidden bg-black px-[3vw] pb-[6vw] pt-[2vw] text-white">
-      <nav className="w-full border-b border-red-600">
-        <div className="flex min-h-[60px] w-full items-center gap-[4.5vw] overflow-x-auto">
-          {navigation.map((item) => (
-            <button key={item.key} type="button" onClick={() => changeTab(item.key)} className={`relative flex h-[60px] shrink-0 items-center text-[0.9vw] font-semibold transition ${activeTab === item.key ? "text-white" : "text-white/55 hover:text-white"}`}>
-              {item.label}
-              {activeTab === item.key && <span className="absolute bottom-0 left-0 h-[2px] w-full bg-red-600" />}
+    <div className="relative">
+      <Link
+        to={item.path ?? "#"}
+        aria-label={nameOf(item)}
+        className={`relative block overflow-hidden rounded-md bg-gradient-to-br from-zinc-800 to-zinc-950 ${aspect} ${focusRing}`}
+      >
+        {src && !failed && (
+          <img
+            src={src}
+            alt=""
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+        )}
+        {badge && (
+          <span className="absolute left-0 top-0 bg-red-700 px-2 py-1 text-[clamp(0.6rem,0.7vw,0.8rem)] font-semibold leading-none text-white">
+            {badge}
+          </span>
+        )}
+      </Link>
+      {showSave && <SaveButtons item={item} />}
+    </div>
+  );
+};
+
+const CardText = ({ item, children }) => (
+  <>
+    <h3 className={titleClass}>{nameOf(item)}</h3>
+    {item.subtitle && <p className={metaClass}>{item.subtitle}</p>}
+    {children}
+  </>
+);
+
+const MovieCard = ({ item }) => (
+  <article className="group">
+    <Poster item={item} showSave />
+    <CardText item={item}>
+      {item.language && <p className={metaClass}>{item.language}</p>}
+      {item.genre && <p className={metaClass}>{item.genre}</p>}
+    </CardText>
+    <div className="mt-[clamp(1rem,1.5vw,1.75rem)] flex flex-wrap items-center gap-3">
+      <Link to={item.path ?? "#"} className={primaryBtn}>
+        {item.actions?.primary || "Book"}
+      </Link>
+      <Link to={item.path ?? "#"} className={outlineBtn}>
+        {item.actions?.secondary || "Read More"}
+      </Link>
+    </div>
+  </article>
+);
+
+const ComingSoonCard = ({ item, notified, onNotify }) => (
+  <article className="group">
+    <Poster item={item} showSave />
+    <CardText item={item}>
+      {item.language && <p className={metaClass}>{item.language}</p>}
+      {item.genre && <p className={metaClass}>{item.genre}</p>}
+      {(item.releaseText || item.releaseDate) && (
+        <p className={metaClass}>{item.releaseText || `Releasing on ${item.releaseDate}`}</p>
+      )}
+    </CardText>
+    <div className="mt-[clamp(1rem,1.5vw,1.75rem)] flex items-center gap-3">
+      <Link to={item.path ?? "#"} className={outlineBtn}>
+        {item.actions?.primary || "Read More"}
+      </Link>
+      <button
+        type="button"
+        onClick={() => onNotify(item.id)}
+        aria-pressed={notified}
+        aria-label={`Notify me about ${nameOf(item)}`}
+        className={`flex h-[clamp(2.25rem,2.5vw,3rem)] w-[clamp(2.25rem,2.5vw,3rem)] cursor-pointer items-center justify-center rounded-md border border-red-700 text-white transition ${focusRing} ${
+          notified ? "bg-red-700" : "bg-black hover:bg-red-700/20"
+        }`}
+      >
+        <Bell size={15} fill={notified ? "currentColor" : "none"} />
+      </button>
+    </div>
+  </article>
+);
+
+const EventCard = ({ item }) => (
+  <article className="group">
+    <Poster item={item} />
+    <CardText item={item}>
+      {item.eventDate && <p className={metaClass}>{item.eventDate}</p>}
+      {item.eventTime && <p className={metaClass}>{item.eventTime}</p>}
+      {item.venue && <p className={metaClass}>{item.venue}</p>}
+    </CardText>
+    <Link to={item.path ?? "#"} className={`${primaryBtn} mt-[clamp(1rem,1.5vw,1.75rem)]`}>
+      {item.actions?.primary || "Read More"}
+    </Link>
+  </article>
+);
+
+const OfferCard = ({ item }) => (
+  <article className="group">
+    <Poster item={item} aspect="aspect-[16/10]" />
+    <CardText item={item}>
+      {item.validTill && <p className={metaClass}>Valid till {item.validTill}</p>}
+    </CardText>
+    <Link to={item.path ?? "#"} className={`${primaryBtn} mt-[clamp(1rem,1.5vw,1.75rem)]`}>
+      {item.actions?.primary || "Learn more"}
+    </Link>
+  </article>
+);
+
+const CARD_BY_TAB = {
+  nowShowing: MovieCard,
+  comingSoon: ComingSoonCard,
+  techEvents: EventCard,
+  offers: OfferCard,
+};
+
+const FilterSelect = ({ label, value, onChange, options }) => (
+  <div className="relative shrink-0">
+    <select
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      aria-label={label}
+      className={`h-[clamp(2.5rem,2.8vw,3.4rem)] w-[clamp(8rem,11.5vw,14rem)] cursor-pointer appearance-none rounded-sm border border-white/70 bg-black pl-4 pr-10 text-[clamp(0.8rem,0.9vw,1.05rem)] text-white outline-none ${focusRing}`}
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+    <ChevronDown
+      size={16}
+      aria-hidden="true"
+      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-white"
+    />
+  </div>
+);
+
+const MovieSection = () => {
+  const { homeData } = useHomePage();
+  const listing = homeData?.movieListing;
+
+  const [activeTab, setActiveTab] = useState("nowShowing");
+  const [category, setCategory] = useState("");
+  const [order, setOrder] = useState("");
+  const [notified, setNotified] = useState(() => new Set());
+
+  const itemsByTab = useMemo(
+    () => ({
+      nowShowing:
+        listing?.nowShowing?.items ??
+        uniqueById([
+          ...(listing?.musicStudio?.items ?? []),
+          ...(listing?.laughterTherapy?.items ?? []),
+        ]),
+      comingSoon: listing?.comingSoon?.items ?? [],
+      techEvents: listing?.techEvents?.items ?? [],
+      offers: listing?.offers?.items ?? listing?.games?.items ?? [],
+    }),
+    [listing]
+  );
+
+  const activeItems = itemsByTab[activeTab];
+  const showFilters = FILTER_TABS.includes(activeTab);
+
+  const categoryOptions = useMemo(() => {
+    const genres = [...new Set(activeItems.map((item) => item.genre).filter(Boolean))];
+    return [{ value: "", label: "Category" }, ...genres.map((g) => ({ value: g, label: g }))];
+  }, [activeItems]);
+
+  const visibleItems = useMemo(() => {
+    let items =
+      showFilters && category ? activeItems.filter((item) => item.genre === category) : activeItems;
+
+    if (showFilters && order) {
+      const dir = order === "newest" ? -1 : 1;
+      items = [...items].sort((a, b) => {
+        const ta = toTime(a.releaseDate);
+        const tb = toTime(b.releaseDate);
+        return ta === null || tb === null ? 0 : (ta - tb) * dir;
+      });
+    }
+    return items;
+  }, [activeItems, category, order, showFilters]);
+
+  const changeTab = (key) => {
+    setActiveTab(key);
+    setCategory("");
+    setOrder("");
+  };
+
+  const toggleNotify = (id) =>
+    setNotified((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  if (!Object.values(itemsByTab).some((items) => items.length)) return null;
+
+  const Card = CARD_BY_TAB[activeTab];
+  const gridCols =
+    activeTab === "offers"
+      ? "sm:grid-cols-2 lg:grid-cols-3"
+      : "grid-cols-2 md:grid-cols-3 lg:grid-cols-5";
+
+  return (
+    <section
+      id="events"
+      className="w-full bg-black px-[4vw] pb-24 pt-8 font-['Open_Sans'] text-white"
+    >
+      <div
+        role="tablist"
+        aria-label="Event categories"
+        className="flex flex-wrap justify-between gap-x-6 border-b-2 border-red-800"
+      >
+        {TABS.map((tab) => {
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              id={`tab-${tab.key}`}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-controls="movie-section-panel"
+              onClick={() => changeTab(tab.key)}
+              className={`-mb-[2px] cursor-pointer border-0 border-b-4 bg-transparent px-1 pb-3 text-[clamp(1.1rem,2.1vw,2.5rem)] font-medium text-white transition-colors ${focusRing} ${
+                isActive ? "border-red-600" : "border-transparent hover:text-white/75"
+              }`}
+            >
+              {tab.label}
             </button>
-          ))}
-        </div>
-      </nav>
-      <main className="w-full pt-[3vw]">
-        <div className="flex w-full items-center justify-between">
-          <h2 className="text-left text-[1.55vw] font-bold uppercase tracking-tight">{activeTab === "musicStudio" ? listing?.musicStudio?.title || "Music Studio" : activeTab === "laughterTherapy" ? listing?.laughterTherapy?.title || "Laughter Therapy" : activeTab === "techEvents" ? listing?.techEvents?.title || "Tech Events" : listing?.games?.title || "Games"}</h2>
-          {mainIsMovieType && <div className="flex items-center gap-[0.5vw]">{renderSelect(genre, setGenre, genres, "10vw")}{renderSelect(language, setLanguage, languages, "10.5vw")}</div>}
-        </div>
-        {renderMainContent()}
-        <section className="mt-[6vw] w-full border-t border-white/10 pt-[3.5vw]">
-          <div className="flex w-full items-center">
-            <h2 className="text-left text-[1.55vw] font-bold uppercase tracking-tight">{listing?.comingSoon?.title || "Coming Soon"}</h2>
+          );
+        })}
+      </div>
+
+      <div id="movie-section-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
+        {showFilters && (
+          <div className="mt-8 flex flex-wrap justify-end gap-[1vw]">
+            <FilterSelect
+              label="Filter by category"
+              value={category}
+              onChange={setCategory}
+              options={categoryOptions}
+            />
+            <FilterSelect
+              label="Sort by release date"
+              value={order}
+              onChange={setOrder}
+              options={ORDER_OPTIONS}
+            />
           </div>
-          <div className="relative mt-[2vw] w-full">
-            <div ref={comingSoonRef} className="flex w-full gap-[1.8vw] overflow-x-auto pb-[1vw] pr-[8vw] scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>{filteredComingSoonItems.map(renderComingSoonCard)}</div>
-            {filteredComingSoonItems.length > 4 && <button type="button" onClick={() => scrollComingSoon("left")} aria-label="Previous coming soon" className="absolute left-[0.5vw] top-[40%] hidden h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg md:flex"><ChevronLeft size={19} /></button>}
-            {filteredComingSoonItems.length > 4 && <button type="button" onClick={() => scrollComingSoon("right")} aria-label="Next coming soon" className="absolute right-[0.5vw] top-[40%] flex h-[38px] w-[38px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-lg transition hover:scale-105"><ChevronRight size={19} /></button>}
-          </div>
-        </section>
-      </main>
+        )}
+
+        {visibleItems.length === 0 ? (
+          <p className="py-20 text-center text-white/60">
+            {activeItems.length === 0
+              ? "Nothing here yet. Check back soon."
+              : "No titles match this filter. Try a different category."}
+          </p>
+        ) : (
+          <ul
+            className={`mt-[clamp(1.5rem,3vw,3.5rem)] grid gap-x-[2.5vw] gap-y-[clamp(2.5rem,5vw,6rem)] ${gridCols}`}
+          >
+            {visibleItems.map((item) => (
+              <li key={item.id}>
+                <Card item={item} notified={notified.has(item.id)} onNotify={toggleNotify} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 };
+
 export default MovieSection;

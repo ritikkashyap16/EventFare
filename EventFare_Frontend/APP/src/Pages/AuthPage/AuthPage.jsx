@@ -1,65 +1,32 @@
-// src/Auth/AuthPage.jsx
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import AuthImage from "./AuthImage";
 import SignInCard from "./SignInCard";
 import SignUpCard from "./SignUpCard";
 import OtpCard from "./OtpCard";
-import { useNavigate } from "react-router-dom";
 import { saveAuthSession } from "../../utils/authStorage.js";
-
 
 export default function AuthPage() {
   const navigate = useNavigate();
 
   const [activeCard, setActiveCard] = useState("signin");
-
   const [otpData, setOtpData] = useState(null);
 
-
-  // Phone verification starts the only path into account completion.
+  // Phone number accepted -> go to OTP
   const handleOtp = (data) => {
-
-    console.log("OTP DATA:", data);
-
     setOtpData(data);
-
     setActiveCard("otp");
-
   };
 
-
   return (
-    <div className="w-full h-screen bg-black flex overflow-hidden">
+    <div className="flex min-h-screen w-full bg-[#010108] font-['Inter']">
+     
+      <AuthImage step={activeCard} />
 
-
-      {/* =============================== */}
-      {/* LEFT IMAGE */}
-      {/* =============================== */}
-
-      <AuthImage />
-
-
-      {/* =============================== */}
-      {/* RIGHT MAIN CARD */}
-      {/* =============================== */}
-
-      <div className="w-full md:w-1/2 h-screen flex items-center justify-center bg-black px-6">
-
-        {activeCard === "signin" && (
-          <SignInCard onOtp={handleOtp} />
-        )}
-
-        {activeCard === "signup" && (
-          <SignUpCard
-            userData={otpData}
-            onContinue={(user) => {
-              saveAuthSession(user);
-              navigate("/profile");
-            }}
-          />
-        )}
+   
+      <div className="flex min-h-screen w-full items-center justify-center bg-[#010108] px-6 py-10 md:w-1/2">
+        {activeCard === "signin" && <SignInCard onOtp={handleOtp} />}
 
         {activeCard === "otp" && (
           <OtpCard
@@ -76,8 +43,16 @@ export default function AuthPage() {
           />
         )}
 
+        {activeCard === "signup" && (
+          <SignUpCard
+            userData={otpData}
+            onContinue={(user) => {
+              saveAuthSession(user);
+              navigate("/profile");
+            }}
+          />
+        )}
       </div>
-
     </div>
   );
 }

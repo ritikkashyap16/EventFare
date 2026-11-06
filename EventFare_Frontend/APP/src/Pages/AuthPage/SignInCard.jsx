@@ -1,253 +1,114 @@
-// src/Auth/AccountInformationCard.jsx
-
 import { useState } from "react";
+import { signin } from "./AuthPage_data";
 
-export default function AccountInformationCard({ userData, onContinue }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+const PHONE_PATTERN = /^[6-9]\d{9}$/;
+
+// "Continue with Google" opens your backend's Google OAuth route
+const GOOGLE_AUTH_URL = `${import.meta.env.VITE_API_URL ?? ""}/api/auth/google`;
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+const GoogleIcon = () => (
+  <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+  </svg>
+);
+
+export default function SignInCard({ onOtp }) {
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const trimmedName = name.trim();
-  const trimmedEmail = email.trim();
-
-  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
-
-  const hasName = trimmedName.length > 0;
-  const hasValidEmail = isValidEmail;
-
-  const completion =
-    hasName && hasValidEmail
-      ? 100
-      : hasName || hasValidEmail
-      ? 75
-      : 50;
-
-  const canSave = hasName && hasValidEmail;
-
-  const handleCompleteSignup = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage("");
 
-    if (!hasName) {
-      setMessage("Please enter your name.");
+    if (!PHONE_PATTERN.test(phone)) {
+      setMessage("Enter a valid 10-digit mobile number.");
       return;
     }
 
-    if (!hasValidEmail) {
-      setMessage("Please enter a valid email address.");
-      return;
-    }
-
-    const updatedUserData = {
-      ...userData,
-      name: trimmedName,
-      email: trimmedEmail,
-    };
-
-    console.log("ACCOUNT INFORMATION:", updatedUserData);
-
-    if (onContinue) {
-      onContinue(updatedUserData);
-    }
-  };
-
-  const handleSkip = () => {
+    setLoading(true);
     setMessage("");
 
-    const updatedUserData = {
-      ...userData,
-      name: trimmedName,
-      email: trimmedEmail,
-    };
+    try {
+      const response = await signin({ phone });
 
-    if (onContinue) {
-      onContinue(updatedUserData);
-    }
-  };
-
-  const handleContinue = () => {
-    setMessage("");
-
-    const updatedUserData = {
-      ...userData,
-      name: trimmedName,
-      email: trimmedEmail,
-    };
-
-    if (onContinue) {
-      onContinue(updatedUserData);
+      if (response.success) {
+        // Same shape the old card passed up: { phone }
+        onOtp({ phone, countryCode: "+91", ...response.data });
+        return;
+      }
+      setMessage(response.message || "Could not send the OTP. Please try again.");
+    } catch {
+      setMessage("Could not send the OTP. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="w-full max-w-[30.8rem] text-white scale-[0.75] origin-center">
+    <div className="w-full max-w-[362px] text-white">
+      <img src="/images/logo.svg" alt="EventsFare" className="mx-auto h-12 w-auto" />
 
-      {/* LOGO */}
-      <div className="text-center mb-7">
-        <img
-          src="/images/logo.svg"
-          alt="EventsFare"
-          className="w-50 mx-auto"
-        />
+      <h1 className="mt-5 text-center text-[32px] font-semibold leading-tight">Sign In</h1>
+
+      <a
+        href={GOOGLE_AUTH_URL}
+        className={`mt-9 flex h-14 w-full items-center justify-center gap-3 rounded-[4px] border-[1.5px] border-[#565669] text-[15px] font-bold text-white no-underline transition hover:bg-white/5 ${focusRing}`}
+      >
+        <GoogleIcon />
+        Continue with Google
+      </a>
+
+      <div className="mt-7 flex items-center gap-4" aria-hidden="true">
+        <span className="h-px flex-1 bg-[#565669]" />
+        <span className="text-sm text-[#565669]">OR</span>
+        <span className="h-px flex-1 bg-[#565669]" />
       </div>
 
-      {/* ACCOUNT INFORMATION CARD */}
-      <div className="w-full h-[100vh] rounded-2xl p-[5%] flex flex-col">
+      <form onSubmit={handleSubmit} noValidate className="mt-6">
+        <label htmlFor="phone" className="mb-2 block text-base text-white">
+          Phone Number
+        </label>
 
-        {/* TOP INFORMATION CARD */}
-        <div className="w-full border border-zinc-800 rounded-xl p-[5%] bg-[#25252C]">
-
-          <div className="flex items-center justify-between gap-[4%]">
-
-            <h1 className="text-xl font-medium text-white">
-              Account Information
-            </h1>
-
-            <span className="text-yellow-300 text-lg font-semibold whitespace-nowrap">
-              {completion}% complete
-            </span>
-
-          </div>
-
-          {/* PROGRESS BAR */}
-          <div className="w-full h-[0.7rem] bg-zinc-800 rounded-full mt-[5%] overflow-hidden">
-            <div
-              className="h-full bg-yellow-300 rounded-full transition-all duration-500"
-              style={{ width: `${completion}%` }}
-            />
-          </div>
-
-          {/* INFORMATION MESSAGE */}
-          <div className="w-full border border-yellow-300/10 rounded-lg p-[5%] mt-[7%]">
-
-            <div className="flex items-start gap-[5%]">
-
-              <div className="w-[1.8rem] h-[1.8rem] min-w-[1.8rem] border-2 border-white rounded-full flex items-center justify-center text-white text-sm font-semibold">
-                !
-              </div>
-
-              <p className="text-base leading-relaxed text-white">
-                Add your email to redeem codes & gift vouchers at checkout
-              </p>
-
-            </div>
-
-          </div>
-
+        <div className="flex h-14 w-full items-center rounded-[4px] border border-[#353540] bg-[#141418] px-6 transition focus-within:border-[#fcfc65]/70">
+          <span className="mr-6 text-sm text-[#a6a6b9]">+91</span>
+          <input
+            id="phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            autoFocus
+            maxLength={10}
+            value={phone}
+            onChange={(e) => {
+              setPhone(e.target.value.replace(/\D/g, ""));
+              setMessage("");
+            }}
+            aria-invalid={Boolean(message)}
+            aria-describedby={message ? "phone-message" : undefined}
+            className="h-full min-w-0 flex-1 border-0 bg-transparent text-sm text-white outline-none"
+          />
         </div>
 
-        {/* FORM */}
-        <form
-          onSubmit={handleCompleteSignup}
-          className="w-full flex flex-col flex-1 mt-[7%]"
-        >
-
-          {/* NAME */}
-          <div className="w-full">
-
-            <div className="flex items-center justify-between gap-[4%] mb-[2%]">
-
-              <label className="text-lg font-semibold text-white">
-                Name
-              </label>
-
-              <span className="text-base text-white">
-                Required
-              </span>
-
-            </div>
-
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setMessage("");
-              }}
-              placeholder="Enter your name"
-              className="w-full h-[3.62rem] bg-zinc-900 border border-zinc-700 rounded-lg px-[5%] text-base text-white placeholder:text-gray-500 outline-none focus:border-zinc-500 transition"
-            />
-
-          </div>
-
-          {/* EMAIL */}
-          <div className="w-full mt-[5%]">
-
-            <div className="flex items-center justify-between gap-[4%] mb-[2%]">
-
-              <label className="text-lg font-semibold text-white">
-                Email Address
-              </label>
-
-              <span className="text-base text-white">
-                Required
-              </span>
-
-            </div>
-
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setMessage("");
-              }}
-              placeholder="you@example.com"
-              className="w-full h-[3.62rem] bg-zinc-900 border border-zinc-700 rounded-lg px-[5%] text-base text-white placeholder:text-gray-500 outline-none focus:border-zinc-500 transition"
-            />
-
-          </div>
-
-          {/* HELPER TEXT */}
-          <p className="text-sm text-white mt-[3%] leading-relaxed">
-            Your email is only used to deliver redeem codes and gift vouchers.
+        {message && (
+          <p id="phone-message" role="alert" className="mt-2 text-[13px] text-red-400">
+            {message}
           </p>
+        )}
 
-          {/* ERROR */}
-          {message && (
-            <p className="text-red-400 text-sm text-center mt-[2%]">
-              {message}
-            </p>
-          )}
-
-          {/* COMPLETE + SKIP */}
-          <div className="w-full flex gap-[4%] mt-auto">
-
-            <button
-              type="submit"
-              disabled={!canSave}
-              className={`flex-1 h-[3.62rem] text-black rounded-lg text-lg font-semibold transition ${
-                canSave
-                  ? "bg-yellow-300 hover:bg-yellow-200 cursor-pointer"
-                  : "bg-yellow-500 cursor-not-allowed"
-              }`}
-            >
-              Complete Signup
-            </button>
-
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="w-[25%] h-[3.62rem] bg-transparent border border-zinc-700 rounded-lg text-white text-lg font-semibold cursor-pointer hover:bg-zinc-900 transition"
-            >
-              Skip
-            </button>
-
-          </div>
-
-          {/* CONTINUE TO DASHBOARD */}
-          <button
-            type="button"
-            onClick={handleContinue}
-            className="w-full h-[3.62rem] mt-[7%] bg-transparent border border-zinc-700 rounded-lg text-white text-lg font-semibold cursor-pointer hover:bg-zinc-900 transition"
-          >
-            Continue to Dashboard
-          </button>
-
-        </form>
-
-      </div>
-
+        <button
+          type="submit"
+          disabled={loading}
+          className={`mt-10 h-14 w-full cursor-pointer rounded-[4px] border-0 bg-[#fcfc65] text-[15px] font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+        >
+          {loading ? "Sending OTP..." : "Sign in"}
+        </button>
+      </form>
     </div>
   );
 }

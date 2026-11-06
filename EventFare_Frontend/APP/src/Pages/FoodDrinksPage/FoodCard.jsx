@@ -3,60 +3,39 @@ import { BookingContext } from "./FoodDrinksProvider.jsx";
 import FoodCard from "./FoodItems.jsx";
 
 const FoodDrinks = () => {
-
   const { bookingState } = useContext(BookingContext);
   const [currentPage, setCurrentPage] = useState(0);
 
   const foodData = bookingState?.Fooddata || [];
   const itemsPerPage = 12;
-  
-  // Calculate pagination
+
   const totalPages = Math.ceil(foodData.length / itemsPerPage);
   const startIndex = currentPage * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const currentItems = foodData.slice(startIndex, endIndex);
+  const currentItems = foodData.slice(startIndex, startIndex + itemsPerPage);
 
   const handleNext = () => {
-    if (currentPage < totalPages - 1) {
-      setCurrentPage(currentPage + 1);
-    }
+    if (currentPage < totalPages - 1) setCurrentPage(currentPage + 1);
   };
 
   const handlePrevious = () => {
-    if (currentPage > 0) {
-      setCurrentPage(currentPage - 1);
-    }
+    if (currentPage > 0) setCurrentPage(currentPage - 1);
   };
 
   return (
-
-    <div className="w-full px-[3vw] py-[3vh] mt-[-6.5vh] ml-[-2vw]">
-
-      {/* ================= FOOD GRID ================= */}
-
-      <div className="grid grid-cols-3 gap-[1.5vw] ">
-
-        {currentItems.map((food, index) => (
-
+    <div className="w-full max-w-[476px]">
+     
+      <div className="grid grid-cols-3 gap-4">
+        {currentItems.map((food) => (
           <FoodCard
             key={food.id}
-
             id={food.id}
-
             img={food.foodImg}
-
             name={food.name}
-
             desc={food.descr}
-
             price={food.price}
           />
-
         ))}
-
       </div>
-
-      {/* ================= PAGINATION ================= */}
 
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-4 mt-9">
@@ -81,9 +60,7 @@ const FoodDrinks = () => {
           </button>
         </div>
       )}
-
     </div>
-
   );
 };
 

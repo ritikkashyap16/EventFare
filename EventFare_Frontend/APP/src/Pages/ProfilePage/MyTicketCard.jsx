@@ -1,70 +1,36 @@
 import { MapPin } from "lucide-react";
 
-export default function TicketCard({ ticket, onViewDetails }) {
+export default function MyTicketCard({ ticket, onViewDetails }) {
   return (
-    <div className="w-[60vw] min-h-[14vh] bg-[#111116] border border-[#393941] rounded-[0.6vw] px-[1.6vw] py-[1.8vh] flex items-center">
-
-      {/* Poster */}
-      <div className="w-[5vw] h-[5vw] flex-shrink-0 overflow-hidden rounded-[0.4vw]">
+    <article className="flex flex-col items-start gap-4 rounded-lg border border-[#25252c] bg-[#141418] p-6 sm:flex-row sm:items-center sm:gap-6">
+      
+      <div className="flex w-full min-w-0 items-center gap-4 sm:w-[308px] sm:shrink-0">
         <img
           src={ticket.image}
-          alt={ticket.title}
-          className="w-full h-full object-cover"
+          alt=""
+          className="h-[72px] w-[72px] shrink-0 rounded object-cover"
         />
-      </div>
-
-
-      {/* Movie Information */}
-      <div className="ml-[1.1vw] w-[24%] flex-shrink-0">
-
-        <h3 className="text-white text-[1.25vw] font-semibold leading-tight">
-          {ticket.title}
-        </h3>
-
-        <p className="text-[#f1f1f3] text-[0.9vw] font-medium mt-[1.2vh]">
-          {ticket.date}
-        </p>
-
-      </div>
-
-
-      {/* Location + Tickets */}
-      <div className="flex-1 ml-[1.3vw]">
-
-        <div className="flex items-center gap-[0.7vw]">
-
-          <MapPin
-            size="1.1vw"
-            strokeWidth={2.5}
-            className="text-white flex-shrink-0"
-          />
-
-          <p className="text-[#dedee3] text-[0.95vw] font-medium">
-            {ticket.location}
-          </p>
-
+        <div className="min-w-0">
+          <h3 className="m-0 truncate text-xl font-bold text-white">{ticket.title}</h3>
+          <p className="mt-2 text-sm text-[#e5e5e8]">{ticket.date}</p>
         </div>
+      </div>
 
-        <p className="text-[#dedee3] text-[0.85vw] font-medium mt-[1vh] ml-[1.8vw]">
-          {ticket.tickets}
+      <div className="min-w-0 flex-1">
+        <p className="m-0 flex items-center gap-2 text-base font-medium text-[#d8d8dd]">
+          <MapPin size={16} strokeWidth={2} className="shrink-0 text-[#fcfc65]" aria-hidden="true" />
+          <span className="truncate">{ticket.location}</span>
         </p>
-
+        <p className="mt-1 text-sm text-[#bcbcbc]">{ticket.tickets}</p>
       </div>
 
-
-      {/* View Details */}
-      <div className="ml-[1.3vw] flex-shrink-0">
-
-        <button
-          onClick={() => onViewDetails(ticket)}
-          className="w-[6.5vw] h-[4vh] rounded-[0.4vw] border-[0.12vw] border-white text-white text-[0.75vw] font-medium hover:bg-white hover:text-black transition-all duration-200"
-        >
-          View Details
-        </button>
-
-      </div>
-
-    </div>
+      <button
+        type="button"
+        onClick={() => onViewDetails(ticket)}
+        className="h-8 shrink-0 cursor-pointer rounded-[4px] border border-[#bcbcc6] bg-transparent px-4 text-[13px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        View Details
+      </button>
+    </article>
   );
-};
-
+}

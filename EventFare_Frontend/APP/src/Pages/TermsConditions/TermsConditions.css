@@ -1,42 +1,41 @@
-﻿/* ==========================================
-   TERMS & CONDITIONS PAGE STYLES
-========================================== */
+﻿.TermsConditions_page {
+  --tc-yellow: #fcfc65;
+  --tc-card: #141418;
+  --tc-chip: #19191d;
+  --tc-muted: #a6a6b9;
+  --tc-body: #b4b4be;
+  --tc-chip-text: #cfcfd8;
 
-.TermsConditions_terms-page {
   min-height: 100vh;
-  background-color: #06060a;
+  background: linear-gradient(180deg, #0c0c0f 0%, #03030a 100%);
   color: #ffffff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 
-.TermsConditions_terms-main-wrapper {
-  max-width: 980px;
+.TermsConditions_main {
+  width: 84vw;
+  max-width: 1210px;
   margin: 0 auto;
-  padding: 120px 24px 80px;
+  padding: 158px 0 112px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 45px;
 }
 
-/* ==========================================
-   1. HEADER METADATA CARD
-========================================== */
-.TermsConditions_terms-header-card {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 20px;
-  padding: 28px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.TermsConditions_header-card {
+  margin-bottom: 24px;
+  padding: 25px;
+  background: var(--tc-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
 }
 
-.TermsConditions_terms-header-top {
+.TermsConditions_header-top {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
-  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .TermsConditions_title-left {
@@ -45,291 +44,217 @@
   gap: 16px;
 }
 
-.TermsConditions_icon-box-yellow {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: #181a0e;
-  border: 1px solid #2e3314;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.TermsConditions_header-icon {
   flex-shrink: 0;
+  color: var(--tc-yellow);
 }
 
-.TermsConditions_title-text .TermsConditions_h1 {
-  font-size: 24px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 4px 0;
-  letter-spacing: -0.5px;
-}
-
-.TermsConditions_title-text .TermsConditions_p {
-  font-size: 13px;
-  color: #8c8c9e;
+.TermsConditions_title {
   margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
 }
 
-.TermsConditions_badge-yellow-binding {
-  background: #181a0e;
-  border: 1.5px solid #d2e038;
-  color: #d2e038;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 20px;
-  display: flex;
+.TermsConditions_subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--tc-muted);
+}
+
+.TermsConditions_badge {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--tc-yellow);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
   white-space: nowrap;
 }
 
-.TermsConditions_badge-yellow-binding .TermsConditions_dot {
-  font-size: 14px;
-  line-height: 1;
+.TermsConditions_badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8a8a3f;
 }
 
-/* Metadata 4-Column Grid */
-.TermsConditions_terms-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding-top: 10px;
-}
-
-.TermsConditions_meta-col {
+/* Meta row: content-sized columns, first at the left edge, last at the right edge */
+.TermsConditions_meta {
+  margin: 20px 0 0;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 0;
-  border-right: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px 40px;
 }
 
-.TermsConditions_meta-col.no-border {
-  border-right: none;
+.TermsConditions_meta-item {
+  margin: 0;
 }
 
 .TermsConditions_meta-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #666678;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a6a6b6;
 }
 
 .TermsConditions_meta-value {
-  font-size: 15px;
-  font-weight: 600;
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
   color: #ffffff;
 }
 
-/* ==========================================
-   2. SECTION CARDS SHARED STYLES
-========================================== */
-.TermsConditions_terms-section-card {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 20px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.TermsConditions_section-card {
+  padding: 25px;
+  background: var(--tc-card);
+  border-radius: 16px;
 }
 
-.TermsConditions_section-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.TermsConditions_section-title-wrap {
+.TermsConditions_section-header {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.TermsConditions_section-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #181a0e;
-  border: 1px solid #2e3314;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.TermsConditions_section-icon {
   flex-shrink: 0;
+  color: var(--tc-yellow);
 }
 
 .TermsConditions_section-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: #666677;
-  letter-spacing: 0.5px;
-}
-
-.TermsConditions_section-title-wrap .TermsConditions_h2 {
-  font-size: 20px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-  letter-spacing: -0.3px;
-}
-
-/* Section Body Typography */
-.TermsConditions_section-content-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: #9d9db0;
-}
-
-.TermsConditions_section-content-body .TermsConditions_p {
-  margin: 0;
-}
-
-.TermsConditions_section-content-body .TermsConditions_strong {
-  color: #ffffff;
-}
-
-/* Warning Yellow Box */
-.TermsConditions_terms-warning-box {
-  background: #181a0e;
-  border: 1px solid #363b14;
-  border-radius: 12px;
-  padding: 16px 20px;
-}
-
-.TermsConditions_terms-warning-box .TermsConditions_p {
-  color: #ffff4a;
+  font-size: 13px;
   font-weight: 600;
-  font-size: 13.5px;
-  line-height: 1.5;
+  color: var(--tc-muted);
+}
+
+.TermsConditions_section-dot {
+  color: var(--tc-muted);
+}
+
+.TermsConditions_section-title {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.TermsConditions_section-body {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  font-size: clamp(13.6px, 1vw, 14.4px);
+  line-height: 1.85;
+  color: var(--tc-body);
+}
+
+.TermsConditions_section-body p {
   margin: 0;
 }
 
-/* Representations List (Numbered Chips) */
-.TermsConditions_representations-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
+.TermsConditions_strong {
+  font-weight: 500;
+  color: #ffffff;
 }
 
-.TermsConditions_rep-item-chip {
-  background: #141420;
-  border: 1px solid #222234;
-  border-radius: 12px;
-  padding: 12px 18px;
+.TermsConditions_warning {
+  padding: 14px 16px;
+  border: 1px solid var(--tc-yellow);
+  border-radius: 10px;
+  line-height: 1.65;
+  color: var(--tc-yellow);
+}
+
+.TermsConditions_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.TermsConditions_chip {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  font-size: 13.5px;
-  color: #d1d1e0;
-  line-height: 1.5;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: var(--tc-chip);
+  line-height: 1.65;
+  color: var(--tc-chip-text);
+}
+
+.TermsConditions_chip-mark {
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 13px;
 }
 
 .TermsConditions_rep-num {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #181a0e;
-  border: 1px solid #2e3314;
-  color: #d2e038;
-  font-size: 11px;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
+  color: var(--tc-yellow);
 }
 
-/* Prohibited List (Red Cross Chips) */
-.TermsConditions_prohibited-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.TermsConditions_prohibited-item-chip {
-  background: #141420;
-  border: 1px solid #222234;
-  border-radius: 12px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: flex-start;
+.TermsConditions_chip-danger {
   gap: 14px;
-  font-size: 13.5px;
-  color: #d1d1e0;
-  line-height: 1.5;
+  background: #1a1519;
+  border: 1px solid #2e1c20;
 }
 
 .TermsConditions_red-cross {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #1e1214;
-  border: 1px solid #3b1c20;
-  color: #f87171;
-  font-size: 10px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
+  color: #ef4444;
 }
 
-.TermsConditions_mt-16 {
-  margin-top: 8px;
-}
-
-/* Bottom Copyright Strip */
-.TermsConditions_terms-bottom-copyright {
+.TermsConditions_copyright {
+  margin: 0;
   text-align: center;
-  font-size: 12.5px;
-  color: #666677;
-  padding: 20px 0 10px;
+  font-size: 13px;
+  color: #6b6b7a;
 }
 
-/* Responsive Media Queries */
-@media (max-width: 800px) {
-  .TermsConditions_terms-meta-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1024px) {
+  .TermsConditions_main {
+    width: 92vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .TermsConditions_main {
+    padding-top: 112px;
+    gap: 32px;
   }
 
-  .TermsConditions_meta-col {
-    border-bottom: 1px solid #222234;
-  }
-
-  .TermsConditions_meta-col:nth-child(2) {
-    border-right: none;
+  .TermsConditions_section-body {
+    margin-top: 28px;
+    gap: 22px;
   }
 }
 
 @media (max-width: 600px) {
-  .TermsConditions_terms-main-wrapper {
-    padding: 100px 16px 60px;
+  .TermsConditions_header-card,
+  .TermsConditions_section-card {
+    padding: 20px;
   }
 
-  .TermsConditions_terms-header-top {
+  .TermsConditions_title {
+    font-size: 20px;
+  }
+
+  .TermsConditions_chip {
+    padding: 12px 16px;
+  }
+
+  .TermsConditions_meta {
     flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .TermsConditions_terms-meta-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .TermsConditions_meta-col {
-    border-right: none;
-  }
-
-  .TermsConditions_terms-section-card {
-    padding: 24px 20px;
   }
 }
-

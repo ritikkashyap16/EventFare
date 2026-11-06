@@ -1,18 +1,16 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { clearAuthSession, getAuthSession } from "../../utils/authStorage.js";
-import Navbar from "../../components/Navbar/Navbar.jsx";
 import MyAccount from "./MyAccount.jsx";
 import ProfilePage_Sidebar from "./ProfilePage_Sidebar.jsx";
 import MyTickets from "./MyTickets.jsx";
-import SettingsPage from './Settings.jsx'
-import EFWallet from './EFWallet.jsx'
+import SettingsPage from "./Settings.jsx";
+import EFWallet from "./EFWallet.jsx";
+import EmbeddedPage from "./EmbeddedPage.jsx";
 import CancelRefund from "../CancelRefund/CancelRefund.jsx";
 import CancellationSuccess from "../CancellationSuccess/CancellationSuccess.jsx";
 import ReferAndEarn from "./ReferAndEarn.jsx";
 import HelpAndSupport from "./HelpAndSupport.jsx";
-
-
 
 export default function ProfilePage() {
   const navigate = useNavigate();
@@ -42,10 +40,18 @@ export default function ProfilePage() {
         return <SettingsPage />;
 
       case "CancelRefund":
-        return <CancelRefund embedded onConfirm={() => setActivePage("CancellationSuccess")} />;
+        return (
+          <EmbeddedPage>
+            <CancelRefund embedded onConfirm={() => setActivePage("CancellationSuccess")} />
+          </EmbeddedPage>
+        );
 
       case "CancellationSuccess":
-        return <CancellationSuccess embedded />;
+        return (
+          <EmbeddedPage>
+            <CancellationSuccess embedded />
+          </EmbeddedPage>
+        );
 
       default:
         return <MyAccount />;
@@ -53,26 +59,20 @@ export default function ProfilePage() {
   };
 
   return (
-    <>
-      <Navbar />
+    <div className="flex h-screen w-full overflow-hidden bg-gradient-to-b from-[#0c0c0f] to-[#010108] font-['Inter'] text-white">
+      <ProfilePage_Sidebar
+        activePage={activePage}
+        setActivePage={setActivePage}
+        session={session}
+        onLogout={() => {
+          clearAuthSession();
+          navigate("/");
+        }}
+      />
 
-      <div className="h-screen w-full bg-black flex overflow-hidden">
-
-        <ProfilePage_Sidebar
-          activePage={activePage}
-          setActivePage={setActivePage}
-          session={session}
-          onLogout={() => {
-            clearAuthSession();
-            navigate("/");
-          }}
-        />
-
-        <main className="ml-[27vw] min-w-0 flex-1 h-[85vh] overflow-y-auto p-[1.5vw] text-white mt-[15vh]">
-          {renderActiveComponent()}
-        </main>
-
-      </div>
-    </>
+      <main className="relative min-w-0 flex-1 overflow-y-auto pb-12 pl-[35px] pr-10 pt-12">
+        <div className="mx-auto w-full max-w-[991px]">{renderActiveComponent()}</div>
+      </main>
+    </div>
   );
 }

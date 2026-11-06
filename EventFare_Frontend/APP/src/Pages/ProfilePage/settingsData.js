@@ -1,9 +1,5 @@
 import { useState } from "react";
 
-/* --------------------------------
-   DUMMY SETTINGS DATA
---------------------------------- */
-
 const initialSettings = {
   emailPromotions: true,
   eventUpdates: true,
@@ -15,15 +11,8 @@ const initialSettings = {
   location: false,
 };
 
-/* --------------------------------
-   DUMMY BACKEND FUNCTIONS
---------------------------------- */
 
 export const getSettings = async () => {
-  // Later:
-  // const response = await fetch("/api/settings");
-  // return response.json();
-
   return Promise.resolve(initialSettings);
 };
 
@@ -37,10 +26,6 @@ export const saveSettings = async (updatedSettings) => {
     data: updatedSettings,
   });
 };
-
-/* --------------------------------
-   NOTIFICATION / PRIVACY UPDATE
---------------------------------- */
 
 export const updateNotificationSettings = async (settings) => {
   console.log("Notification settings:", settings);
@@ -60,10 +45,6 @@ export const updatePrivacySettings = async (settings) => {
   });
 };
 
-/* --------------------------------
-   DATA EXPORT
---------------------------------- */
-
 export const generateDataExport = async () => {
   console.log("Generating user data export...");
 
@@ -73,10 +54,6 @@ export const generateDataExport = async () => {
   });
 };
 
-/* --------------------------------
-   DATA DELETION
---------------------------------- */
-
 export const requestDataDeletion = async () => {
   console.log("Data deletion requested...");
 
@@ -85,10 +62,6 @@ export const requestDataDeletion = async () => {
     message: "Data deletion request submitted.",
   });
 };
-
-/* --------------------------------
-   SETTINGS HOOK
---------------------------------- */
 
 export const useSettings = () => {
   const [settings, setSettings] = useState(initialSettings);

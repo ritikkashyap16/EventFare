@@ -1,99 +1,92 @@
 import { useEffect, useState } from "react";
-import TicketCard from './MyTicketCard.jsx';
+import TicketCard from "./MyTicketCard.jsx";
+import EmbeddedPage from "./EmbeddedPage.jsx";
 import OrderConfirmation from "../OrderConfirmation/OrderConfirmation.jsx";
-import {
-  getUpcomingTickets,
-  getPastTickets,
-} from "./ProfilePage_data.js";
-
-
+import { getUpcomingTickets, getPastTickets } from "./ProfilePage_data.js";
 
 const MyTickets = ({ setActivePage }) => {
-
   const [upcomingTickets, setUpcomingTickets] = useState([]);
   const [pastTickets, setPastTickets] = useState([]);
   const [isOrderConfirmationOpen, setIsOrderConfirmationOpen] = useState(false);
 
-
   useEffect(() => {
-
     getUpcomingTickets(setUpcomingTickets);
     getPastTickets(setPastTickets);
-
   }, []);
 
-  const openOrderConfirmation = () => {
-    setIsOrderConfirmationOpen(true);
-  };
+  // Escape closes the ticket popup
+  useEffect(() => {
+    if (!isOrderConfirmationOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsOrderConfirmationOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOrderConfirmationOpen]);
 
-  const closeTicketFlow = () => {
-    setIsOrderConfirmationOpen(false);
-  };
-
+  const openOrderConfirmation = () => setIsOrderConfirmationOpen(true);
+  const closeTicketFlow = () => setIsOrderConfirmationOpen(false);
 
   return (
-    <div className="w-full min-h-screen bg-black text-white">
+    <div className="mx-auto w-full max-w-[899px] text-white">
 
-      {/* Upcoming Tickets */}
-
-      <section>
-
-        <h1 className="text-[1.2vw] font-bold mb-[3.2vh]">
+      <section aria-labelledby="upcoming-heading">
+        <h1 id="upcoming-heading" className="mb-8 text-xl font-bold">
           Upcoming Tickets And Orders
         </h1>
 
-        <div className="w-full">
-
+        <div className="flex flex-col gap-[29px]">
           {upcomingTickets.map((ticket) => (
-            <TicketCard
-              key={ticket.id}
-              ticket={ticket}
-              onViewDetails={openOrderConfirmation}
-            />
+            <TicketCard key={ticket.id} ticket={ticket} onViewDetails={openOrderConfirmation} />
           ))}
-
         </div>
-
       </section>
 
-
-      {/* Past Tickets */}
-
-      <section className="mt-[6.5vh]">
-
-        <h2 className="text-[1.2vw] font-bold mb-[3.2vh]">
+      <section aria-labelledby="past-heading" className="mt-16">
+        <h2 id="past-heading" className="mb-8 text-xl font-bold">
           Past Tickets And Orders
         </h2>
 
-        <div className="flex flex-col gap-[3.5vh]">
-
+        <div className="flex flex-col gap-[29px]">
           {pastTickets.map((ticket) => (
-            <TicketCard
-              key={ticket.id}
-              ticket={ticket}
-              onViewDetails={openOrderConfirmation}
-            />
+            <TicketCard key={ticket.id} ticket={ticket} onViewDetails={openOrderConfirmation} />
           ))}
-
         </div>
-
       </section>
 
       {isOrderConfirmationOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true">
-          <div className="relative max-h-[92vh] w-full max-w-[1100px] overflow-y-auto rounded-xl bg-[#06060a] shadow-2xl">
-            <button type="button" onClick={closeTicketFlow} aria-label="Close ticket details" className="absolute right-4 top-4 z-20 rounded-full bg-white/10 px-3 py-1 text-xl text-white hover:bg-white/20">×</button>
-            <OrderConfirmation embedded onCancel={() => {
-              closeTicketFlow();
-              setActivePage("CancelRefund");
-            }} />
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/35 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeTicketFlow();
+          }}
+        >
+          <div className="relative max-h-[92vh] w-full max-w-[871px] overflow-y-auto rounded-md border border-[#25252c] bg-[#141418] shadow-2xl">
+            <button
+              type="button"
+              onClick={closeTicketFlow}
+              aria-label="Close ticket details"
+              className="absolute right-3 top-3 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-0 bg-white/10 text-xl leading-none text-white transition-colors hover:bg-white/20"
+            >
+              ×
+            </button>
+
+            <EmbeddedPage>
+              <OrderConfirmation
+                embedded
+                onCancel={() => {
+                  closeTicketFlow();
+                  setActivePage("CancelRefund");
+                }}
+              />
+            </EmbeddedPage>
           </div>
         </div>
       )}
-
     </div>
   );
 };
-
 
 export default MyTickets;

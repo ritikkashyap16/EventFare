@@ -1,128 +1,157 @@
+const images = import.meta.glob("../../assets/*.{png,jpg,jpeg,webp,svg}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+const getImage = (name) => images[`../../assets/${name}`];
+
 const MOVIES = [
   {
     id: 1,
     type: "movie",
-    title: "How to Train Your Dragon",
-    subtitle: "The Hidden World",
-    imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600",
+    title: "Spider-Man",
+    subtitle: "No Way Home",
+    imageUrl: getImage("spiderman-bgs.png"),
+    posterUrl: getImage("spiderman-bg.png"),
     imdbRating: "8.1",
-    voteCount: "9.421",
-    year: "2010",
-    duration: "1h 38m",
-    genre: "Adventure",
+    voteCount: "1.1M",
+    year: "2021",
+    duration: "2h 28m",
+    genre: "Sci-Fi",
     language: "English",
-    description: "A young Viking forms an unexpected friendship with a dragon and discovers that dragons may not be the enemies his people believe them to be.",
-    path: "/movie/how-to-train-your-dragon"
-  },
-  {
-    id: 9,
-    type: "movie",
-    title: "Avengers",
-    subtitle: "Endgame",
-    imageUrl: "https://images.unsplash.com/photo-1635805737707-575885ab0820?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1635805737707-575885ab0820?w=600",
-    imdbRating: "8.4",
-    voteCount: "15.231",
-    year: "2019",
-    duration: "3h 2m",
-    genre: "Action",
-    language: "English",
-    description: "The Avengers assemble once again to reverse the destruction caused by Thanos and bring back everything they lost.",
-    path: "/movie/avengers-endgame"
-  },
-  {
-    id: 11,
-    type: "movie",
-    title: "Avengers",
-    subtitle: "Infinity War",
-    imageUrl: "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600",
-    imdbRating: "8.4",
-    voteCount: "13.821",
-    year: "2018",
-    duration: "2h 29m",
-    genre: "Action",
-    language: "English",
-    description: "The Avengers and their allies attempt to defeat Thanos before he can collect all the Infinity Stones.",
-    path: "/movie/avengers-infinity-war"
-  },
-  {
-    id: 10,
-    type: "movie",
-    title: "Avengers",
-    subtitle: "Age of Ultron",
-    imageUrl: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600",
-    imdbRating: "7.3",
-    voteCount: "11.532",
-    year: "2015",
-    duration: "2h 21m",
-    genre: "Action",
-    language: "English",
-    description: "The Avengers face a powerful artificial intelligence that threatens to bring humanity to the edge of extinction.",
-    path: "/movie/avengers-age-of-ultron"
+    description:
+      "Peter Parker asks Doctor Strange for help after his identity is revealed. But a spell goes wrong, bringing dangerous villains from other universes into his world.",
+    path: "/movie/spiderman-no-way-home",
   },
   {
     id: 2,
     type: "movie",
-    title: "Avengers",
-    subtitle: "The Avengers",
-    imageUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600",
-    imdbRating: "8.0",
-    voteCount: "12.745",
-    year: "2012",
+    title: "Aquaman",
+    subtitle: "",
+    imageUrl: getImage("aquaman-bgs.png"),
+    posterUrl: getImage("aquaman-bg.png"),
+    imdbRating: "6.8",
+    voteCount: "560K",
+    year: "2018",
     duration: "2h 23m",
     genre: "Action",
     language: "English",
-    description: "Earth's mightiest heroes must come together to stop an alien invasion and save the world.",
-    path: "/movie/the-avengers"
+    description:
+      "Arthur Curry discovers his destiny as the rightful heir to Atlantis and must prevent a war between the ocean and the surface world.",
+    path: "/movie/aquaman",
   },
   {
     id: 3,
     type: "movie",
-    title: "Interstellar",
-    subtitle: "",
-    imageUrl: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=600",
-    imdbRating: "8.7",
-    voteCount: "19.827",
-    year: "2014",
-    duration: "2h 49m",
-    genre: "Sci-Fi",
+    title: "Avengers",
+    subtitle: "Endgame",
+    imageUrl: getImage("endgame-bgs.png"),
+    posterUrl: getImage("endgame-bg.png"),
+    imdbRating: "8.4",
+    voteCount: "1.5M",
+    year: "2019",
+    duration: "3h 1m",
+    genre: "Action",
     language: "English",
-    description: "A team of explorers travels through a wormhole in space in an attempt to ensure humanity's survival.",
-    path: "/movie/interstellar"
+    description:
+      "The remaining Avengers assemble for one final mission to reverse the destruction caused by Thanos and restore the universe.",
+    path: "/movie/avengers-endgame",
   },
   {
     id: 4,
     type: "movie",
-    title: "The Batman",
-    subtitle: "",
-    imageUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600",
-    posterUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600",
-    imdbRating: "7.8",
-    voteCount: "10.532",
-    year: "2022",
-    duration: "2h 56m",
-    genre: "Crime",
+    title: "Avengers",
+    subtitle: "Infinity War",
+    imageUrl: getImage("infinity-war-bgs.png"),
+    posterUrl: getImage("infinity-war-bg.png"),
+    imdbRating: "8.4",
+    voteCount: "1.4M",
+    year: "2018",
+    duration: "2h 29m",
+    genre: "Action",
     language: "English",
-    description: "Batman investigates a series of mysterious crimes while uncovering a deeper conspiracy within Gotham City.",
-    path: "/movie/the-batman"
-  }
+    description:
+      "The Avengers and their allies unite to stop Thanos from collecting all six Infinity Stones and destroying half of all life.",
+    path: "/movie/avengers-infinity-war",
+  },
+  {
+    id: 5,
+    type: "movie",
+    title: "Avengers",
+    subtitle: "Age of Ultron",
+    imageUrl: getImage("age-of-ultron-bgs.png"),
+    posterUrl: getImage("age-of-ultron-bg.png"),
+    imdbRating: "7.3",
+    voteCount: "950K",
+    year: "2015",
+    duration: "2h 21m",
+    genre: "Action",
+    language: "English",
+    description:
+      "The Avengers face Ultron, an artificial intelligence determined to destroy humanity.",
+    path: "/movie/avengers-age-of-ultron",
+  },
+  {
+    id: 6,
+    type: "movie",
+    title: "Spider-Man",
+    subtitle: "Homecoming",
+    imageUrl: getImage("homecoming-bgs.png"),
+    posterUrl: getImage("homecoming-bg.png"),
+    imdbRating: "7.4",
+    voteCount: "750K",
+    year: "2017",
+    duration: "2h 13m",
+    genre: "Action",
+    language: "English",
+    description:
+      "Peter Parker tries to balance his ordinary high school life with his responsibilities as Spider-Man.",
+    path: "/movie/spiderman-homecoming",
+  },
+  {
+    id: 7,
+    type: "movie",
+    title: "X-Men",
+    subtitle: "Apocalypse",
+    imageUrl: getImage("xmen-apocalypse-bgs.png"),
+    posterUrl: getImage("xmen-apocalypse-bg.png"),
+    imdbRating: "6.8",
+    voteCount: "480K",
+    year: "2016",
+    duration: "2h 24m",
+    genre: "Action",
+    language: "English",
+    description:
+      "The X-Men must unite to stop Apocalypse, an ancient mutant who threatens to destroy civilization.",
+    path: "/movie/xmen-apocalypse",
+  },
+  {
+    id: 8,
+    type: "movie",
+    title: "X-Men",
+    subtitle: "Days of Future Past",
+    imageUrl: getImage("xmen-future-bgs.png"),
+    posterUrl: getImage("xmen-future-bg.png"),
+    imdbRating: "7.9",
+    voteCount: "750K",
+    year: "2014",
+    duration: "2h 12m",
+    genre: "Action",
+    language: "English",
+    description:
+      "Wolverine travels into the past to prevent a future where mutants face extinction.",
+    path: "/movie/xmen-days-of-future-past",
+  },
 ];
-const CATEGORY_IMAGE = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80";
 const HOME_PAGE_DATA = {
   carousel: {
-    items: MOVIES.map(({ id, title, subtitle, imageUrl, posterUrl, path }) => ({
-      id,
-      title,
-      subtitle,
-      imageUrl,
-      posterUrl,
-      path
-    }))
+  items: [
+    { id: 1, title: "Slide 1", imageUrl: getImage("carousel1.png") },
+    { id: 2, title: "Slide 2", imageUrl: getImage("carousel2.png") },
+    { id: 3, title: "Slide 3", imageUrl: getImage("carousel3.png") },
+    { id: 4, title: "Slide 4", imageUrl: getImage("carousel4.png") },
+  ],
   },
   movieSelection: {
     items: MOVIES
@@ -704,39 +733,29 @@ const HOME_PAGE_DATA = {
     }
   },
   specialOffers: {
-    items: [
-      {
-        id: 101,
-        title: "Horror Film Festival",
-        subtitle: "Spine-Chilling Classics",
-        badge: "SPECIAL EVENT",
-        imageUrl: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1600",
-        path: "/event/horror-film-festival",
-        description: "Experience spine-chilling classics, terrifying stories, and unforgettable horror screenings.",
-        buttonText: "Learn More"
-      },
-      {
-        id: 102,
-        title: "Classic Cinema Festival",
-        subtitle: "Timeless Movies",
-        badge: "FESTIVAL",
-        imageUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600",
-        path: "/event/classic-cinema-festival",
-        description: "Rediscover timeless cinematic masterpieces and legendary films on the big screen.",
-        buttonText: "Learn More"
-      },
-      {
-        id: 103,
-        title: "International Film Week",
-        subtitle: "Cinema Without Borders",
-        badge: "SPECIAL SCREENING",
-        imageUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600",
-        path: "/event/international-film-week",
-        description: "Explore extraordinary movies from around the world during our international film week.",
-        buttonText: "Learn More"
-      }
-    ]
-  },
+  items: [
+    {
+      id: 101,
+      title: "Horror Film Festival",
+      subtitle: "Spine-Chilling Classics",
+      badge: "SPECIAL EVENT",
+      imageUrl: getImage("horror-festival.png"),
+      path: "/event/horror-film-festival",
+      description: "Experience spine-chilling classics, terrifying stories, and unforgettable horror screenings.",
+      buttonText: "Learn More"
+    },
+    {
+      id: 102,
+      title: "Classic Cinema Festival",
+      subtitle: "Timeless Movies",
+      badge: "FESTIVAL",
+      imageUrl: getImage("classic-cinema.png"),
+      path: "/event/classic-cinema-festival",
+      description: "Rediscover timeless cinematic masterpieces and legendary films on the big screen.",
+      buttonText: "Learn More"
+    }
+  ]
+},
     exploreEvents: {
     eyebrow: "EXPLORE CATEGORIES",
     title: "EXPLORE",
@@ -1137,17 +1156,58 @@ const HOME_PAGE_DATA = {
     }
   },
   categories: {
-    items: [
-      "Action",
-      "Adventure",
-      "Comedy",
-      "Drama",
-      "Horror"
-    ].map((name, index) => ({
-      id: index + 1,
-      name,
-      images: [CATEGORY_IMAGE, CATEGORY_IMAGE, CATEGORY_IMAGE, CATEGORY_IMAGE]
-    }))
-  }
+  items: [
+    {
+      id: 1,
+      name: "Action",
+      images: [
+        getImage("action1.png"),
+        getImage("action2.png"),
+        getImage("action3.png"),
+        getImage("action4.png"),
+      ],
+    },
+    {
+      id: 2,
+      name: "Adventure",
+      images: [
+        getImage("adventure1.png"),
+        getImage("adventure2.png"),
+        getImage("adventure3.png"),
+        getImage("adventure4.png"),
+      ],
+    },
+    {
+      id: 3,
+      name: "Comedy",
+      images: [
+        getImage("comedy1.png"),
+        getImage("comedy2.png"),
+        getImage("comedy3.png"),
+        getImage("comedy4.png"),
+      ],
+    },
+    {
+      id: 4,
+      name: "Drama",
+      images: [
+        getImage("drama1.png"),
+        getImage("drama2.png"),
+        getImage("drama3.png"),
+        getImage("drama4.png"),
+      ],
+    },
+    {
+      id: 5,
+      name: "Horror",
+      images: [
+        getImage("horror1.png"),
+        getImage("horror2.png"),
+        getImage("horror3.png"),
+        getImage("horror4.png"),
+      ],
+    },
+  ],
+},
 };
 export const fetchHomePageData = async () => HOME_PAGE_DATA;

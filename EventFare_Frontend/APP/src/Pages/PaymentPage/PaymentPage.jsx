@@ -1,13 +1,33 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { Tag } from "lucide-react";
 import "./PaymentPage.css";
 
 import Navbar from "../../components/Navbar/Navbar.jsx";
 import ProgressSteps from "../../components/ProgressBar/ProgressBar.jsx";
-import PaymentMethods from "../../components/PaymentMethods/PaymentMethods.jsx";
+import PaymentMethods, { getEmiAmount } from "../../components/PaymentMethods/PaymentMethods.jsx";
 import Footer from "../../components/Footer/Footer.jsx";
 import { getPaymentPageData } from "./PaymentPage_data.js";
 import { recordBookingTransition } from "../FoodDrinksPage/BookingData.js";
+
+const fmt = (n) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+
+const OFFERS = [
+  { code: "EVENT500", amount: 500, type: "fixed" },
+  { code: "WELCOME10", amount: 10, type: "percentage" },
+  { code: "FAREC50", amount: 250, type: "fixed" },
+];
+
+const COUPONS = {
+  FIRST10: { code: "FIRST10", amount: 835, type: "fixed" },
+  MOVIE20: { code: "MOVIE20", amount: 1505, type: "fixed" },
+  WEEKEND15: { code: "WEEKEND15", amount: 1129, type: "fixed" },
+  FOOD418: { code: "FOOD418", amount: 418, type: "fixed" },
+  PREMIUM25: { code: "PREMIUM25", amount: 1881, type: "fixed" },
+  EVENT500: { code: "EVENT500", amount: 500, type: "fixed" },
+  WELCOME10: { code: "WELCOME10", amount: 10, type: "percentage" },
+  FAREC50: { code: "FAREC50", amount: 250, type: "fixed" },
+};
 
 function PaymentLoaderModal({ activePaymentLabel, onComplete }) {
   useEffect(() => {
@@ -27,12 +47,6 @@ function PaymentLoaderModal({ activePaymentLabel, onComplete }) {
 }
 
 function AvailableOffersModal({ onClose, currentlyAppliedCode, onSelectOffer }) {
-  const offers = [
-    { code: "EVENT500", amount: 500, type: "fixed" },
-    { code: "WELCOME10", amount: 10, type: "percentage" },
-    { code: "FAREC50", amount: 250, type: "fixed" },
-  ];
-
   return (
     <div className="PaymentPage_custom-modal-overlay" onClick={onClose}>
       <div className="PaymentPage_offers-modal" onClick={(event) => event.stopPropagation()}>
@@ -40,7 +54,7 @@ function AvailableOffersModal({ onClose, currentlyAppliedCode, onSelectOffer }) 
           <h3>Available Offers</h3>
           <button type="button" onClick={onClose}>×</button>
         </div>
-        {offers.map((offer) => (
+        {OFFERS.map((offer) => (
           <button
             type="button"
             className={`PaymentPage_offer-row${currentlyAppliedCode === offer.code ? " PaymentPage_offer-selected" : ""}`}
@@ -50,7 +64,10 @@ function AvailableOffersModal({ onClose, currentlyAppliedCode, onSelectOffer }) 
               onClose();
             }}
           >
-            <span><strong>{offer.code}</strong><small>{offer.type === "percentage" ? `${offer.amount}% off` : `₹${offer.amount} off`}</small></span>
+            <span>
+              <strong>{offer.code}</strong>
+              <small>{offer.type === "percentage" ? `${offer.amount}% off` : `₹${offer.amount} off`}</small>
+            </span>
             <span>{currentlyAppliedCode === offer.code ? "Applied" : "Apply"}</span>
           </button>
         ))}
@@ -59,8 +76,6 @@ function AvailableOffersModal({ onClose, currentlyAppliedCode, onSelectOffer }) 
   );
 }
 
-
-
 function PaymentPage() {
   const navigate = useNavigate();
   const { movieSlug, eventSlug, seatSlug } = useParams();
@@ -68,14 +83,13 @@ function PaymentPage() {
   const { booking, foodItems } = pageData;
 
   const [redeemedCoins, setRedeemedCoins] = useState(false);
-  const [selectedMethod, setSelectedMethod] = useState("emi"); // Open EMI by default matching reference image
+  const [selectedMethod, setSelectedMethod] = useState(null);
   const [selectedEmiPlan, setSelectedEmiPlan] = useState({
-    id: "sbi-3m",
-    amount: "₹2,508",
-    tenure: "3mo",
-    tag: "Free",
-    isNoCost: true,
-    bankName: "SBI Bank"
+    id: "sbi-3",
+    bankName: "SBI Bank",
+    months: 3,
+    noCost: true,
+    rate: 0,
   });
 
   const [couponInput, setCouponInput] = useState("");
@@ -87,13 +101,12 @@ function PaymentPage() {
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [activePaymentLabel, setActivePaymentLabel] = useState("");
 
-  // Base constants matching screenshot exactly:
   const ticketCounts = booking.ticketCounts || {};
   const ticketPrices = booking.ticketPrices || { adult: 0, senior: 0, child: 0 };
-  const baseTicketAdult = ticketCounts.adult * ticketPrices.adult;
-  const baseTicketSenior = ticketCounts.senior * ticketPrices.senior;
-  const baseTicketChild = ticketCounts.child * ticketPrices.child;
-  const subtotalTickets = baseTicketAdult + baseTicketSenior + baseTicketChild; // 5637
+  const baseTicketAdult = (ticketCounts.adult || 0) * ticketPrices.adult;
+  const baseTicketSenior = (ticketCounts.senior || 0) * ticketPrices.senior;
+  const baseTicketChild = (ticketCounts.child || 0) * ticketPrices.child;
+  const subtotalTickets = baseTicketAdult + baseTicketSenior + baseTicketChild;
 
   const foodDrinks = foodItems.reduce((total, item) => {
     const price = Number.parseFloat(String(item.price).replace(/[^0-9.]/g, "")) || 0;
@@ -101,26 +114,23 @@ function PaymentPage() {
   }, 0);
   const convenienceFee = booking.convenienceFee ?? (foodItems.length > 0 ? 20 : 0);
   const taxes = booking.taxes ?? Math.round((subtotalTickets + foodDrinks) * 0.1);
-  const subtotalExtras = foodDrinks + convenienceFee + taxes; // 1887
-
-  const baseTotal = subtotalTickets + subtotalExtras; // 7524
+  const baseTotal = subtotalTickets + foodDrinks + convenienceFee + taxes;
 
   const coinDiscount = redeemedCoins ? 199 : 0;
 
   let couponDiscount = 0;
   if (appliedCoupon) {
-    if (appliedCoupon.type === "fixed") {
-      couponDiscount = appliedCoupon.amount;
-    } else if (appliedCoupon.type === "percentage") {
-      couponDiscount = Math.round((baseTotal * appliedCoupon.amount) / 100);
-    }
+    couponDiscount =
+      appliedCoupon.type === "fixed"
+        ? appliedCoupon.amount
+        : Math.round((baseTotal * appliedCoupon.amount) / 100);
   }
 
   const finalTotal = Math.max(0, baseTotal - coinDiscount - couponDiscount);
 
-  const handleToggleRedeem = () => {
-    setRedeemedCoins((prev) => !prev);
-  };
+  const emiAmount =
+    selectedMethod === "emi" && selectedEmiPlan ? getEmiAmount(finalTotal, selectedEmiPlan) : null;
+  const payAmount = emiAmount ?? finalTotal;
 
   const handleApplyCoupon = (overrideData) => {
     if (overrideData && overrideData.code) {
@@ -133,19 +143,8 @@ function PaymentPage() {
     const code = couponInput.trim().toUpperCase();
     if (!code) return;
 
-    const couponsMap = {
-      FIRST10: { code: "FIRST10", amount: 835, type: "fixed" },
-      MOVIE20: { code: "MOVIE20", amount: 1505, type: "fixed" },
-      WEEKEND15: { code: "WEEKEND15", amount: 1129, type: "fixed" },
-      FOOD418: { code: "FOOD418", amount: 418, type: "fixed" },
-      PREMIUM25: { code: "PREMIUM25", amount: 1881, type: "fixed" },
-      EVENT500: { code: "EVENT500", amount: 500, type: "fixed" },
-      WELCOME10: { code: "WELCOME10", amount: 10, type: "percentage" },
-      FAREC50: { code: "FAREC50", amount: 250, type: "fixed" }
-    };
-
-    if (couponsMap[code]) {
-      setAppliedCoupon(couponsMap[code]);
+    if (COUPONS[code]) {
+      setAppliedCoupon(COUPONS[code]);
       setCouponError("");
     } else {
       setCouponError("Invalid code. Click 'Check Offers' to view valid codes");
@@ -159,7 +158,12 @@ function PaymentPage() {
   };
 
   const handleInitiatePayment = (label) => {
-    const gatewayLabel = label || (selectedEmiPlan ? `EMI (${selectedEmiPlan.bankName})` : "Payment Gateway");
+    const gatewayLabel =
+      typeof label === "string" && label
+        ? label
+        : selectedMethod === "emi" && selectedEmiPlan
+        ? `EMI (${selectedEmiPlan.bankName})`
+        : "Payment Gateway";
     setActivePaymentLabel(gatewayLabel);
     setIsProcessing(true);
   };
@@ -172,15 +176,26 @@ function PaymentPage() {
   const handleViewTicket = () => {
     const contentSlug = movieSlug ?? eventSlug;
     const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
-    recordBookingTransition("payment", { ...booking, foodItems, ticketSubtotal: subtotalTickets, foodSubtotal: foodDrinks, convenienceFee, taxes, total: finalTotal, paymentMethod: activePaymentLabel });
+    recordBookingTransition("payment", {
+      ...booking,
+      foodItems,
+      ticketSubtotal: subtotalTickets,
+      foodSubtotal: foodDrinks,
+      convenienceFee,
+      taxes,
+      total: finalTotal,
+      paymentMethod: activePaymentLabel,
+    });
     navigate(`${contentPath}/seat/${seatSlug}/food-and-drinks/payment/ticket`);
   };
 
   return (
     <div className="PaymentPage_payment-page">
-      <div className="PaymentPage_page-background"></div>
+      <div className="PaymentPage_page-background" />
 
-      <Navbar />
+      <div className="PaymentPage_navbar-wrap">
+        <Navbar />
+      </div>
 
       <ProgressSteps currentPage="Payment" className="PaymentPage_progress-reference" />
 
@@ -190,8 +205,9 @@ function PaymentPage() {
           <p className="PaymentPage_subtitle">Select an option below to expand and pay securely</p>
 
           <PaymentMethods
+            total={finalTotal}
             redeemedCoins={redeemedCoins}
-            onToggleRedeem={handleToggleRedeem}
+            onToggleRedeem={() => setRedeemedCoins((prev) => !prev)}
             selectedMethod={selectedMethod}
             setSelectedMethod={setSelectedMethod}
             selectedEmiPlan={selectedEmiPlan}
@@ -204,106 +220,96 @@ function PaymentPage() {
           <h2>Order Summary</h2>
 
           <h4>TICKETS</h4>
-
           <div className="PaymentPage_summary-row">
             <span>Adult × {ticketCounts.adult || 0}</span>
-            <span>₹{baseTicketAdult.toLocaleString()}</span>
+            <span>₹{fmt(baseTicketAdult)}</span>
           </div>
-
           <div className="PaymentPage_summary-row">
             <span>Senior × {ticketCounts.senior || 0}</span>
-            <span>₹{baseTicketSenior.toLocaleString()}</span>
+            <span>₹{fmt(baseTicketSenior)}</span>
           </div>
-
           <div className="PaymentPage_summary-row">
             <span>Child × {ticketCounts.child || 0}</span>
-            <span>₹{baseTicketChild.toLocaleString()}</span>
+            <span>₹{fmt(baseTicketChild)}</span>
           </div>
-
           <p className="PaymentPage_seats">Seats {booking.selectedSeats?.join(", ") || "None"}</p>
 
-          <div className="PaymentPage_divider"></div>
+          <div className="PaymentPage_divider" />
 
           <h4>EXTRAS</h4>
-
           <div className="PaymentPage_summary-row">
             <span>Food & Drinks</span>
-            <span>₹{foodDrinks.toLocaleString()}</span>
+            <span>₹{fmt(foodDrinks)}</span>
           </div>
-
           <div className="PaymentPage_summary-row">
             <span>Convenience Fee</span>
-            <span>₹{convenienceFee.toLocaleString()}</span>
+            <span>₹{fmt(convenienceFee)}</span>
           </div>
-
           <div className="PaymentPage_summary-row">
             <span>Taxes</span>
-            <span>₹{taxes.toLocaleString()}</span>
+            <span>₹{fmt(taxes)}</span>
           </div>
 
           {redeemedCoins && (
-            <div className="PaymentPage_summary-row" style={{ color: "#4ce094" }}>
+            <div className="PaymentPage_summary-row PaymentPage_discount-row">
               <span>Fare Coins Discount</span>
               <span>-₹199</span>
             </div>
           )}
 
           {appliedCoupon && (
-            <div className="PaymentPage_summary-row" style={{ color: "#4ce094" }}>
+            <div className="PaymentPage_summary-row PaymentPage_discount-row">
               <span>Coupon ({appliedCoupon.code})</span>
-              <span>-₹{couponDiscount.toLocaleString()}</span>
+              <span>-₹{fmt(couponDiscount)}</span>
             </div>
           )}
 
-          {/* Coupon input */}
           {!appliedCoupon ? (
             <div className="PaymentPage_coupon">
-              <span>◇</span>
+              <Tag size={15} />
               <input
                 type="text"
                 placeholder="Enter coupon code"
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
               />
-              <button onClick={handleApplyCoupon}>Apply</button>
+              <button type="button" onClick={() => handleApplyCoupon()}>Apply</button>
             </div>
           ) : (
             <div className="PaymentPage_applied-coupon-row">
               <span>✓ Coupon {appliedCoupon.code} Applied</span>
-              <button onClick={handleRemoveCoupon}>Remove</button>
+              <button type="button" onClick={handleRemoveCoupon}>Remove</button>
             </div>
           )}
 
           {couponError && <p className="PaymentPage_coupon-err-msg">{couponError}</p>}
 
-          <div
-            className="PaymentPage_offers"
-            onClick={() => setShowOffersModal(true)}
-          >
+          <button type="button" className="PaymentPage_offers" onClick={() => setShowOffersModal(true)}>
             Check Offers →
-          </div>
+          </button>
 
-          <div className="PaymentPage_divider"></div>
+          <div className="PaymentPage_divider" />
 
           <div className="PaymentPage_total">
             <span>TOTAL</span>
-            <strong>₹{finalTotal.toLocaleString()}</strong>
+            <strong>₹{fmt(finalTotal)}</strong>
           </div>
 
-          <button
-            className="PaymentPage_pay-button"
-            onClick={() => handleInitiatePayment()}
-          >
-            Pay ₹{finalTotal.toLocaleString()}
+          {emiAmount !== null && (
+            <div className="PaymentPage_pay-emi-row">
+              <span>PAY</span>
+              <strong>₹{fmt(emiAmount)}/mo</strong>
+            </div>
+          )}
+
+          <button type="button" className="PaymentPage_pay-button" onClick={() => handleInitiatePayment()}>
+            Pay ₹{fmt(payAmount)}
           </button>
         </div>
       </div>
 
       {isProcessing && (
-        <PaymentLoaderModal
-          activePaymentLabel={activePaymentLabel}
-          onComplete={handleLoaderComplete}
-        />
+        <PaymentLoaderModal activePaymentLabel={activePaymentLabel} onComplete={handleLoaderComplete} />
       )}
 
       {paymentSuccess && (
@@ -314,13 +320,13 @@ function PaymentPage() {
             <p>Tickets booked successfully for Events Fare.</p>
 
             <div className="PaymentPage_receipt-details-box">
-              <div><span>Total Paid:</span> <strong>₹{finalTotal.toLocaleString()}</strong></div>
+              <div><span>Total Paid:</span> <strong>₹{fmt(payAmount)}</strong></div>
               <div><span>Payment Method:</span> <strong>{activePaymentLabel}</strong></div>
               <div><span>Booking ID:</span> <strong>EVF-982415</strong></div>
               <div><span>Seats:</span> <strong>{booking.selectedSeats?.join(", ") || "None"}</strong></div>
             </div>
 
-            <button className="PaymentPage_done-btn" onClick={handleViewTicket}>
+            <button type="button" className="PaymentPage_done-btn" onClick={handleViewTicket}>
               Close & View Ticket
             </button>
           </div>
@@ -331,9 +337,7 @@ function PaymentPage() {
         <AvailableOffersModal
           onClose={() => setShowOffersModal(false)}
           currentlyAppliedCode={appliedCoupon?.code}
-          onSelectOffer={(selectedOfferData) => {
-            handleApplyCoupon(selectedOfferData);
-          }}
+          onSelectOffer={handleApplyCoupon}
         />
       )}
 

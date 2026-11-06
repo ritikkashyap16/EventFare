@@ -1,54 +1,102 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useHomePage } from "./HomePageContext";
-import { useNavigate } from "react-router-dom";
+
+const TABS = [
+  { key: "trending", label: "Trending" },
+  { key: "newOnSmallfare", label: "New on Smallfare" },
+  { key: "comingSoon", label: "Coming soon" },
+];
 
 const MovieSections = () => {
   const { homeData } = useHomePage();
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("trending");
+  const [activeTab, setActiveTab] = useState(TABS[0].key);
 
-  const sections = homeData?.movieSections || {};
+  const sections = homeData?.movieSections ?? {};
+  const hasAnyItems = TABS.some((tab) => sections[tab.key]?.items?.length);
 
-  const tabs = [
-    { key: "trending", label: "TRENDING" },
-    { key: "newOnSmallfare", label: "NEW ON SMALLFARE" },
-    { key: "comingSoon", label: "COMING SOON" },
-  ];
+  if (!hasAnyItems) return null;
 
-  const currentMovies = sections[activeTab]?.items || [];
+  const currentMovies = sections[activeTab]?.items ?? [];
 
   return (
-    <section className="w-[100vw] bg-black px-[4vw] py-[3vw] text-white">
-      <div className="mx-auto w-full max-w-[1450px]">
-        <div className="mb-[2.8vw] flex items-center justify-center gap-[10vw] mb-[10vh]">
-          {tabs.map((tab) => {
+    <section className="w-full bg-black px-[4vw] py-16 text-white">
+      <div className="mx-auto w-full max-w-[1920px]">
+        
+        <div
+          role="tablist"
+          aria-label="Browse titles"
+          className="mb-[clamp(2.5rem,7vh,6rem)] flex flex-wrap items-center justify-center gap-x-[clamp(2rem,8vw,10rem)] gap-y-4"
+        >
+          {TABS.map((tab) => {
             const isActive = activeTab === tab.key;
             return (
-              <button key={tab.key} type="button" onClick={() => setActiveTab(tab.key)} className={`group relative pb-[0.7vw] text-[1.2vw] font-light tracking-tight transition-all duration-300 ${isActive ? "text-white" : "text-white/80 hover:text-white"}`}>
+              <button
+                key={tab.key}
+                id={`tab-${tab.key}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`panel-${tab.key}`}
+                onClick={() => setActiveTab(tab.key)}
+                className={`group relative cursor-pointer border-0 bg-transparent px-0 pb-3 text-[clamp(1.1rem,2.2vw,2.6rem)] font-light uppercase tracking-tight transition-colors duration-300 ${
+                  isActive ? "text-white" : "text-white/80 hover:text-white"
+                }`}
+              >
                 {tab.label}
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-red-600 transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 h-[3px] bg-red-600 transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </button>
             );
           })}
         </div>
 
-        <div className="grid w-full grid-cols-3 gap-[1.3vw]">
-          {currentMovies.map((movie) => (
-            <button key={movie.id} type="button" onClick={() => navigate(movie.path)} className="group w-[28vw] relative aspect-[1.85/1] overflow-hidden rounded-[1px] bg-white/5 text-left transition-transform duration-300 hover:scale-[1.015]">
-              <img src={movie.imageUrl} alt={movie.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <div className="absolute bottom-[0.7vw] left-[0.8vw] right-[0.8vw]">
-                <h3 className="truncate text-[0.85vw] font-semibold text-white">
-                  {movie.title}
-                </h3>
-                {movie.subtitle && (
-                  <p className="mt-[0.15vw] truncate text-[0.58vw] text-white/65">
-                    {movie.subtitle}
-                  </p>
-                )}
-              </div>
-            </button>
-          ))}
+       
+        <div
+          role="tabpanel"
+          id={`panel-${activeTab}`}
+          aria-labelledby={`tab-${activeTab}`}
+        >
+          {currentMovies.length === 0 ? (
+            <p className="py-16 text-center text-white/60">Nothing here yet. Check back soon.</p>
+          ) : (
+            <ul className="grid grid-cols-1 gap-[clamp(1rem,2.4vw,3rem)] sm:grid-cols-2 lg:grid-cols-3">
+              {currentMovies.map((movie) => (
+                <li key={movie.id}>
+                  <Link
+                    to={movie.path ?? "#"}
+                    className="group relative block aspect-[5/3] overflow-hidden bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <img
+                      src={movie.imageUrl}
+                      alt={movie.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                    
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    />
+                    <div className="absolute inset-x-4 bottom-3 translate-y-1 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                      <h3 className="truncate text-[clamp(0.9rem,1.1vw,1.25rem)] font-semibold">
+                        {movie.title}
+                      </h3>
+                      {movie.subtitle && (
+                        <p className="mt-0.5 truncate text-[clamp(0.7rem,0.85vw,0.95rem)] text-white/70">
+                          {movie.subtitle}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </section>

@@ -1,93 +1,77 @@
 import { Sofa } from "lucide-react";
 
-const SmallSeatCard = ({
-  bookingData,
-  selectedSeats,
-  toggleSeat,
-  getSeatClass,
-}) => {
+const SmallSeatCard = ({ bookingData, selectedSeats, toggleSeat, getSeatClass }) => {
   return (
-    <div className="w-fit min-w-[35vw] flex flex-col items-center">
-
-       <div className="relative w-[90%] h-[6vh] bg-[#484957] border-0 shadow-[0_8px_25px_rgba(255,255,255,0.25)] flex items-center justify-center text-[#aaaabc] text-[1vw] mb-[4vh]" style={{ clipPath: "polygon(0% 0%, 100% 0%, 86% 100%, 14% 100%)" }}>
+    <div className="w-full flex flex-col items-center">
+     
+      <div
+        className="w-[500px] max-w-full h-[70px] bg-[#484957] flex items-center justify-center text-[#aaaabc] text-sm"
+        style={{ clipPath: "polygon(0% 0%, 100% 0%, 88% 100%, 12% 100%)" }}
+      >
         Stage
       </div>
-      
-      <div className="w-fit flex flex-col gap-[1.15vh]">
+      <div className="w-[420px] max-w-full h-[40px] bg-[radial-gradient(ellipse_at_top,rgba(255,255,200,0.18),transparent_70%)]" />
+
+      <div className="mt-2 flex flex-col gap-[20px]">
         {bookingData.seats.map((row) => (
-          <div key={row.row} className="relative w-full flex items-center justify-center">
-
-            <div className="absolute left-[-2vw] text-white font-bold text-[0.9vw] leading-none">
+          <div
+            key={row.row}
+            className={`relative flex items-center justify-center ${row.gapAfter ? "mb-[34px]" : ""}`}
+          >
+            <span className="absolute -left-[34px] w-4 text-center text-white font-bold text-sm leading-none">
               {row.row}
-            </div>
+            </span>
 
-            <div className="flex items-center justify-center gap-[0.18vw]">
+            <div className="flex items-center gap-2">
               {row.seats.map(([status, seatNo], index) => {
                 if (status === "no_seat" || seatNo === null) {
-                  return <div key={`empty-${index}`} className="w-[23px] h-[34px] shrink-0" />;
+                  return <div key={`empty-${index}`} className="w-[20px] h-[20px] shrink-0" />;
                 }
 
                 const isSelected = selectedSeats.includes(seatNo);
 
                 return (
-                  <button key={seatNo} type="button" disabled={status === "reserved" || status === "unavailable"} onClick={() => toggleSeat(seatNo)} className="relative w-[23px] h-[35px] shrink-0 flex flex-col items-center justify-start transition-all duration-150 hover:scale-110 disabled:hover:scale-100">
-                    <Sofa size={22} strokeWidth={2.5} className={getSeatClass(status, isSelected)} />
-
-                    {isSelected && (
-                      <span className="absolute top-[21px] left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#111111] text-[#FFFF00] border border-[#FFFF00] rounded-[3px] px-[3px] py-[1px] text-[6px] font-bold leading-none z-20">
-                        {seatNo}
-                      </span>
-                    )}
+                  <button
+                    key={seatNo}
+                    type="button"
+                    disabled={status === "reserved" || status === "unavailable"}
+                    onClick={() => toggleSeat(seatNo)}
+                    className="w-[20px] h-[20px] shrink-0 flex items-center justify-center transition-transform duration-150 hover:scale-110 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                  >
+                    <Sofa size={20} strokeWidth={2.5} className={getSeatClass(status, isSelected)} />
                   </button>
                 );
               })}
             </div>
 
-            <div className="absolute right-[-2vw] text-white font-bold text-[0.9vw] leading-none">
+            <span className="absolute -right-[34px] w-4 text-center text-white font-bold text-sm leading-none">
               {row.row}
-            </div>
-
+            </span>
           </div>
         ))}
       </div>
 
       {selectedSeats.length > 0 && (
-        <div className="w-[70%] mt-[3vh] flex items-center justify-between text-[#6DE7E7] text-[0.65vw]">
-          <div className="flex items-center gap-2">
-            <Sofa size={18} strokeWidth={2.5} className="text-[#FFFF00] fill-[#FFFF00]" />
-            <span>{selectedSeats.length} Selected Seat{selectedSeats.length > 1 ? "s" : ""}</span>
-          </div>
-
-          <div className="font-semibold">
-            {selectedSeats.join(", ")}
-          </div>
+        <div className="w-full max-w-[440px] mt-8 flex items-center justify-between text-sm">
+          <span className="text-white">
+            Total Selected Seats: <span className="ml-1 text-[#FFFF00]">{selectedSeats.length}</span>
+          </span>
+          <span className="text-[#FFFF00]">{selectedSeats.join(", ")}</span>
         </div>
       )}
-
-      <div className="w-[75%] mt-[3vh] flex items-center justify-center gap-[1.5vw] flex-wrap">
-
-        <div className="flex items-center gap-1">
-          <Sofa size={18} strokeWidth={2.5} className="text-[#FFFFF0] fill-[#FFFFF0]" />
-          <span className="text-white text-[0.65vw]">Available</span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <Sofa size={18} strokeWidth={2.5} className="text-[#4B4B00] fill-[#4B4B00]" />
-          <span className="text-white text-[0.65vw]">Reserved</span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <Sofa size={18} strokeWidth={2.5} className="text-[#FFFF00] fill-[#FFFF00]" />
-          <span className="text-white text-[0.65vw]">Selected</span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <Sofa size={18} strokeWidth={2.5} className="text-[#414254] fill-[#414254]" />
-          <span className="text-white text-[0.65vw]">Unavailable</span>
-        </div>
-
+      <div className="mt-10 flex items-center justify-center gap-6 flex-wrap text-white text-sm">
+        {[
+          ["Available", "text-[#FFFFF0] fill-[#FFFFF0]"],
+          ["Reserved", "text-[#4B4B00] fill-[#4B4B00]"],
+          ["Selected", "text-[#FFFF00] fill-[#FFFF00]"],
+          ["Unavailable", "text-[#414254] fill-[#414254]"],
+        ].map(([label, cls]) => (
+          <div key={label} className="flex items-center gap-2">
+            <Sofa size={20} strokeWidth={2.5} className={cls} />
+            <span>{label}</span>
+          </div>
+        ))}
       </div>
-
     </div>
   );
 };

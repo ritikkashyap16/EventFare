@@ -1,55 +1,56 @@
 import { useRef } from "react";
 
-export default function OtpInput({ value, onChange, length = 4 }) {
-  const inputRefs = useRef([]);
-  const digits = String(value || "").slice(0, length).split("");
+export default function OtpInput({ value = "", onChange, length = 4, autoFocus = true }) {
+  const boxes = useRef([]);
+  const digits = Array.from({ length }, (_, i) => value[i] ?? "");
 
-  const updateDigit = (input, index) => {
-    const pastedDigits = input.replace(/\D/g, "");
-    if (!pastedDigits) {
-      const next = digits.slice();
-      next[index] = "";
-      onChange(next.join(""));
-      return;
-    }
+  const update = (nextDigits) => onChange(nextDigits.join(""));
 
-    const next = digits.slice();
-    pastedDigits.slice(0, length - index).split("").forEach((digit, offset) => {
-      next[index + offset] = digit;
-    });
-    onChange(next.join(""));
-    inputRefs.current[Math.min(index + pastedDigits.length, length - 1)]?.focus();
+  const handleChange = (index, raw) => {
+    const digit = raw.replace(/\D/g, "").slice(-1);
+    const next = [...digits];
+    next[index] = digit;
+    update(next);
+    if (digit && index < length - 1) boxes.current[index + 1]?.focus();
   };
 
-  const handlePaste = (event) => {
-    event.preventDefault();
-    const pastedDigits = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, length);
-    if (!pastedDigits) return;
-    onChange(pastedDigits);
-    inputRefs.current[Math.min(pastedDigits.length, length - 1)]?.focus();
+  const handleKeyDown = (index, e) => {
+    if (e.key === "Backspace" && !digits[index] && index > 0) {
+      boxes.current[index - 1]?.focus();
+    } else if (e.key === "ArrowLeft" && index > 0) {
+      boxes.current[index - 1]?.focus();
+    } else if (e.key === "ArrowRight" && index < length - 1) {
+      boxes.current[index + 1]?.focus();
+    }
+  };
+
+  const handlePaste = (e) => {
+    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, length);
+    if (!pasted) return;
+    e.preventDefault();
+    onChange(pasted);
+    boxes.current[Math.min(pasted.length, length - 1)]?.focus();
   };
 
   return (
-    <div className="flex justify-center gap-3" onPaste={handlePaste}>
-      {Array.from({ length }, (_, index) => (
+    <div className="flex justify-center gap-6" onPaste={handlePaste}>
+      {digits.map((digit, index) => (
         <input
           key={index}
-          ref={(element) => { inputRefs.current[index] = element; }}
+          ref={(el) => {
+            boxes.current[index] = el;
+          }}
           type="text"
           inputMode="numeric"
           autoComplete={index === 0 ? "one-time-code" : "off"}
-          maxLength={length}
-          value={digits[index] || ""}
-          onChange={(event) => updateDigit(event.target.value, index)}
-          onKeyDown={(event) => {
-            if (event.key === "Backspace" && !digits[index] && index > 0) {
-              inputRefs.current[index - 1]?.focus();
-            }
-            if (event.key === "ArrowLeft" && index > 0) inputRefs.current[index - 1]?.focus();
-            if (event.key === "ArrowRight" && index < length - 1) inputRefs.current[index + 1]?.focus();
-          }}
-          className="w-12 h-14 bg-zinc-800 border border-zinc-700 rounded-lg text-white text-xl text-center outline-none focus:border-zinc-500 transition"
-          aria-label={`OTP digit ${index + 1}`}
+          autoFocus={autoFocus && index === 0}
+          maxLength={1}
+          value={digit}
+          onChange={(e) => handleChange(index, e.target.value)}
+          onKeyDown={(e) => handleKeyDown(index, e)}
+          onFocus={(e) => e.target.select()}
+          aria-label={`Digit ${index + 1} of ${length}`}
+          className="h-12 w-[51px] rounded-[4px] border border-[#5a5a6a] bg-[#25252c] text-center text-[28px] font-bold text-white outline-none transition focus:border-[#fcfc65]"
         />
       ))}
     </div>

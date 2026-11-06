@@ -37,22 +37,19 @@ const WarningIcon = () => (
 const QRCodeSVG = () => (
   <svg width="145" height="145" viewBox="0 0 145 145" fill="none" style={{ background: "#ffffff", padding: "10px", borderRadius: "8px" }}>
     <rect width="145" height="145" fill="white" />
-    {/* Top-Left Position Square */}
+    
     <rect x="12" y="12" width="36" height="36" fill="black" />
     <rect x="18" y="18" width="24" height="24" fill="white" />
     <rect x="24" y="24" width="12" height="12" fill="black" />
 
-    {/* Top-Right Position Square */}
     <rect x="97" y="12" width="36" height="36" fill="black" />
     <rect x="103" y="18" width="24" height="24" fill="white" />
     <rect x="109" y="24" width="12" height="12" fill="black" />
 
-    {/* Bottom-Left Position Square */}
     <rect x="12" y="97" width="36" height="36" fill="black" />
     <rect x="18" y="103" width="24" height="24" fill="white" />
     <rect x="24" y="109" width="12" height="12" fill="black" />
 
-    {/* Random QR Pattern Dots matching reference image */}
     <rect x="54" y="12" width="6" height="6" fill="black" />
     <rect x="66" y="12" width="12" height="6" fill="black" />
     <rect x="84" y="12" width="6" height="6" fill="black" />
@@ -127,13 +124,11 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
 
       <div className="OrderConfirmation_confirmation-container-wrapper OrderConfirmation_all OrderConfirmation_div">
         <div className="OrderConfirmation_confirmation-card OrderConfirmation_all OrderConfirmation_div">
-          {/* Main 2-Column Grid */}
+
           <div className="OrderConfirmation_confirmation-grid OrderConfirmation_all OrderConfirmation_div">
 
-            {/* LEFT COLUMN */}
             <div className="OrderConfirmation_confirmation-left OrderConfirmation_all OrderConfirmation_div">
 
-              {/* 1. Movie / Event Card */}
               <div className="OrderConfirmation_movie-summary-card OrderConfirmation_all OrderConfirmation_div">
                 <div className="OrderConfirmation_movie-poster-wrap OrderConfirmation_all OrderConfirmation_div">
                   <img
@@ -154,7 +149,6 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
                   </div>
                 </div>
 
-                {/* Date / Time / Seats Grid */}
                 <div className="OrderConfirmation_show-grid-row OrderConfirmation_all OrderConfirmation_div">
                   <div className="OrderConfirmation_show-grid-col OrderConfirmation_all OrderConfirmation_div">
                     <span className="OrderConfirmation_grid-label OrderConfirmation_all OrderConfirmation_span">Date</span>
@@ -171,7 +165,6 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
                 </div>
               </div>
 
-              {/* 2. Order Number & QR Code Card */}
               <div className="OrderConfirmation_qr-code-card OrderConfirmation_all OrderConfirmation_div">
                 <p className="OrderConfirmation_order-number-text OrderConfirmation_all OrderConfirmation_p">
                   Order Number: <span className="OrderConfirmation_all OrderConfirmation_span">WXM6TZR</span>
@@ -181,7 +174,6 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
                 </div>
               </div>
 
-              {/* 3. Important Disclaimer Card */}
               <div className="OrderConfirmation_important-disclaimer-card OrderConfirmation_all OrderConfirmation_div">
                 <div className="OrderConfirmation_disclaimer-header OrderConfirmation_all OrderConfirmation_div">
                   <WarningIcon />
@@ -194,10 +186,8 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
 
             </div>
 
-            {/* RIGHT COLUMN */}
             <div className="OrderConfirmation_confirmation-right OrderConfirmation_all OrderConfirmation_div">
 
-              {/* Customer Details */}
               <div className="OrderConfirmation_section-block OrderConfirmation_all OrderConfirmation_div">
                 <div className="OrderConfirmation_section-header-row OrderConfirmation_all OrderConfirmation_div">
                   <h3 className="OrderConfirmation_section-title OrderConfirmation_all OrderConfirmation_h3">Customer Details</h3>
@@ -226,7 +216,6 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
                 </div>
               </div>
 
-              {/* Order Details */}
               <div className="OrderConfirmation_section-block OrderConfirmation_all OrderConfirmation_div">
                 <h3 className="OrderConfirmation_section-title OrderConfirmation_all OrderConfirmation_h3">Order Details</h3>
 
@@ -266,14 +255,12 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
 
                 <div className="OrderConfirmation_horizontal-line-divider OrderConfirmation_all OrderConfirmation_div"></div>
 
-                {/* Total */}
                 <div className="OrderConfirmation_total-price-row OrderConfirmation_all OrderConfirmation_div">
                   <span className="OrderConfirmation_total-label OrderConfirmation_all OrderConfirmation_span">TOTAL</span>
                   <span className="OrderConfirmation_total-amount OrderConfirmation_all OrderConfirmation_span">$80.32</span>
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="OrderConfirmation_action-buttons-wrap OrderConfirmation_all OrderConfirmation_div">
                 <div className="OrderConfirmation_top-action-grid OrderConfirmation_all OrderConfirmation_div">
                   <button className="OrderConfirmation_btn-yellow-download OrderConfirmation_all OrderConfirmation_button" onClick={() => alert("Downloading ticket PDF...")}>
@@ -301,7 +288,6 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
         </div>
       </div>
 
-      {/* Cancellation Confirmation Modal */}
       {showCancelModal && (
         <div className="OrderConfirmation_cancel-modal-backdrop OrderConfirmation_all OrderConfirmation_div">
           <div className="OrderConfirmation_cancel-modal-card OrderConfirmation_all OrderConfirmation_div">
@@ -325,4 +311,3 @@ export default function OrderConfirmation({ embedded = false, onCancel }) {
     </div>
   );
 }
-

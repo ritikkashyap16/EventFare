@@ -10,11 +10,9 @@ const TicketSuccessfulPage = () => {
       <TicketPage>
         <Navbar />
         <Topimg/>
-        <main className="mx-auto w-[95vw] h-fit flex flex-col gap-10 px-4  lg:flex-row lg:items-start ml-[3vw]">
-          <div className="w-fit h-fit">
+        <main className="mx-auto w-[95vw] max-w-[1232px] flex flex-col gap-10 py-0 pb-24 lg:flex-row lg:items-start lg:gap-[130px]">
             <MovieDetailsCard />
-          </div>
-          <div className="w-fit h-fit">
+          <div className="flex-1 min-w-0">
             <PaymentData />
           </div>
         </main>

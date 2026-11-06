@@ -4,126 +4,44 @@ import { EventContext } from "./EventPageProvider.jsx";
 
 export default function SafetySecurity() {
   const { eventData } = useContext(EventContext);
-
-  const safetyMeasures = eventData.safetyMeasures || [];
-  const emergencyContacts = eventData.emergencyContacts || {};
-
+  const safetyMeasures = eventData?.safetyMeasures ?? [];
+  const emergencyContacts = eventData?.emergencyContacts ?? {};
+  const contacts = [
+    { label: "Venue Security", value: emergencyContacts.venuewSecurty, color: "bg-red-500" },
+    { label: "Medical Emergency", value: emergencyContacts.medicalEmergency, color: "bg-yellow-400" },
+    { label: "Event Helpdesk", value: emergencyContacts.eventHelpDesk, color: "bg-yellow-400" },
+  ];
   return (
-    <section className="w-[87vw] m-auto py-12">
-
-      {/* Heading */}
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-semibold text-white">
-          Safety & Security
-        </h2>
-
-        <div className="flex items-center gap-2">
-          <ShieldCheck size={20} className="text-green-400" />
-          <span className="text-sm font-medium text-white">
-            Industry Certified
-          </span>
+    <section className="bg-[#03040b] py-9 text-white sm:py-12">
+      <div className="mx-auto w-[86%] max-w-[1440px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34343c] pb-3">
+          <h2 className="text-xl font-semibold sm:text-2xl">Security Measures</h2>
+          <span className="flex items-center gap-1 text-xs text-[#d0d337]"><ShieldCheck size={14} /> Certified Safe Event</span>
         </div>
-      </div>
-
-      <hr className="text-gray-600 h-3 mb-5" />
-
-      {/* Security Banner */}
-      <div className="flex items-start gap-4 rounded-l border border-gray-700 bg-[#141418] p-3 mb-8 h-fit border-l-yellow-400 border-l-[6px]">
-        <ShieldCheck size={36} className="text-red-500 flex-shrink-0 mt-1" />
-
-        <p className="text-gray-300">
-          This venue follows industry-standard security protocols to ensure a
-          safe and secure experience for all attendees. Security personnel are
-          available throughout the event to assist visitors and respond to
-          emergencies.
-        </p>
-      </div>
-
-      {/* Safety Cards */}
-      <div className="grid grid-cols-3 gap-5 mb-8">
-        {safetyMeasures.map((measure) => {
-          const Icon = getSafetyIcon(measure.title);
-
-          return (
-            <div
-              key={measure.id}
-              className="rounded-xl border border-gray-700 bg-[#141418] p-10 max-h-[40vh]"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <Icon
-                  size={22}
-                  className={
-                    measure.id <= 2
-                      ? "text-red-500"
-                      : measure.id <= 4
-                      ? "text-yellow-400"
-                      : "text-blue-400"
-                  }
-                />
-
-                <h3 className="text-white font-semibold">
-                  {measure.title}
-                </h3>
+        <div className="mt-4 rounded-sm border-l-4 border-[#d6d52d] bg-[#17171d] px-4 py-3 text-xs leading-relaxed text-[#a6a6b1]">
+          Gates open at 6:00 PM. Arrive early to allow time for security checks. Guests with prohibited items will not be given refunds. Cooperate with security personnel at all times.
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {safetyMeasures.map((measure, index) => {
+            const Icon = getSafetyIcon(measure.title.trim());
+            return (
+              <div key={measure.id} className="min-h-[150px] rounded-md border border-[#292932] bg-[#17171d] p-4">
+                <Icon size={20} className={index % 3 === 0 ? "text-red-500" : "text-[#d5d63d]"} />
+                <h3 className="mt-3 text-sm font-semibold">{measure.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#9b9ba7]">{measure.description}</p>
               </div>
-
-              <p className="text-gray-400 text-sm leading-6">
-                {measure.description}
-              </p>
+            );
+          })}
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {contacts.map((contact) => (
+            <div key={contact.label} className="flex min-w-0 items-stretch gap-3 rounded-md border border-[#292932] bg-[#17171d] p-3">
+              <div className={`w-1 shrink-0 rounded-full ${contact.color}`} />
+              <div className="min-w-0"><p className="text-xs text-[#9b9ba7]">{contact.label}</p><p className="break-words text-sm font-semibold">{contact.value || "Not available"}</p></div>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
-
-      {/* Emergency Contacts */}
-      <div className="grid grid-cols-3 gap-8">
-
-        {/* Venue Security */}
-        <div className="flex items-center gap-5 rounded-l border border-gray-700 bg-[#141418] px-5 py-2 h-fit">
-          <div className="w-1.5 self-stretch rounded-xl bg-red-500"></div>
-
-          <div>
-            <p className="text-gray-400 text-sm">
-              Venue Security
-            </p>
-
-            <p className="text-white text-lg font-semibold">
-              {emergencyContacts.venuewSecurty}
-            </p>
-          </div>
-        </div>
-
-        {/* Event Help Desk */}
-        <div className="flex items-center gap-5 rounded-l border border-gray-700 bg-[#141418] px-5 py-2 h-fit">
-          <div className="w-1.5 self-stretch rounded-xl bg-yellow-400"></div>
-
-          <div>
-            <p className="text-gray-400 text-sm">
-              Event Help Desk
-            </p>
-
-            <p className="text-white text-lg font-semibold">
-              {emergencyContacts.eventHelpDesk}
-            </p>
-          </div>
-        </div>
-
-        {/* Medical Emergency */}
-        <div className="flex items-center gap-5 rounded-l border border-gray-700 bg-[#141418] px-5 py-2 h-fit">
-          <div className="w-1.5 self-stretch rounded-xl bg-blue-500"></div>
-
-          <div>
-            <p className="text-gray-400 text-sm">
-              Medical Emergency
-            </p>
-
-            <p className="text-white text-lg font-semibold">
-              {emergencyContacts.medicalEmergency}
-            </p>
-          </div>
-        </div>
-
-      </div>
-
     </section>
   );
 }

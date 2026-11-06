@@ -1,582 +1,696 @@
-﻿/* ==========================================
-   CINEMA SHOWTIMES PAGE STYLES
-========================================== */
+﻿.cs-page {
+  --cs-bg: #010108;
+  --cs-card: #141418;
+  --cs-btn: #1a1a1f;
+  --cs-line: #25252c;
+  --cs-frame: #565669;
+  --cs-yellow: #fcfc65;
+  --cs-muted: #bcbcc6;
 
-.CinemaShowtimes_cinema-showtimes-page {
   min-height: 100vh;
-  background-color: #06060a;
+  background: var(--cs-bg);
   color: #ffffff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  position: relative;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-/* ==========================================
-   1. MOVIE HERO BACKDROP & DETAILS
-========================================== */
-.CinemaShowtimes_movie-hero-section {
+.cs-page *,
+.cs-page *::before,
+.cs-page *::after {
+  box-sizing: border-box;
+}
+
+.cs-page button,
+.cs-page select {
+  font-family: inherit;
+}
+
+.cs-page button {
+  cursor: pointer;
+}
+
+.cs-page button:focus-visible,
+.cs-page select:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+:where(.cs-page) h1,
+:where(.cs-page) h2,
+:where(.cs-page) h3,
+:where(.cs-page) h4,
+:where(.cs-page) p {
+  margin: 0;
+}
+
+.cs-container {
+  width: min(85.5vw, 1232px);
+  margin: 0 auto;
+}
+
+.cs-hero {
   position: relative;
-  width: 100%;
-  padding-top: 100px;
-  min-height: 480px;
-  display: flex;
-  align-items: center;
+  min-height: 520px;
+  padding: 153px 0 46px;
+  background: #0e0e11;
   overflow: hidden;
 }
 
-.CinemaShowtimes_backdrop-image-container {
+.cs-hero-bg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) brightness(0.55);
+}
+
+.cs-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(1, 1, 8, 0.7) 0%, rgba(1, 1, 8, 0.1) 100%),
+    linear-gradient(180deg, rgba(1, 1, 8, 0.2) 0%, rgba(14, 14, 17, 0.85) 75%, #0e0e11 100%);
+}
+
+.cs-hero-inner {
+  position: relative;
   z-index: 1;
-}
-
-.CinemaShowtimes_backdrop-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: brightness(0.6) contrast(1.1);
-}
-
-.CinemaShowtimes_backdrop-gradient-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(6, 6, 10, 0.95) 0%,
-    rgba(6, 6, 10, 0.85) 45%,
-    rgba(6, 6, 10, 0.5) 100%
-  );
-}
-
-.CinemaShowtimes_movie-hero-content-wrapper {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 40px 24px;
-  position: relative;
-  z-index: 2;
   display: flex;
-  align-items: center;
-  gap: 36px;
-}
-
-.CinemaShowtimes_movie-poster-card {
-  width: 220px;
-  height: 310px;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
-  border: 1px solid #28283a;
-  flex-shrink: 0;
-}
-
-.CinemaShowtimes_poster-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.CinemaShowtimes_movie-hero-info {
-  display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  max-width: 650px;
+  gap: 57px;
 }
 
-.CinemaShowtimes_movie-hero-title {
-  font-size: 38px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 12px 0;
-  letter-spacing: -0.5px;
+.cs-hero-poster {
+  flex: none;
+  width: 226px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 2px;
 }
 
-.CinemaShowtimes_movie-meta-pills {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13.5px;
-  color: #c0c0d0;
-  margin-bottom: 16px;
+.cs-hero-copy {
+  min-width: 0;
+  max-width: 640px;
 }
 
-.CinemaShowtimes_meta-divider {
-  color: #444458;
-}
-
-.CinemaShowtimes_rating-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: #f59e0b;
+.cs-hero-copy h1 {
+  font-size: clamp(1.75rem, 2.4vw, 2.2rem);
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-.CinemaShowtimes_movie-synopsis-text {
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #9e9ea6;
-  margin: 0 0 24px 0;
+.cs-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 18px;
+  color: #e8e8ec;
 }
 
-.CinemaShowtimes_btn-more-details {
-  background: none;
-  border: none;
-  color: #38bdf8;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-left: 6px;
+.cs-meta i {
+  width: 2px;
+  height: 24px;
+  background: #ffffff;
+}
+
+.cs-description {
+  max-width: 624px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: #e0e0e4;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cs-description.is-full {
+  display: block;
+  overflow: visible;
+}
+
+.cs-more {
+  margin-top: 10px;
   padding: 0;
-  text-decoration: underline;
+  font-size: 14.5px;
+  color: var(--cs-yellow);
+  background: none;
+  border: 0;
 }
 
-.CinemaShowtimes_btn-add-to-list {
-  background: rgba(18, 18, 26, 0.8);
-  border: 1px solid #2a2a3e;
-  color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(8px);
-}
-
-.CinemaShowtimes_btn-add-to-list:hover {
-  background: #1e1e2d;
-  border-color: #444460;
-}
-
-/* ==========================================
-   SHOWTIMES MAIN WRAPPER
-========================================== */
-.CinemaShowtimes_showtimes-main-wrapper {
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 40px 24px 80px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-/* ==========================================
-   2. DATE SELECTOR BAR
-========================================== */
-.CinemaShowtimes_date-selector-bar {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 16px;
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.CinemaShowtimes_btn-filter-icon,
-.CinemaShowtimes_btn-calendar-icon {
-  background: #161622;
-  border: 1px solid #28283a;
-  color: #d1d1e0;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.CinemaShowtimes_nav-arrow-btn {
-  background: #141420;
-  border: 1px solid #252538;
-  color: #888899;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+.cs-wishlist {
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  font-size: 14px;
+  gap: 10px;
+  width: 289px;
+  max-width: 100%;
+  height: 55px;
+  margin-top: 42px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(25, 25, 30, 0.7);
+  border: 1px solid #b3261e;
+  border-radius: 4px;
+  transition: background 0.2s ease;
 }
 
-.CinemaShowtimes_dates-scroll-group {
+.cs-wishlist:hover {
+  background: rgba(179, 38, 30, 0.2);
+}
+
+.cs-dates {
   display: flex;
+  align-items: stretch;
+  gap: 9px;
+  margin-top: 27px;
+}
+
+.cs-tool-btn,
+.cs-arrow-btn,
+.cs-date-btn {
+  height: 72px;
+  color: #ffffff;
+  background: var(--cs-btn);
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.cs-tool-btn {
+  flex: none;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
+  width: 110px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cs-arrow-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+}
+
+.cs-arrow-btn.is-first {
+  margin-left: 8px;
+}
+
+.cs-date-track {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 9px;
   overflow-x: auto;
-  flex-grow: 1;
   scrollbar-width: none;
 }
 
-.CinemaShowtimes_dates-scroll-group::-webkit-scrollbar {
+.cs-date-track::-webkit-scrollbar {
   display: none;
 }
 
-.CinemaShowtimes_date-pill {
-  background: #141420;
-  border: 1px solid #222234;
-  color: #8a8a9e;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
+.cs-date-btn {
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.2s ease;
+  justify-content: center;
+  gap: 1px;
+  width: 111px;
 }
 
-.CinemaShowtimes_date-pill.CinemaShowtimes_active {
-  background: #1a1c10;
-  border: 1.5px solid #ffff4a;
-  color: #ffffff;
-}
-
-.CinemaShowtimes_day-name {
-  font-size: 10px;
-  color: #777788;
-  display: block;
-}
-
-.CinemaShowtimes_day-val {
+.cs-date-btn strong {
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
 }
 
-/* ==========================================
-   3. LOCATION & FORMAT FILTER ROW
-========================================== */
-.CinemaShowtimes_location-filter-section {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.CinemaShowtimes_dropdowns-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.CinemaShowtimes_select-dropdown-box {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 14px;
-  padding: 14px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  cursor: pointer;
-}
-
-.CinemaShowtimes_dropdown-label {
+.cs-date-btn small {
   font-size: 11px;
-  color: #777788;
-  font-weight: 500;
+  color: var(--cs-muted);
 }
 
-.CinemaShowtimes_dropdown-trigger {
+.cs-date-btn small + strong {
+  font-size: 17px;
+}
+
+.cs-date-btn.is-active {
+  background: var(--cs-bg);
+  border-color: var(--cs-yellow);
+}
+
+.cs-filters {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 15px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.CinemaShowtimes_format-tabs-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  border-bottom: 1px solid #1a1a28;
-  padding-bottom: 10px;
-}
-
-.CinemaShowtimes_tab-btn {
-  background: none;
-  border: none;
-  color: #777788;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 6px 12px;
-  transition: all 0.2s ease;
-}
-
-.CinemaShowtimes_tab-btn.CinemaShowtimes_active {
-  color: #ffff4a;
-  border-bottom: 2px solid #ffff4a;
-}
-
-/* ==========================================
-   4. THEATER CARDS LIST
-========================================== */
-.CinemaShowtimes_theaters-list-container {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.CinemaShowtimes_theater-card {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 18px;
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.CinemaShowtimes_theater-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.CinemaShowtimes_theater-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 6px 0;
-}
-
-.CinemaShowtimes_theater-address {
-  font-size: 13px;
-  color: #38bdf8;
-  margin: 0;
-  font-weight: 500;
-}
-
-.CinemaShowtimes_distance-badge {
-  font-size: 12px;
-  color: #777788;
-  font-weight: 500;
-}
-
-.CinemaShowtimes_format-subhead {
-  font-size: 14px;
-  font-weight: 700;
-  color: #ffffff;
-  margin-top: 4px;
-}
-
-.CinemaShowtimes_amenities-text {
-  font-size: 12.5px;
-  color: #777788;
-  margin: 0 0 6px 0;
-}
-
-.CinemaShowtimes_slots-and-cta-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-top: 6px;
-}
-
-.CinemaShowtimes_time-slots-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 44px;
+  min-height: 88px;
+  margin-top: 35px;
+  padding: 16px 24px;
+  background: #08080d;
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
 }
 
-.CinemaShowtimes_slot-pill {
-  background: #161624;
-  border: 1px solid #28283a;
-  color: #d1d1e0;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.CinemaShowtimes_slot-pill:hover {
-  border-color: #444460;
-  color: #ffffff;
-}
-
-.CinemaShowtimes_slot-pill.CinemaShowtimes_active-slot {
-  background: #181c24;
-  border: 1.5px solid #38bdf8;
-  color: #38bdf8;
-}
-
-.CinemaShowtimes_btn-continue-cta {
-  background: #202030;
-  border: 1px solid #33334d;
-  color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 13.5px;
-  font-weight: 700;
+.cs-filters label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.CinemaShowtimes_btn-continue-cta:hover {
-  background: #ffff4a;
-  color: #0b0b10;
-  border-color: #ffff4a;
-}
-
-/* ==========================================
-   5. COMING SOON SECTION
-========================================== */
-.CinemaShowtimes_coming-soon-section {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.CinemaShowtimes_coming-soon-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.CinemaShowtimes_coming-soon-header .CinemaShowtimes_h2 {
-  font-size: 24px;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0;
-}
-
-.CinemaShowtimes_btn-view-all {
-  background: none;
-  border: none;
-  color: #38bdf8;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.CinemaShowtimes_coming-soon-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
   gap: 16px;
 }
 
-.CinemaShowtimes_coming-movie-card {
-  background: #101018;
-  border: 1px solid #222234;
-  border-radius: 12px;
-  overflow: hidden;
+.cs-filters label > span:first-child {
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: #e8e8ec;
+}
+
+.cs-select-wrap {
+  position: relative;
+  display: block;
+}
+
+.cs-select-wrap select {
+  width: 232px;
+  max-width: 100%;
+  height: 37px;
+  padding: 0 40px 0 16px;
+  font-size: 14px;
+  color: #ffffff;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-frame);
+  border-radius: 4px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cs-select-wrap option {
+  color: #ffffff;
+  background: #141418;
+}
+
+.cs-select-wrap svg {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: #ffffff;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cs-tabs {
+  display: flex;
+  gap: 33px;
+  margin-top: 34px;
+  padding-left: 14px;
+}
+
+.cs-tabs button {
+  padding: 4px 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #ffffff;
+  background: none;
+  border: 0;
+}
+
+.cs-tabs button.is-active {
+  color: var(--cs-yellow);
+}
+
+.cs-cinemas {
   display: flex;
   flex-direction: column;
+  gap: 17px;
+  margin-top: 22px;
 }
 
-.CinemaShowtimes_movie-poster-wrap {
-  width: 100%;
-  height: 250px;
-  overflow: hidden;
-  background: #000000;
+.cs-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--cs-muted);
 }
 
-.CinemaShowtimes_cs-poster-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.CinemaShowtimes_coming-movie-card:hover .CinemaShowtimes_cs-poster-img {
-  transform: scale(1.05);
-}
-
-.CinemaShowtimes_coming-movie-info {
-  padding: 12px;
+.cs-cinema-pair {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
-.CinemaShowtimes_cs-header-title-row {
+.cs-cinema-head,
+.cs-cinema-show {
+  background: var(--cs-card);
+  border: 2px solid var(--cs-line);
+  border-radius: 8px;
+}
+
+.cs-cinema-head {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 2px;
+  gap: 16px;
+  padding: 20px 14px 22px 24px;
 }
 
-.CinemaShowtimes_cs-movie-title {
-  font-size: 13.5px;
+.cs-cinema-head h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.cs-cinema-head p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.cs-cinema-head p svg {
+  flex: none;
+  color: var(--cs-yellow);
+}
+
+.cs-cinema-head p span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cs-cinema-head strong {
+  flex: none;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cs-yellow);
+}
+
+.cs-cinema-show {
+  padding: 18px 21px 18px;
+}
+
+.cs-cinema-show h4 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cs-cinema-show > p {
+  margin-top: 12px;
+  padding-left: 4px;
+  font-size: 14px;
+  color: #e0e0e4;
+}
+
+.cs-slot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 20px;
+  margin-top: 20px;
+}
+
+.cs-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.cs-slots button {
+  min-width: 96px;
+  height: 39px;
+  padding: 0 14px;
+  font-size: 14px;
   font-weight: 700;
   color: #ffffff;
-  margin: 0;
-  white-space: nowrap;
+  background: #19191e;
+  border: 1.5px solid var(--cs-frame);
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.cs-slots button:hover {
+  border-color: #ffffff;
+}
+
+.cs-slots button.is-selected {
+  color: var(--cs-yellow);
+  background: #1d1d12;
+  border-color: var(--cs-yellow);
+}
+
+.cs-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 125px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-yellow);
+  background: transparent;
+  border: 1.5px solid var(--cs-yellow);
+  border-radius: 4px;
+}
+
+.cs-continue:disabled {
+  color: #2e2e38;
+  background: var(--cs-frame);
+  border-color: var(--cs-frame);
+  cursor: not-allowed;
+}
+
+.cs-coming {
+  margin-top: 100px;
+}
+
+.cs-coming-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cs-coming-heading h2 {
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cs-coming-heading button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 6px 0;
+  font-size: 18px;
+  color: #ffffff;
+  background: none;
+  border: 0;
+}
+
+.cs-coming-track {
+  display: flex;
+  gap: 9px;
+  margin-top: 26px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cs-coming-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cs-coming-card {
+  flex: none;
+  width: 225px;
+  padding: 3px 3px 14px;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-line);
+  border-radius: 4px;
+}
+
+.cs-coming-card img {
+  display: block;
+  width: 100%;
+  height: 316px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.cs-coming-details {
+  padding: 12px 8px 0;
+}
+
+.cs-coming-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-coming-title strong {
+  min-width: 0;
   overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.CinemaShowtimes_cs-duration {
-  font-size: 11px;
-  color: #88889a;
-  display: inline-flex;
+.cs-coming-title span {
+  flex: none;
+  display: flex;
   align-items: center;
-  gap: 3px;
-  white-space: nowrap;
-  flex-shrink: 0;
+  gap: 4px;
+  font-size: 12px;
+  color: #e0e0e4;
 }
 
-.CinemaShowtimes_cs-genre {
-  font-size: 11.5px;
-  color: #777788;
+.cs-coming-details p {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--cs-muted);
 }
 
-.CinemaShowtimes_cs-release {
+.cs-coming-details small {
+  display: block;
+  margin-top: 10px;
   font-size: 11px;
-  color: #666677;
-  margin-top: 2px;
+  color: var(--cs-yellow);
 }
 
-/* Responsive Media Queries */
-@media (max-width: 1024px) {
-  .CinemaShowtimes_coming-soon-grid {
-    grid-template-columns: repeat(3, 1fr);
+.cs-social {
+  margin-top: 59px;
+  background: radial-gradient(ellipse at 50% 50%, #363e44 0%, #14171a 55%, #0e0e11 100%);
+}
+
+.cs-social-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  min-height: 76px;
+  padding: 14px 24px;
+}
+
+.cs-social-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cs-social-group > strong {
+  margin-right: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #e8e8ec;
+}
+
+.cs-social-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.cs-soc {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+  border-radius: 50%;
+}
+
+.cs-soc.is-facebook {
+  background: #1877f2;
+}
+
+.cs-soc.is-instagram {
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
+}
+
+.cs-soc.is-tiktok,
+.cs-soc.is-x {
+  background: #000000;
+  border: 1px solid #3a3a42;
+}
+
+.cs-soc.is-youtube {
+  background: #ff0000;
+}
+
+.cs-store {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 47px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+  background: #000000;
+  border: 1px solid #5a5a66;
+  border-radius: 6px;
+}
+
+.cs-store small {
+  display: block;
+  font-size: 8px;
+  font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .cs-hero {
+    padding-top: 120px;
   }
-}
 
-@media (max-width: 768px) {
-  .CinemaShowtimes_movie-hero-content-wrapper {
+  .cs-hero-inner {
     flex-direction: column;
-    align-items: flex-start;
+    gap: 28px;
   }
 
-  .CinemaShowtimes_dropdowns-row {
-    grid-template-columns: 1fr;
+  .cs-hero-poster {
+    width: 170px;
+    height: 240px;
   }
 
-  .CinemaShowtimes_slots-and-cta-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .CinemaShowtimes_coming-soon-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .cs-coming-card img {
+    height: 280px;
   }
 }
 
+@media (max-width: 700px) {
+  .cs-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
+  .cs-filters label {
+    justify-content: space-between;
+  }
+
+  .cs-tool-btn {
+    width: 84px;
+  }
+
+  .cs-social-inner,
+  .cs-social-group {
+    justify-content: center;
+  }
+
+  .cs-social-group {
+    flex-wrap: wrap;
+  }
+}

@@ -44,7 +44,7 @@ export default function MyAccount() {
   const [profileOtpMessage, setProfileOtpMessage] = useState("");
 
   return (
-    <div className="w-full min-h-screen bg-black text-white space-y-[6.9]">
+    <div className="flex w-full flex-col gap-[34px] text-white">
       <ProfileHeader
         onEdit={() =>
           handleEditProfile({
@@ -120,11 +120,7 @@ export default function MyAccount() {
         }
       />
 
-      {message && (
-        <p className="text-gray-300 text-[12px] mt-10">
-          {message}
-        </p>
-      )}
+      {message && <p className="text-xs text-[#bcbcbc]">{message}</p>}
 
       <ProfileOtpPopup
         open={profileOtpOpen}

@@ -22,8 +22,6 @@ const Seats = () => {
 
   if (!bookingData) return null;
 
-  /* ================= SEAT SIZE CHECK ================= */
-
   const totalRows = bookingData.seats?.length || 0;
 
   const maxSeatsInRow = Math.max(
@@ -36,8 +34,6 @@ const Seats = () => {
   const isLargeSeatLayout =
     maxSeatsInRow > 20 || totalRows > 20;
 
-  /* ================= TOGGLE SEAT ================= */
-
   const toggleSeat = (seatNo) => {
     setSelectedSeats((prev) =>
       prev.includes(seatNo)
@@ -45,8 +41,6 @@ const Seats = () => {
         : [...prev, seatNo]
     );
   };
-
-  /* ================= SEAT COLORS ================= */
 
   const getSeatClass = (status, isSelected) => {
     if (isSelected) {
@@ -65,8 +59,6 @@ const Seats = () => {
         return "text-[#FFFFF0] fill-[#FFFFF0]";
     }
   };
-
-  /* ================= ADD TO CART ================= */
 
   const handleAddToCart = async (data) => {
     const cartItem = {
@@ -140,45 +132,30 @@ const Seats = () => {
     navigate(`${contentPath}/seat/${seatSlug}/food-and-drinks`);
   };
 
-  /* =====================================================
-     LARGE SEAT VIEW
-
-     When this is open:
-     - Everything underneath is blocked.
-     - Navbar cannot be clicked.
-     - Back buttons underneath cannot be clicked.
-     - Other page content cannot be clicked.
-     - Scrolling underneath is blocked.
-     - LargeSeatCard is the only active UI.
-  ===================================================== */
-
   if (isLargeSeatLayout && isLargeView) {
-    return (
-      <>
-        {/* ================= BLOCK ENTIRE APPLICATION ================= */}
+      return (
+    <div className="w-full flex flex-col xl:flex-row items-start justify-between gap-10">
+      <div className="flex-1 min-w-0 flex justify-center">
+        <SmallSeatCard
+          bookingData={bookingData}
+          selectedSeats={selectedSeats}
+          toggleSeat={toggleSeat}
+          getSeatClass={getSeatClass}
+        />
+      </div>
 
-        <div className="fixed inset-0 z-[9998] w-screen h-screen bg-black/60 backdrop-blur-[2px] pointer-events-auto " />
-
-        {/* ================= LARGE SEAT CARD ================= */}
-
-        <div className="fixed inset-0 z-[9999] w-screen h-screen pointer-events-auto">
-          <LargeSeatCard
-            bookingData={bookingData}
-            selectedSeats={selectedSeats}
-            toggleSeat={toggleSeat}
-            getSeatClass={getSeatClass}
-            onAddToCart={handleAddToCart}
-            onCancel={() => setSelectedSeats([])}
-            onClose={() => setIsLargeView(false)}
-          />
-        </div>
-      </>
-    );
-  }
-
-  /* =====================================================
-     LARGE SEAT LAYOUT BUT NOT OPENED
-  ===================================================== */
+      <div className="w-full xl:w-[245px] shrink-0 pt-[100px]">
+        <PricesCard
+          selectedSeatsCount={selectedSeats.length}
+          ticketPrices={bookingData.ticketPrices}
+          selectedSeats={selectedSeats}
+          onAddToCart={handleAddToCart}
+          onCancel={() => setSelectedSeats([])}
+        />
+      </div>
+    </div>
+  );
+}
 
   if (isLargeSeatLayout) {
     return (
@@ -208,14 +185,8 @@ const Seats = () => {
     );
   }
 
-  /* =====================================================
-     NORMAL SEAT LAYOUT
-  ===================================================== */
-
   return (
     <div className="w-full flex flex-row items-start justify-center gap-[5vw] relative bottom-[4.5vh]">
-
-      {/* ================= LEFT SIDE ================= */}
 
       <div className="flex flex-col items-center">
 
@@ -227,8 +198,6 @@ const Seats = () => {
         />
 
       </div>
-
-      {/* ================= RIGHT SIDE ================= */}
 
       <div className="w-[30%] flex justify-center items-start pt-[5vh]">
 

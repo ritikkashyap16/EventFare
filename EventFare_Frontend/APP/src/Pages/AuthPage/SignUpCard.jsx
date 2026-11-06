@@ -1,7 +1,14 @@
-// src/Auth/AccountInformationCard.jsx
 import { useState } from "react";
 
-export default function AccountInformationCard({ userData, onContinue }) {
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const inputClass =
+  "h-14 w-full rounded-[4px] border border-[#353540] bg-[#141418] px-6 text-sm text-white placeholder:text-[#a6a6b9] outline-none transition focus:border-[#fcfc65]/70";
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+export default function SignUpCard({ userData, onContinue }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -9,145 +16,134 @@ export default function AccountInformationCard({ userData, onContinue }) {
   const trimmedName = name.trim();
   const trimmedEmail = email.trim();
 
-  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
-
   const hasName = trimmedName.length > 0;
-  const hasValidEmail = isValidEmail;
+  const hasValidEmail = EMAIL_PATTERN.test(trimmedEmail);
 
-  const completion = hasName && hasValidEmail ? 100 : hasName || hasValidEmail ? 75 : 50;
+  const completion = 50 + (hasName ? 25 : 0) + (hasValidEmail ? 25 : 0);
 
-  const canSave = hasName && hasValidEmail;
-
-  const handleSaveEmail = (e) => {
+  const handleSave = (e) => {
     e.preventDefault();
-    setMessage("");
-
-    if (!hasName) {
-      setMessage("Please enter your name.");
-      return;
-    }
 
     if (!hasValidEmail) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    console.log("ACCOUNT INFORMATION:", {
-      name: trimmedName,
-      email: trimmedEmail,
-    });
-
-    if (onContinue) {
-      onContinue({
-        ...userData,
-        name: trimmedName,
-        email: trimmedEmail,
-      });
-    }
+    onContinue({ ...userData, name: trimmedName, email: trimmedEmail });
   };
 
+  const handleSkip = () => onContinue({ ...userData });
+
   return (
-    <div className="w-full max-w-[30.8rem] text-white scale-[0.75] origin-center">
-      <div className="text-center mb-7">
-        <img src="/images/logo.svg" alt="EventsFare" className="w-45 mx-auto" />
-      </div>
+    <div className="w-full max-w-[400px] text-white">
+      <img src="/images/logo.svg" alt="EventsFare" className="mx-auto h-12 w-auto" />
 
-      <div className="w-full h-[100vh] rounded-2xl p-[5%] flex flex-col">
-        <div className="w-full border border-zinc-800 rounded-xl p-[5%] bg-[#25252C]">
-          <div className="flex items-center justify-between gap-[4%]">
-            <h1 className="text-xl font-medium text-white">Account Information</h1>
-
-            <span className="text-yellow-300 text-lg font-semibold whitespace-nowrap">
-              {completion}% complete
-            </span>
-          </div>
-
-          <div className="w-full h-[0.7rem] bg-zinc-800 rounded-full mt-[5%] overflow-hidden">
-            <div
-              className="h-full bg-yellow-300 rounded-full transition-all duration-500"
-              style={{ width: `${completion}%` }}
-            />
-          </div>
-
-          <div className="w-full border border-yellow-300/10 rounded-lg p-[5%] mt-[7%]">
-            <div className="flex items-start gap-[5%]">
-              <div className="w-[1.8rem] h-[1.8rem] min-w-[1.8rem] border-2 border-white rounded-full flex items-center justify-center text-white text-sm font-semibold">
-                !
-              </div>
-
-              <p className="text-base leading-relaxed text-white">
-                Add your email to redeem codes & gift vouchers at checkout
-              </p>
-            </div>
-          </div>
+      <section
+        aria-label="Account progress"
+        className="mt-9 rounded-lg border border-[#25252c] bg-[#141418] p-6"
+      >
+        <div className="flex items-center justify-between gap-4 text-sm">
+          <h2 className="m-0 text-sm font-normal text-white">Account Information</h2>
+          <span className="whitespace-nowrap font-bold text-[#fcfc65]">{completion}% complete</span>
         </div>
 
-        <form onSubmit={handleSaveEmail} className="w-full flex flex-col flex-1 mt-[7%]">
-          <div className="w-full">
-            <div className="flex items-center justify-between gap-[4%] mb-[2%]">
-              <label className="text-lg font-semibold text-white">Name</label>
+        <div
+          role="progressbar"
+          aria-valuenow={completion}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#25252c]"
+        >
+          <div
+            className="h-full rounded-full bg-[#fcfc65] transition-all duration-500"
+            style={{ width: `${completion}%` }}
+          />
+        </div>
 
-              <span className="text-base text-white">Required</span>
-            </div>
+        <p className="mt-4 flex items-start gap-3 rounded-[4px] border border-[#2b2b20] px-4 py-4 text-sm leading-5 text-[#e8e8ec]">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="mt-0.5 shrink-0"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="7" x2="12" y2="13" strokeLinecap="round" />
+            <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+          </svg>
+          Add your email to redeem codes &amp; gift vouchers at checkout
+        </p>
+      </section>
 
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                setMessage("");
-              }}
-              placeholder="Enter your name"
-              className="w-full h-[3.62rem] bg-zinc-900 border border-zinc-700 rounded-lg px-[5%] text-base text-white placeholder:text-gray-500 outline-none focus:border-zinc-500 transition"
-            />
-          </div>
+      {/* Form */}
+      <form onSubmit={handleSave} noValidate className="mt-9">
+        <label htmlFor="signup-name" className="mb-3 block text-base text-white">
+          Name
+        </label>
+        <input
+          id="signup-name"
+          type="text"
+          autoComplete="name"
+          autoFocus
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            setMessage("");
+          }}
+          placeholder="Your name"
+          className={inputClass}
+        />
 
-          <div className="w-full mt-[5%]">
-            <div className="flex items-center justify-between gap-[4%] mb-[2%]">
-              <label className="text-lg font-semibold text-white">
-                Email Address
-              </label>
+        <label htmlFor="signup-email" className="mb-3 mt-4 block text-base text-white">
+          Email Address
+        </label>
+        <input
+          id="signup-email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setMessage("");
+          }}
+          placeholder="Your email address"
+          aria-invalid={Boolean(message)}
+          aria-describedby={message ? "signup-message" : undefined}
+          className={inputClass}
+        />
 
-              <span className="text-base text-white">Required</span>
-            </div>
+        <p className="mt-3 text-xs text-white">
+          Your email is only used to deliver redeem codes and gift vouchers.
+        </p>
 
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setMessage("");
-              }}
-              placeholder="you@example.com"
-              className="w-full h-[3.62rem] bg-zinc-900 border border-zinc-700 rounded-lg px-[5%] text-base text-white placeholder:text-gray-500 outline-none focus:border-zinc-500 transition"
-            />
-          </div>
-
-          <p className="text-sm text-white mt-[3%] leading-relaxed">
-            Your email is only used to deliver redeem codes and gift vouchers.
+        {message && (
+          <p id="signup-message" role="alert" className="mt-2 text-[13px] text-red-400">
+            {message}
           </p>
+        )}
 
-          {message && (
-            <p className="text-red-400 text-sm text-center mt-[2%]">
-              {message}
-            </p>
-          )}
+        <div className="mt-5 flex gap-3">
+          <button
+            type="submit"
+            disabled={!hasValidEmail}
+            className={`h-12 flex-1 cursor-pointer rounded-[4px] border-0 bg-[#fcfc65] text-sm font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
+          >
+            Save Email
+          </button>
 
-          <div className="w-full flex gap-[4%] mt-auto">
-            <button
-              type="submit"
-              disabled={!canSave}
-              className={`flex-1 h-[3.62rem] text-black rounded-lg text-lg font-semibold transition ${
-                canSave
-                  ? "bg-yellow-300 hover:bg-yellow-200 cursor-pointer"
-                  : "bg-yellow-500 cursor-not-allowed"
-              }`}
-            >
-              Complete signup
-            </button>
-          </div>
-        </form>
-      </div>
+          <button
+            type="button"
+            onClick={handleSkip}
+            className={`h-12 w-[79px] cursor-pointer rounded-[4px] border border-[#565669] bg-transparent text-sm text-white transition hover:bg-white/5 ${focusRing}`}
+          >
+            Skip
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

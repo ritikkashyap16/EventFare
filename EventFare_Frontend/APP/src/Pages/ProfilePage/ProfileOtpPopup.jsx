@@ -11,13 +11,18 @@ export default function ProfileOtpPopup({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70">
-      <div className="w-[30vw] bg-zinc-950 border border-zinc-800 rounded-[14px] p-[27px] shadow-2xl">
-        <h2 className="text-white text-[20px] font-semibold">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 px-4">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-otp-title"
+        className="w-[92vw] max-w-[432px] rounded-[14px] border border-[#25252c] bg-[#141418] p-[27px] shadow-2xl"
+      >
+        <h2 id="profile-otp-title" className="text-xl font-semibold text-white">
           Verify Profile Changes
         </h2>
 
-        <p className="text-gray-300 text-[13px] mt-[8px]">
+        <p className="mt-2 text-[13px] text-[#bcbcbc]">
           Enter the 4-digit OTP sent to your registered phone number.
         </p>
 
@@ -26,18 +31,26 @@ export default function ProfileOtpPopup({
         </div>
 
         {message && (
-          <p className="text-red-400 text-[12px] mt-[8px]">
+          <p role="alert" className="mt-2 text-xs text-red-400">
             {message}
           </p>
         )}
 
-        <div className="flex justify-end gap-[10px] mt-[20px]">
-          <button type="button" onClick={onClose} className="px-[17px] py-[10px] rounded-[10px] border border-zinc-800 text-[14px] text-white hover:bg-zinc-800 transition">
+        <div className="mt-5 flex justify-end gap-2.5">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-10 cursor-pointer rounded-lg border border-[#565669] bg-transparent px-[17px] text-sm text-white transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
             Cancel
           </button>
 
-          <button type="button" onClick={onVerify} className="px-[17px] py-[10px] rounded-[10px] bg-yellow-300 text-black text-[14px] font-semibold hover:bg-yellow-200 transition">
-            Verify & Save
+          <button
+            type="button"
+            onClick={onVerify}
+            className="h-10 cursor-pointer rounded-lg border-0 bg-[#fcfc65] px-[17px] text-sm font-semibold text-black transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Verify &amp; Save
           </button>
         </div>
       </div>

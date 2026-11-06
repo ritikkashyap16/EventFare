@@ -8,8 +8,10 @@ import GenreBased from './GenreBasedMovies'
 import LastSections from './lastSections'
 import StartTrail from './StartTrail'
 import Footer from '../../components/Footer/Footer'
+import HomeBackground from "../../assets/HomeBackground.png";
+
 const HomePageContent = () => {
-  const { carouselItems, currentCarouselItem, loading } = useHomePage();
+  const { carouselItems, loading } = useHomePage();
 
   if (loading) {
     return (
@@ -29,13 +31,13 @@ const HomePageContent = () => {
 
   return (
     <main className="bg-black">
-      {/* The changing swiper image is intentionally limited to this top area. */}
+
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 z-0" aria-hidden="true">
           <img
-            src={currentCarouselItem.imageUrl}
+            src={HomeBackground}
             alt=""
-            className="h-full w-full scale-105 object-cover blur-lg"
+            className="h-full w-full scale-105 object-cover blur-sm opacity-70"
           />
           <div className="absolute inset-0 bg-black/20" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black" />
@@ -43,17 +45,16 @@ const HomePageContent = () => {
 
         <div className="relative z-10 pb-10 mt-[15vh]">
           <section className="mx-auto m-10 flex h-[25vh] w-[40vw] flex-col items-center justify-center pt-5 pb-5 text-center text-white">
-            <h1 className="max-w-[45vw] text-3xl font-extrabold leading-tight">
-              Where Music Takes The
+            <h1 className="max-w-[45vw] text-4xl font-extrabold leading-tight">
+              Where Music Takes
               <br />
-              Center Stage
+              The Center Stage
             </h1>
 
             <p className="mt-4 max-w-[42vw] text-xs font-bold leading-relaxed">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
               Nullam sagittis sollicitudin dui, quis consequat arcu
-              interdum id. Vivamus efficitur ante id sem bibendum
-              dignissim
+              interdum id. 
             </p>
           </section>
 

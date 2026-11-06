@@ -7,6 +7,7 @@ import AuthPage from "./Pages/AuthPage/AuthPage.jsx";
 import ProfilePage from "./Pages/ProfilePage/ProfilePage.jsx";
 import HomePage from "./Pages/HomePage/HomePage.jsx"
 import AboutUs from "./Pages/AboutUs/AboutUs.jsx";
+import ContactUs from "./Pages/ContactUs/ContactUs.jsx";
 import CinemaShowtimes from "./Pages/CinemaShowtimes/CinemaShowtimes.jsx";
 import PaymentPage from "./Pages/PaymentPage/PaymentPage.jsx";
 import OrderConfirmation from "./Pages/OrderConfirmation/OrderConfirmation.jsx";
@@ -14,6 +15,9 @@ import CancelRefund from "./Pages/CancelRefund/CancelRefund.jsx";
 import CancellationSuccess from "./Pages/CancellationSuccess/CancellationSuccess.jsx";
 import TermsConditions from "./Pages/TermsConditions/TermsConditions.jsx";
 import PaymentFailed from "./Pages/PaymentFailed/PaymentFailedPage";
+import FavouritesPage from "./Pages/SavedMovies/FavouritesPage.jsx";
+import WishlistPage from "./Pages/SavedMovies/WishlistPage.jsx";
+
 function App() {
   return (
     <BrowserRouter>
@@ -35,6 +39,7 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/home" element={<HomePage/>}/>
         <Route path="/about" element={<AboutUs />} />
+        <Route path="/contact" element={<ContactUs />} />
         <Route path="/cinema-showtimes" element={<CinemaShowtimes />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/cancel-refund" element={<CancelRefund />} />
@@ -45,6 +50,8 @@ function App() {
         <Route path="/games/*" element={<EventPage />} />
         <Route path="/offers/*" element={<EventPage />} />
         <Route path="PaymentFailed" element={<PaymentFailed/>} />
+        <Route path="/favourites" element={<FavouritesPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
       </Routes>
     </BrowserRouter>
   );

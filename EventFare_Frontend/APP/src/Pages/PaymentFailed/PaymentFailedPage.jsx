@@ -15,9 +15,6 @@ import {
 const PaymentFailed = () => {
   return (
     <div className="relative w-[100vw] min-h-[140vh] overflow-x-hidden bg-[#08080d] text-white">
-      {/* =========================================
-          NAVBAR
-      ========================================= */}
 
       <header className="absolute top-0 left-0 w-[100vw] h-[6.48vh] border-b border-[#16161d] flex items-center justify-between px-[3.499vw] z-30">
         <div className="flex items-center gap-[0.713vw] text-[#68666d]">
@@ -67,21 +64,12 @@ const PaymentFailed = () => {
         </div>
       </header>
 
-      {/* =========================================
-          BACKGROUND GLOW
-      ========================================= */}
-
       <div className="absolute left-1/2 -translate-x-1/2 top-[14.4vh] w-[50.4vw] h-[108vh] bg-[radial-gradient(circle,rgba(112,22,19,0.08),transparent_68%)]" />
 
       <div className="absolute left-1/2 -translate-x-1/2 top-[21.6vh] w-[43.2vw] h-[102vh] bg-[radial-gradient(circle,rgba(255,255,255,0.018),transparent_65%)]" />
 
-      {/* =========================================
-          BROKEN CARD
-      ========================================= */}
-
       <div className="absolute left-1/2 -translate-x-1/2 top-[10.2vh] w-[19.2vw] h-[13.2vh] z-20">
 
-        {/* Confetti */}
 
         <div className="absolute top-[0.24vh] left-[2.203vw] w-[0.54vw] h-[0.384vh] rounded-[0.12vw] bg-[#c83830] rotate-[-17deg]" />
 
@@ -93,7 +81,6 @@ const PaymentFailed = () => {
 
         <div className="absolute bottom-[0.96vh] right-[0.518vw] w-[0.576vw] h-[0.36vh] rounded-[0.12vw] bg-[#cf382e] rotate-[8deg]" />
 
-        {/* Left Card */}
 
         <div className="absolute left-[1.037vw] top-[1.44vh] w-[10.68vw] h-[9.12vh] rounded-[0.78vw] border border-[#626578] bg-[#171823] rotate-[-7deg] overflow-hidden shadow-[0_1.44vh_2.4vh_rgba(0,0,0,0.45)]">
 
@@ -119,8 +106,6 @@ const PaymentFailed = () => {
           <div className="absolute left-[1.037vw] bottom-[1.14vh] w-[2.76vw] h-[0.48vh] rounded-full bg-[#414250]" />
         </div>
 
-        {/* Right Card */}
-
         <div className="absolute left-[6.739vw] top-[1.5vh] w-[10.68vw] h-[9vh] rounded-[0.78vw] border border-[#757786] bg-[#1a1a28] rotate-[7deg] overflow-hidden shadow-[0_1.44vh_2.4vh_rgba(0,0,0,0.45)]">
 
           <div className="absolute top-[2.52vh] left-0 w-full h-[2.22vh] bg-[#20212f]" />
@@ -132,7 +117,6 @@ const PaymentFailed = () => {
           <div className="absolute left-[2.851vw] top-[6.24vh] w-[4.32vw] h-[0.336vh] rounded-full bg-[#484a58]" />
         </div>
 
-        {/* Crack */}
 
         <div className="absolute left-[9.915vw] top-[0.24vh] w-[0.156vw] h-[10.8vh] bg-[#9e2b27] rotate-[15deg] shadow-[0_0_0.84vw_rgba(198,42,35,0.7)]" />
 
@@ -146,28 +130,15 @@ const PaymentFailed = () => {
 
         <div className="absolute left-[9.785vw] top-[8.58vh] w-[0.096vw] h-[1.44vh] bg-[#d03830] rotate-[15deg]" />
 
-        {/* Shadow */}
-
         <div className="absolute left-1/2 -translate-x-1/2 bottom-[-0.48vh] w-[10.56vw] h-[0.96vh] rounded-full bg-black opacity-80 blur-[0.36vw]" />
       </div>
 
-      {/* =========================================
-          MAIN CARD
-      ========================================= */}
-
       <main className="absolute left-1/2 -translate-x-1/2 top-[25vh] w-[28.72vw] min-h-[82.8vh] rounded-[1.32vw] border-[0.12vw] border-[#3c1819] bg-[#101017] shadow-[0_0_3.36vw_rgba(0,0,0,0.72)] z-10 px-[2.786vw] pt-[3.629vh] pb-[4.082vh] mt-[2vh]">
-
-        {/* Top line */}
 
         <div className="absolute top-0 left-0 right-0 h-[0.456vh] rounded-t-[1.32vw] bg-[#a92a24]" />
 
-        {/* =========================================
-            INTERNAL CONTENT
-        ========================================= */}
 
         <div className="w-full flex flex-col items-center">
-
-          {/* Error Icon */}
 
           <div className="relative w-[6.96vw] h-[6.96vw] shrink-0">
 
@@ -184,13 +155,11 @@ const PaymentFailed = () => {
             </div>
           </div>
 
-          {/* Heading */}
 
           <h1 className="mt-[2.333vh] text-center text-[1.74vw] leading-[2.4vh] font-bold tracking-[-0.048vw] text-[#f0eef0] mb-[2.722vh]">
             Payment Failed
           </h1>
 
-          {/* Description */}
 
           <div className="mt-[1.037vh] text-center">
 
@@ -203,10 +172,6 @@ const PaymentFailed = () => {
             </p>
 
           </div>
-
-          {/* =========================================
-              REASONS
-          ========================================= */}
 
           <div className="w-full mt-[3.629vh]">
 
@@ -279,13 +244,7 @@ const PaymentFailed = () => {
             </div>
           </div>
 
-          {/* =========================================
-              DETAILS BOX
-          ========================================= */}
-
           <div className="w-full h-[20.4vh] mt-[3.578vh] rounded-[1.2vw] border border-[#28282e] bg-[#131319] px-[1.426vw] flex flex-col">
-
-            {/* Event */}
 
             <div className="flex-1 flex items-center justify-between">
 
@@ -301,7 +260,6 @@ const PaymentFailed = () => {
 
             <div className="w-full h-[0.096vh] bg-[#29282e] shrink-0" />
 
-            {/* Date */}
 
             <div className="flex-1 flex items-center justify-between">
 
@@ -317,8 +275,6 @@ const PaymentFailed = () => {
 
             <div className="w-full h-[0.096vh] bg-[#29282e] shrink-0" />
 
-            {/* Amount */}
-
             <div className="flex-1 flex items-center justify-between">
 
               <span className="text-[0.888vw] text-[#77757b]">
@@ -332,8 +288,6 @@ const PaymentFailed = () => {
             </div>
 
             <div className="w-full h-[0.096vh] bg-[#29282e] shrink-0" />
-
-            {/* Booking */}
 
             <div className="flex-1 flex items-center justify-between">
 
@@ -358,9 +312,6 @@ const PaymentFailed = () => {
             </div>
           </div>
 
-          {/* =========================================
-              RETRY
-          ========================================= */}
 <button className="w-full h-[5.22vh] mt-[3.15vh] rounded-[1.08vw] bg-[#c7332a] shadow-[0_0_1.8vw_rgba(200,50,41,0.25)] flex items-center justify-center gap-[0.583vw] transition-all duration-200 hover:bg-[#df3b32] hover:shadow-[0_0_2.2vw_rgba(200,50,41,0.45)] hover:scale-[1.02]">
 
   <RotateCcw
@@ -375,10 +326,6 @@ const PaymentFailed = () => {
 
 </button>
 
-{/* =========================================
-    ANOTHER METHOD
-========================================= */}
-
 <button className="w-full h-[5.22vh] mt-[1.26vh] rounded-[1.08vw] border border-[#292930] bg-[#17171d] flex items-center justify-center transition-all duration-200 hover:bg-[#211d21] hover:border-[#5a3032] hover:text-white hover:shadow-[0_0_1.5vw_rgba(200,50,41,0.18)] hover:scale-[1.02]">
 
   <span className="text-[0.816vw] font-bold text-[#817e85] transition-colors duration-200 hover:text-[#d7d3d5]">
@@ -389,10 +336,6 @@ const PaymentFailed = () => {
 
         </div>
       </main>
-
-      {/* =========================================
-          SUPPORT
-      ========================================= */}
 
       <div className="absolute top-[125vh] left-0 right-0 text-center">
 
@@ -405,10 +348,6 @@ const PaymentFailed = () => {
         </span>
 
       </div>
-
-      {/* =========================================
-          NOTE
-      ========================================= */}
 
       <div className="absolute top-[132vh] left-[20vw] right-[20vw] text-center">
 

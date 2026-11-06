@@ -69,11 +69,7 @@ export async function editProfile(data) {
   };
 }
 
-
-// ===============================
 // OTP FUNCTIONS
-// ===============================
-
 let dummyOtp = "1234";
 
 
@@ -110,9 +106,8 @@ export function matchDummyOtp(enteredOtp, setOtpVerified) {
 
   return isMatched;
 }
-// ===============================
+
 // MY TICKETS
-// ===============================
 
 export const getUpcomingTickets = (setUpcomingTickets) => {
   const data = [

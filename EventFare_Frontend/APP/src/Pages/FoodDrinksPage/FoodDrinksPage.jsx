@@ -3,7 +3,7 @@ import MovieDetailsCard from './MovieDetailsCard.jsx'
 import TopBackground from './FoodDrinksBackground.jsx'
 import PriceCard from './PriceCard.jsx'
 import FoodCard from './FoodCard.jsx'
-import Navbar from "../../components/Navbar/Navbar.jsx"; // change path according to your project
+import Navbar from "../../components/Navbar/Navbar.jsx";
 import Footer from "../../components/Footer/Footer.jsx";
 const Food_DrinksPageCaller = () => {
   return (
@@ -11,14 +11,12 @@ const Food_DrinksPageCaller = () => {
       <Food_DrinksComponents    >
         <Navbar />
         <TopBackground />
-        <main className="mx-auto w-[95vw] max-w-[1500px] flex flex-col gap-10 px-4 py-8 lg:flex-row lg:items-start">
-          <div className="w-fit">
+        <main className="mx-auto w-[95vw] max-w-[1232px] flex flex-col gap-10 py-8 pb-24 lg:flex-row lg:items-start">
             <MovieDetailsCard />
-          </div>
-          <div className="w-full lg:w-[66%]">
+          <div className="flex-1 min-w-0 lg:pl-[100px]">
             <FoodCard />
           </div>
-          <div className="w-full lg:w-[30%]">
+          <div className="w-full lg:w-[245px] shrink-0">
             <PriceCard />
           </div>
         </main>

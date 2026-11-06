@@ -4,9 +4,7 @@
   width: 133.333333%;
 }
 
-/* ==========================================
-   CANCELLATION SUCCESS PAGE STYLES
-========================================== */
+/* CANCELLATION SUCCESS PAGE STYLES */
 
 .CancellationSuccess_cancellation-success-page {
   min-height: 100vh;
@@ -86,7 +84,7 @@
   margin: 0 0 20px 0;
 }
 
-/* 1. Refund Summary Card List */
+/* Refund Summary Card List */
 .CancellationSuccess_summary-list {
   display: flex;
   flex-direction: column;
@@ -124,7 +122,7 @@
   background: #1d1d2b;
 }
 
-/* 2. Refund Timeline Stepper */
+/* Refund Timeline Stepper */
 .CancellationSuccess_timeline-stepper-list {
   display: flex;
   flex-direction: column;
@@ -249,3 +247,23 @@
   }
 }
 
+
+/* FIX: Cancellation Success embedded page */
+
+.CancellationSuccess_cancellation-success-page.CancellationSuccess_embedded {
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  transform: none;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.CancellationSuccess_embedded
+.CancellationSuccess_cancellation-success-wrapper {
+  width: 100%;
+  max-width: 680px;
+  padding: 24px 20px 40px;
+  box-sizing: border-box;
+}

@@ -8,7 +8,6 @@ const BackGroundimg = () => {
   return (
     <div className="w-full bg-[#050505] text-white">
 
-      {/* BACKGROUND IMAGE */}
       <div className="relative h-[40vh] w-full overflow-hidden">
 
         <img
@@ -24,12 +23,10 @@ const BackGroundimg = () => {
           className="absolute inset-0 h-full w-full object-cover grayscale"
         />
 
-        {/* DARK OVERLAY */}
         <div className="absolute inset-0 bg-black/70" />
 
       </div>
 
-      {/* PROGRESS BAR */}
       <ProgressBar currentPage="Tickets" />
 
     </div>

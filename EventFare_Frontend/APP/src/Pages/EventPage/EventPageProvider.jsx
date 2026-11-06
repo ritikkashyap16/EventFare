@@ -11,8 +11,6 @@ const EventPage = ({ children}) => {
   const [eventData, setEventData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Use This after All Pages are connected if (!MovieId) return <></>;
-
   useEventPageDataFetcher(contentSlug, setEventData, setLoading);
 
   if (loading) {
