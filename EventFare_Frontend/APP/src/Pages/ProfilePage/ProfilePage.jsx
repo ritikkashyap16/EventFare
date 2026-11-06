@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import { Navigate, useNavigate, useLocation } from "react-router-dom";
 import { clearAuthSession, getAuthSession, isWalletActivated } from "../../utils/authStorage.js";
-import Navbar from "../../components/Navbar/Navbar.jsx";
 import MyAccount from "./MyAccount.jsx";
 import ProfilePage_Sidebar from "./ProfilePage_Sidebar.jsx";
 import MyTickets from "./MyTickets.jsx";
-import SettingsPage from './Settings.jsx'
-import EFWallet from './EFWallet.jsx'
+import SettingsPage from "./Settings.jsx";
+import EFWallet from "./EFWallet.jsx";
 import CancelRefund from "../CancelRefund/CancelRefund.jsx";
 import CancellationSuccess from "../CancellationSuccess/CancellationSuccess.jsx";
 import ReferAndEarn from "./ReferAndEarn.jsx";
@@ -55,10 +54,10 @@ export default function ProfilePage() {
         return <SettingsPage />;
 
       case "CancelRefund":
-        return <CancelRefund embedded onConfirm={() => setActivePage("CancellationSuccess")} />;
+        return <CancelRefund />;
 
       case "CancellationSuccess":
-        return <CancellationSuccess embedded />;
+        return <CancellationSuccess />;
 
       default:
         return <MyAccount />;
@@ -66,23 +65,17 @@ export default function ProfilePage() {
   };
 
   return (
-    <>
-      <Navbar />
+    <div className="flex h-screen w-full overflow-hidden bg-gradient-to-b from-[#0c0c0f] to-[#010108] font-['Inter'] text-white">
+      <ProfilePage_Sidebar
+        activePage={activePage}
+        setActivePage={setActivePage}
+        session={session}
+        onLogout={() => setShowLogoutModal(true)}
+      />
 
-      <div className="h-screen w-full bg-black flex overflow-hidden">
-
-        <ProfilePage_Sidebar
-          activePage={activePage}
-          setActivePage={setActivePage}
-          session={session}
-          onLogout={() => setShowLogoutModal(true)}
-        />
-
-        <main className="ml-[27vw] min-w-0 flex-1 h-[85vh] overflow-y-auto p-[1.5vw] text-white mt-[15vh]">
-          {renderActiveComponent()}
-        </main>
-
-      </div>
+      <main className="relative min-w-0 flex-1 overflow-y-auto pb-12 pl-[35px] pr-10 pt-10">
+        <div className="mx-auto w-full max-w-[991px]">{renderActiveComponent()}</div>
+      </main>
 
       {/* Logout Confirmation Modal (Matching uploaded design) */}
       <LogoutModal
@@ -94,6 +87,6 @@ export default function ProfilePage() {
           navigate("/");
         }}
       />
-    </>
+    </div>
   );
 }

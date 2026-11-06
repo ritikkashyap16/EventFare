@@ -1,131 +1,65 @@
-﻿import { useState } from "react";
+﻿import { useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import "./CinemaShowtimes.css";
+import {
+  Bookmark,
+  CalendarDays,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  MapPin,
+  SlidersHorizontal,
+  Star,
+} from "lucide-react";
+import {
+  FaApple,
+  FaFacebookF,
+  FaGooglePlay,
+  FaInstagram,
+  FaTiktok,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { recordBookingTransition, saveShowSelection } from "../FoodDrinksPage/BookingData.js";
 import { getCinemaShowtimesPageData } from "./CinemaShowtimes_data.js";
-
-// SVG Icons
-const StarIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" strokeWidth="1">
-    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-  </svg>
-);
-
-const PlusIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="12" y1="5" x2="12" y2="19" />
-    <line x1="5" y1="12" x2="19" y2="12" />
-  </svg>
-);
-
-const LocationPinIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 4, display: "inline-block", verticalAlign: "middle" }}>
-    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-    <circle cx="12" cy="10" r="3" />
-  </svg>
-);
-
-const ChevronDownIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="6 9 12 15 18 9" />
-  </svg>
-);
-
-const FilterSlidersIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="4" y1="21" x2="4" y2="14" />
-    <line x1="4" y1="10" x2="4" y2="3" />
-    <line x1="12" y1="21" x2="12" y2="12" />
-    <line x1="12" y1="8" x2="12" y2="3" />
-    <line x1="20" y1="21" x2="20" y2="16" />
-    <line x1="20" y1="12" x2="20" y2="3" />
-    <line x1="1" y1="14" x2="7" y2="14" />
-    <line x1="9" y1="8" x2="15" y2="8" />
-    <line x1="17" y1="16" x2="23" y2="16" />
-  </svg>
-);
-
-const CalendarIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-    <line x1="16" y1="2" x2="16" y2="6" />
-    <line x1="8" y1="2" x2="8" y2="6" />
-    <line x1="3" y1="10" x2="21" y2="10" />
-  </svg>
-);
-
-const ClockIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 3, display: "inline-block", verticalAlign: "middle" }}>
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
-  </svg>
-);
-
+import "./CinemaShowtimes.css";
 import csPoster1 from "../../assets/Movieherobg.png";
 import csPoster2 from "../../assets/movieheroleft.png";
 import csPoster3 from "../../assets/movieheroright.png";
 import csPoster4 from "../../assets/mustwatch2.png";
 import csPoster5 from "../../assets/mustwatch3.png";
 import csPoster6 from "../../assets/Dummyposter2.jpg";
-import movieBackdrop from "../../assets/Movieherobg.png";
 
-// High Quality Movie Posters
-const F1_POSTER = csPoster1;
-const F1_BACKDROP = movieBackdrop;
+const COMING_SOON_MOVIES = [csPoster1, csPoster2, csPoster3, csPoster4, csPoster5, csPoster6].map(
+  (poster, index) => ({
+    id: index + 1,
+    title: "The Dark Knight",
+    genre: "Action, Drama",
+    duration: "2h 2m",
+    release: "Releases March 15, 2025",
+    poster,
+  })
+);
 
-// Coming Soon Posters matching exact uploaded reference image
-const COMING_SOON_MOVIES = [
-  {
-    id: 1,
-    title: "The Dark Knight",
-    duration: "2h 2m",
-    genre: "Action, Drama",
-    release: "Releases March 15, 2025",
-    poster: csPoster1
-  },
-  {
-    id: 2,
-    title: "The Dark Knight",
-    duration: "2h 2m",
-    genre: "Action, Drama",
-    release: "Releases March 15, 2025",
-    poster: csPoster2
-  },
-  {
-    id: 3,
-    title: "The Dark Knight",
-    duration: "2h 2m",
-    genre: "Action, Drama",
-    release: "Releases March 15, 2025",
-    poster: csPoster3
-  },
-  {
-    id: 4,
-    title: "The Dark Knight",
-    duration: "2h 2m",
-    genre: "Action, Drama",
-    release: "Releases March 15, 2025",
-    poster: csPoster4
-  },
-  {
-    id: 5,
-    title: "The Dark Knight",
-    duration: "2h 2m",
-    genre: "Action, Drama",
-    release: "Releases March 15, 2025",
-    poster: csPoster5
-  },
-  {
-    id: 6,
-    title: "The Dark Knight",
-    duration: "2h 2m",
-    genre: "Action, Drama",
-    release: "Releases March 15, 2025",
-    poster: csPoster6
-  }
+const SOCIALS = [
+  { label: "Facebook", Icon: FaFacebookF, tone: "facebook" },
+  { label: "Instagram", Icon: FaInstagram, tone: "instagram" },
+  { label: "TikTok", Icon: FaTiktok, tone: "tiktok" },
+  { label: "YouTube", Icon: FaYoutube, tone: "youtube" },
+  { label: "X", Icon: FaXTwitter, tone: "x" },
 ];
+
+const formatDate = (value) => {
+  const date = new Date(`${value}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return { day: "", date: "", month: "" };
+  return {
+    day: date.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase(),
+    date: date.toLocaleDateString("en-US", { day: "2-digit" }),
+    month: date.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
+  };
+};
 
 export default function CinemaShowtimes() {
   const navigate = useNavigate();
@@ -133,17 +67,49 @@ export default function CinemaShowtimes() {
   const pageData = getCinemaShowtimesPageData(movieSlug, eventSlug);
   const contentSlug = movieSlug ?? eventSlug ?? "f1-the-movie";
   const contentPath = eventSlug ? `/event/${contentSlug}` : `/movie/${contentSlug}`;
-  const [selectedDate, setSelectedDate] = useState("today");
+
+  const [selectedDate, setSelectedDate] = useState(pageData.dates[0]?.key ?? "today");
   const [selectedFormatFilter, setSelectedFormatFilter] = useState("all");
   const [selectedCinema, setSelectedCinema] = useState("");
-  const [selectedTime, setSelectedTime] = useState("");
   const [selectedLocation, setSelectedLocation] = useState("Mumbai");
+  const [selectedSlot, setSelectedSlot] = useState(null); // { cardId, time }
+  const [showFullDescription, setShowFullDescription] = useState(false);
+  const [wishlist, setWishlist] = useState(false);
 
-  const handleContinueBooking = (cinema, time) => {
-    const selectedCinemaData = cinema || pageData.cinemas.find((item) => item.name === selectedCinema) || pageData.cinemas[0];
-    const selectedDateData = pageData.dates.find((item) => item.key === selectedDate) || pageData.dates[0];
-    const chosenTime = time || selectedTime || selectedCinemaData.times[0];
+  const dateTrackRef = useRef(null);
+  const comingTrackRef = useRef(null);
+  const filtersRef = useRef(null);
 
+  const cinemas = useMemo(
+    () =>
+      pageData.cinemas.filter((cinema) => {
+        const is3d = cinema.format.toLowerCase().includes("3d");
+        const formatMatch =
+          selectedFormatFilter === "all" ||
+          (selectedFormatFilter === "3d" ? is3d : !is3d);
+        return formatMatch && (!selectedCinema || cinema.name === selectedCinema);
+      }),
+    [pageData.cinemas, selectedFormatFilter, selectedCinema]
+  );
+
+  const cinemaNames = useMemo(
+    () => [...new Set(pageData.cinemas.map((cinema) => cinema.name))],
+    [pageData.cinemas]
+  );
+
+  const moveDate = (offset) => {
+    const index = pageData.dates.findIndex((item) => item.key === selectedDate);
+    const next = Math.max(0, Math.min(pageData.dates.length - 1, index + offset));
+    setSelectedDate(pageData.dates[next].key);
+    dateTrackRef.current?.children[next]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "nearest",
+      block: "nearest",
+    });
+  };
+
+  const continueBooking = (cinema, time) => {
+    const dateData = pageData.dates.find((item) => item.key === selectedDate) ?? pageData.dates[0];
     const showSelection = {
       contentSlug,
       eventId: pageData.id,
@@ -156,290 +122,290 @@ export default function CinemaShowtimes() {
         totalRatings: pageData.rating?.totalRatings,
       },
       imdbRating: pageData.rating?.average,
-      selectedDate: selectedDateData.value,
-      date: selectedDateData.value,
-      selectedTime: chosenTime,
-      time: chosenTime,
-      showtimes: selectedCinemaData.times,
-      event_venue_name: selectedCinemaData.name,
-      event_venue_location_address: selectedCinemaData.address,
-      cinema: selectedCinemaData.name,
-      format: selectedCinemaData.format,
+      selectedDate: dateData.value,
+      date: dateData.value,
+      selectedTime: time,
+      time,
+      showtimes: cinema.times,
+      event_venue_name: cinema.name,
+      event_venue_location_address: cinema.address,
+      cinema: cinema.name,
+      format: cinema.format,
       location: selectedLocation,
     };
 
     recordBookingTransition("showtimes", showSelection);
     saveShowSelection(showSelection);
-
     navigate(`${contentPath}/seat/select`);
   };
 
   return (
-    <div className="CinemaShowtimes_cinema-showtimes-page CinemaShowtimes_all CinemaShowtimes_div">
+    <div className="cs-page">
       <Navbar />
 
-      {/* ==========================================
-          SECTION 1: MOVIE HERO BANNER BACKDROP
-      ========================================== */}
-      <section className="CinemaShowtimes_movie-hero-section CinemaShowtimes_all CinemaShowtimes_section">
-        <div className="CinemaShowtimes_backdrop-image-container CinemaShowtimes_all CinemaShowtimes_div">
-            <img src={pageData.bannerImages?.[0] || F1_BACKDROP} alt={`${pageData.eventName} backdrop`} className="CinemaShowtimes_backdrop-img CinemaShowtimes_all CinemaShowtimes_img" />
-          <div className="CinemaShowtimes_backdrop-gradient-overlay CinemaShowtimes_all CinemaShowtimes_div"></div>
-        </div>
+      <section className="cs-hero">
+        <img className="cs-hero-bg" src={pageData.bannerImages?.[0] ?? csPoster1} alt="" aria-hidden="true" />
+        <div className="cs-hero-overlay" />
 
-        <div className="CinemaShowtimes_movie-hero-content-wrapper CinemaShowtimes_all CinemaShowtimes_div">
-          <div className="CinemaShowtimes_movie-poster-card CinemaShowtimes_all CinemaShowtimes_div">
-            <img src={pageData.bannerImages?.[1] || F1_POSTER} alt={`${pageData.eventName} poster`} className="CinemaShowtimes_poster-img CinemaShowtimes_all CinemaShowtimes_img" />
-          </div>
+        <div className="cs-container cs-hero-inner">
+          <img
+            className="cs-hero-poster"
+            src={pageData.bannerImages?.[1] ?? csPoster2}
+            alt={`${pageData.eventName} poster`}
+          />
 
-          <div className="CinemaShowtimes_movie-hero-info CinemaShowtimes_all CinemaShowtimes_div">
-            <h1 className="CinemaShowtimes_movie-hero-title CinemaShowtimes_all CinemaShowtimes_h1">{pageData.eventName}</h1>
+          <div className="cs-hero-copy">
+            <h1>{pageData.eventName}</h1>
 
-            <div className="CinemaShowtimes_movie-meta-pills CinemaShowtimes_all CinemaShowtimes_div">
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">{pageData.duration}</span>
-              <span className="CinemaShowtimes_meta-divider CinemaShowtimes_all CinemaShowtimes_span">|</span>
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">{pageData.ageLimit}</span>
-              <span className="CinemaShowtimes_meta-divider CinemaShowtimes_all CinemaShowtimes_span">|</span>
-              <span className="CinemaShowtimes_rating-pill CinemaShowtimes_all CinemaShowtimes_span">
-                <StarIcon /> {pageData.rating?.average}
-              </span>
+            <div className="cs-meta">
+              <span>{pageData.duration}</span>
+              <i aria-hidden="true" />
+              <span>{pageData.ageLimit}</span>
+              <i aria-hidden="true" />
+              <Star size={20} fill="#fcfc65" stroke="#fcfc65" aria-hidden="true" />
+              <span>{pageData.rating?.average}</span>
             </div>
 
-            <p className="CinemaShowtimes_movie-synopsis-text CinemaShowtimes_all CinemaShowtimes_p">
-              {pageData.description}
-              <button className="CinemaShowtimes_btn-more-details CinemaShowtimes_all CinemaShowtimes_button">More Details</button>
-            </p>
+            <p className={`cs-description ${showFullDescription ? "is-full" : ""}`}>{pageData.description}</p>
+            <button type="button" className="cs-more" onClick={() => setShowFullDescription((value) => !value)}>
+              {showFullDescription ? "Show Less" : "More Details"}
+            </button>
 
-            <button className="CinemaShowtimes_btn-add-to-list CinemaShowtimes_all CinemaShowtimes_button">
-              <PlusIcon />
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">Add to my list</span>
+            <button type="button" className="cs-wishlist" aria-pressed={wishlist} onClick={() => setWishlist((value) => !value)}>
+              <Bookmark size={17} fill="#ffffff" stroke="#ffffff" aria-hidden="true" />
+              {wishlist ? "Added to Wishlist" : "Add to Wishlist"}
             </button>
           </div>
         </div>
       </section>
 
-      <main className="CinemaShowtimes_showtimes-main-wrapper CinemaShowtimes_all CinemaShowtimes_main">
-        {/* ==========================================
-            SECTION 2: DATE SELECTOR BAR
-        ========================================== */}
-        <section className="CinemaShowtimes_date-selector-bar CinemaShowtimes_all CinemaShowtimes_section">
-          <button className="CinemaShowtimes_btn-filter-icon CinemaShowtimes_all CinemaShowtimes_button">
-            <FilterSlidersIcon />
-            <span className="CinemaShowtimes_all CinemaShowtimes_span">Filters</span>
-          </button>
-
+      <main className="cs-container cs-main">
+       
+        <section className="cs-dates" aria-label="Select show date">
           <button
-            className="CinemaShowtimes_nav-arrow-btn CinemaShowtimes_all CinemaShowtimes_button"
-            onClick={() => setSelectedDate(pageData.dates[Math.max(0, pageData.dates.findIndex((date) => date.key === selectedDate) - 1)].key)}
-          >&lt;</button>
-
-          <div className="CinemaShowtimes_dates-scroll-group CinemaShowtimes_all CinemaShowtimes_div">
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "today" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("today")}
-            >
-              {pageData.dates[0].day}
-            </button>
-
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "tomorrow" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("tomorrow")}
-            >
-              {pageData.dates[1].day}
-            </button>
-
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "thu10" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("thu10")}
-            >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[2].day}</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[2].label}</span>
-            </button>
-
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "fri11" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("fri11")}
-            >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[3].day}</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[3].label}</span>
-            </button>
-
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "sat12" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("sat12")}
-            >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[4].day}</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[4].label}</span>
-            </button>
-
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "sun13" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("sun13")}
-            >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[5].day}</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[5].label}</span>
-            </button>
-
-            <button
-              className={`CinemaShowtimes_date-pill ${selectedDate === "mon14" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedDate("mon14")}
-            >
-              <span className="CinemaShowtimes_day-name CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[6].day}</span>
-              <span className="CinemaShowtimes_day-val CinemaShowtimes_all CinemaShowtimes_span">{pageData.dates[6].label}</span>
-            </button>
-          </div>
-
-          <button
-            className="CinemaShowtimes_nav-arrow-btn CinemaShowtimes_all CinemaShowtimes_button"
-            onClick={() => setSelectedDate(pageData.dates[Math.min(pageData.dates.length - 1, pageData.dates.findIndex((date) => date.key === selectedDate) + 1)].key)}
-          >&gt;</button>
-
-          <button
-            className="CinemaShowtimes_btn-calendar-icon CinemaShowtimes_all CinemaShowtimes_button"
-            onClick={() => setSelectedDate(pageData.dates[(pageData.dates.findIndex((date) => date.key === selectedDate) + 1) % pageData.dates.length].key)}
+            type="button"
+            className="cs-tool-btn"
+            onClick={() => filtersRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
           >
-            <CalendarIcon />
-            <span className="CinemaShowtimes_all CinemaShowtimes_span">Calendar</span>
+            <SlidersHorizontal size={17} aria-hidden="true" />
+            <span>Filters</span>
+          </button>
+
+          <button type="button" className="cs-arrow-btn is-first" aria-label="Previous date" onClick={() => moveDate(-1)}>
+            <ChevronLeft size={18} />
+          </button>
+
+          <div className="cs-date-track" ref={dateTrackRef}>
+            {pageData.dates.map((item, index) => {
+              const parts = formatDate(item.value);
+              return (
+                <button
+                  type="button"
+                  key={item.key}
+                  className={`cs-date-btn ${selectedDate === item.key ? "is-active" : ""}`}
+                  onClick={() => setSelectedDate(item.key)}
+                >
+                  {index < 2 ? (
+                    <strong>{index === 0 ? "Today" : "Tomorrow"}</strong>
+                  ) : (
+                    <>
+                      <small>{parts.day}</small>
+                      <strong>{parts.date}</strong>
+                      <small>{parts.month}</small>
+                    </>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <button type="button" className="cs-arrow-btn" aria-label="Next date" onClick={() => moveDate(1)}>
+            <ChevronRight size={18} />
+          </button>
+
+          <button type="button" className="cs-tool-btn" onClick={() => moveDate(1)}>
+            <CalendarDays size={17} aria-hidden="true" />
+            <span>Calendar</span>
           </button>
         </section>
 
-        {/* ==========================================
-            SECTION 3: LOCATION & FORMAT FILTER ROW
-        ========================================== */}
-        <section className="CinemaShowtimes_location-filter-section CinemaShowtimes_all CinemaShowtimes_section">
-          <div className="CinemaShowtimes_dropdowns-row CinemaShowtimes_all CinemaShowtimes_div">
-            <div className="CinemaShowtimes_select-dropdown-box CinemaShowtimes_all CinemaShowtimes_div">
-              <span className="CinemaShowtimes_dropdown-label CinemaShowtimes_all CinemaShowtimes_span">Select location</span>
-              <button
-                type="button"
-                className="CinemaShowtimes_dropdown-trigger CinemaShowtimes_all CinemaShowtimes_div"
-                onClick={() => setSelectedLocation((location) => location === "Mumbai" ? "Delhi" : "Mumbai")}
-              >
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">{selectedLocation}</span>
-                <ChevronDownIcon />
-              </button>
-            </div>
+        <section className="cs-filters" ref={filtersRef} aria-label="Cinema filters">
+          <label>
+            <span>Select location</span>
+            <span className="cs-select-wrap">
+              <select value={selectedLocation} onChange={(event) => setSelectedLocation(event.target.value)}>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+              </select>
+              <ChevronDown size={16} aria-hidden="true" />
+            </span>
+          </label>
 
-            <div className="CinemaShowtimes_select-dropdown-box CinemaShowtimes_all CinemaShowtimes_div">
-              <span className="CinemaShowtimes_dropdown-label CinemaShowtimes_all CinemaShowtimes_span">Select Cinema</span>
-              <button
-                type="button"
-                className="CinemaShowtimes_dropdown-trigger CinemaShowtimes_all CinemaShowtimes_div"
-                onClick={() => setSelectedCinema((cinema) => cinema ? "" : pageData.cinemas[0].name)}
+          <label>
+            <span>Select Cinema</span>
+            <span className="cs-select-wrap">
+              <select
+                value={selectedCinema}
+                onChange={(event) => {
+                  setSelectedCinema(event.target.value);
+                  setSelectedSlot(null);
+                }}
               >
-                <span className="CinemaShowtimes_all CinemaShowtimes_span">{selectedCinema || "Any Cinema"}</span>
-                <ChevronDownIcon />
-              </button>
-            </div>
-          </div>
-
-          <div className="CinemaShowtimes_format-tabs-row CinemaShowtimes_all CinemaShowtimes_div">
-            <button
-              className={`CinemaShowtimes_tab-btn ${selectedFormatFilter === "all" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedFormatFilter("all")}
-            >
-              All
-            </button>
-            <button
-              className={`CinemaShowtimes_tab-btn ${selectedFormatFilter === "standard" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedFormatFilter("standard")}
-            >
-              Standard
-            </button>
-            <button
-              className={`CinemaShowtimes_tab-btn ${selectedFormatFilter === "3d" ? "CinemaShowtimes_active" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-              onClick={() => setSelectedFormatFilter("3d")}
-            >
-              3D
-            </button>
-          </div>
+                <option value="">Any Cinema</option>
+                {cinemaNames.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={16} aria-hidden="true" />
+            </span>
+          </label>
         </section>
 
-        {/* ==========================================
-            SECTION 4: THEATER CARDS LIST
-        ========================================== */}
-        <section className="CinemaShowtimes_theaters-list-container CinemaShowtimes_all CinemaShowtimes_section">
-          {pageData.cinemas
-            .filter((cinema) => selectedFormatFilter === "all" || cinema.format.toLowerCase().includes(selectedFormatFilter))
-            .map((cinema) => (
-              <div className="CinemaShowtimes_theater-card CinemaShowtimes_all CinemaShowtimes_div" key={`${cinema.name}-${cinema.distance}`}>
-                <div className="CinemaShowtimes_theater-card-header CinemaShowtimes_all CinemaShowtimes_div">
-                  <div className="CinemaShowtimes_all CinemaShowtimes_div">
-                    <h3 className="CinemaShowtimes_theater-name CinemaShowtimes_all CinemaShowtimes_h3">{cinema.name}</h3>
-                    <p className="CinemaShowtimes_theater-address CinemaShowtimes_all CinemaShowtimes_p">
-                      <LocationPinIcon /> {cinema.address}
+        <div className="cs-tabs" role="group" aria-label="Format">
+          {[
+            ["all", "All"],
+            ["standard", "Standard"],
+            ["3d", "3D"],
+          ].map(([key, label]) => (
+            <button
+              type="button"
+              key={key}
+              className={selectedFormatFilter === key ? "is-active" : ""}
+              aria-pressed={selectedFormatFilter === key}
+              onClick={() => {
+                setSelectedFormatFilter(key);
+                setSelectedSlot(null);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <section className="cs-cinemas" aria-label="Showtimes">
+          {cinemas.length === 0 && <p className="cs-empty">No shows match these filters.</p>}
+
+          {cinemas.map((cinema, index) => {
+            const cardId = `${index}-${cinema.name}-${cinema.distance}`;
+            const chosenTime = selectedSlot?.cardId === cardId ? selectedSlot.time : null;
+
+            return (
+              <div className="cs-cinema-pair" key={cardId}>
+                <div className="cs-cinema-head">
+                  <div>
+                    <h3>{cinema.name}</h3>
+                    <p>
+                      <MapPin size={18} aria-hidden="true" />
+                      <span>{cinema.address}</span>
                     </p>
                   </div>
-                  <span className="CinemaShowtimes_distance-badge CinemaShowtimes_all CinemaShowtimes_span">{cinema.distance}</span>
+                  <strong>{cinema.distance.replace(/mi$/i, "Mi")}</strong>
                 </div>
 
-                <div className="CinemaShowtimes_format-subhead CinemaShowtimes_all CinemaShowtimes_div">{cinema.format}</div>
-                <p className="CinemaShowtimes_amenities-text CinemaShowtimes_all CinemaShowtimes_p">
-                  Reserved seating · Closed caption · Accessibility devices available
-                </p>
+                <div className="cs-cinema-show">
+                  <h4>{cinema.format}</h4>
+                  <p>Reserved seating · Closed caption · Accessibility devices available</p>
 
-                <div className="CinemaShowtimes_slots-and-cta-row CinemaShowtimes_all CinemaShowtimes_div">
-                  <div className="CinemaShowtimes_time-slots-group CinemaShowtimes_all CinemaShowtimes_div">
-                    {cinema.times.map((time) => (
-                      <button
-                        key={time}
-                        className={`CinemaShowtimes_slot-pill ${selectedTime === time && selectedCinema === cinema.name ? "CinemaShowtimes_active-slot" : ""} CinemaShowtimes_all CinemaShowtimes_button`}
-                        onClick={() => {
-                          setSelectedCinema(cinema.name);
-                          setSelectedTime(time);
-                        }}
-                      >
-                        {time}
-                      </button>
-                    ))}
+                  <div className="cs-slot-row">
+                    <div className="cs-slots">
+                      {cinema.times.map((time) => (
+                        <button
+                          type="button"
+                          key={time}
+                          className={chosenTime === time ? "is-selected" : ""}
+                          aria-pressed={chosenTime === time}
+                          onClick={() => setSelectedSlot({ cardId, time })}
+                        >
+                          {time}
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="cs-continue"
+                      disabled={!chosenTime}
+                      onClick={() => continueBooking(cinema, chosenTime)}
+                    >
+                      Continue
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </button>
                   </div>
-
-                  <button className="CinemaShowtimes_btn-continue-cta CinemaShowtimes_all CinemaShowtimes_button" onClick={() => handleContinueBooking(cinema)}>
-                    <span className="CinemaShowtimes_all CinemaShowtimes_span">Continue</span>
-                    <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
-                  </button>
                 </div>
               </div>
-            ))}
+            );
+          })}
         </section>
 
-        {/* ==========================================
-            SECTION 5: COMING SOON CAROUSEL
-        ========================================== */}
-        <section className="CinemaShowtimes_coming-soon-section CinemaShowtimes_all CinemaShowtimes_section">
-          <div className="CinemaShowtimes_coming-soon-header CinemaShowtimes_all CinemaShowtimes_div">
-            <h2 className="CinemaShowtimes_all CinemaShowtimes_h2">Coming Soon</h2>
-            <button className="CinemaShowtimes_btn-view-all CinemaShowtimes_all CinemaShowtimes_button">
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">View all</span>
-              <span className="CinemaShowtimes_all CinemaShowtimes_span">&gt;</span>
+        <section className="cs-coming">
+          <div className="cs-coming-heading">
+            <h2>Coming Soon</h2>
+            <button
+              type="button"
+              onClick={() => comingTrackRef.current?.scrollBy({ left: 380, behavior: "smooth" })}
+            >
+              View all
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="CinemaShowtimes_coming-soon-grid CinemaShowtimes_all CinemaShowtimes_div">
+          <div className="cs-coming-track" ref={comingTrackRef}>
             {COMING_SOON_MOVIES.map((movie) => (
-              <div key={movie.id} className="CinemaShowtimes_coming-movie-card CinemaShowtimes_all CinemaShowtimes_div">
-                <div className="CinemaShowtimes_movie-poster-wrap CinemaShowtimes_all CinemaShowtimes_div">
-                  <img src={movie.poster} alt={movie.title} className="CinemaShowtimes_cs-poster-img CinemaShowtimes_all CinemaShowtimes_img" />
-                </div>
-                <div className="CinemaShowtimes_coming-movie-info CinemaShowtimes_all CinemaShowtimes_div">
-                  <div className="CinemaShowtimes_cs-header-title-row CinemaShowtimes_all CinemaShowtimes_div">
-                    <h4 className="CinemaShowtimes_cs-movie-title CinemaShowtimes_all CinemaShowtimes_h4">{movie.title}</h4>
-                    <span className="CinemaShowtimes_cs-duration CinemaShowtimes_all CinemaShowtimes_span">
-                      <ClockIcon /> {movie.duration}
+              <article className="cs-coming-card" key={movie.id}>
+                <img src={movie.poster} alt={movie.title} loading="lazy" />
+                <div className="cs-coming-details">
+                  <div className="cs-coming-title">
+                    <strong>{movie.title}</strong>
+                    <span>
+                      <Clock3 size={12} aria-hidden="true" />
+                      {movie.duration}
                     </span>
                   </div>
-                  <div className="CinemaShowtimes_cs-genre CinemaShowtimes_all CinemaShowtimes_div">{movie.genre}</div>
-                  <div className="CinemaShowtimes_cs-release CinemaShowtimes_all CinemaShowtimes_div">{movie.release}</div>
+                  <p>{movie.genre}</p>
+                  <small>{movie.release}</small>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
-
       </main>
+
+      <div className="cs-social">
+        <div className="cs-container cs-social-inner">
+          <div className="cs-social-group">
+            <strong>Follow Us On</strong>
+            <span className="cs-social-icons">
+              {SOCIALS.map(({ label, Icon, tone }) => (
+                <span key={label} className={`cs-soc is-${tone}`} role="img" aria-label={label}>
+                  <Icon size={11} />
+                </span>
+              ))}
+            </span>
+          </div>
+
+          <div className="cs-social-group">
+            <strong>Get EventsFare App</strong>
+            <span className="cs-store">
+              <FaApple size={22} aria-hidden="true" />
+              <span>
+                <small>Download on the</small>
+                App Store
+              </span>
+            </span>
+            <span className="cs-store">
+              <FaGooglePlay size={18} aria-hidden="true" />
+              <span>
+                <small>GET IT ON</small>
+                Google Play
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
 
       <Footer />
     </div>
   );
 }
-

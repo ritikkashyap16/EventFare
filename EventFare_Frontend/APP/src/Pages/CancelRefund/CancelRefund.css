@@ -451,3 +451,70 @@
 }
 
 
+
+/* FIX: Cancel Refund embedded page */
+
+.CancelRefund_cancel-refund-page.CancelRefund_embedded {
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  transform: none;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.CancelRefund_embedded
+.CancelRefund_cancel-refund-main-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.CancelRefund_embedded
+.CancelRefund_cancel-refund-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 20px;
+}
+
+/* Refund radio button */
+
+.CancelRefund_radio-indicator {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.CancelRefund_active-radio-outer {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d2e038;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.CancelRefund_active-radio-inner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d2e038;
+  display: block;
+}
+
+.CancelRefund_radio-unselected {
+  border-color: #555568;
+}
+
+.CancelRefund_radio-selected {
+  border-color: #d2e038;
+}
+
+@media (max-width: 1100px) {
+  .CancelRefund_embedded
+  .CancelRefund_cancel-refund-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

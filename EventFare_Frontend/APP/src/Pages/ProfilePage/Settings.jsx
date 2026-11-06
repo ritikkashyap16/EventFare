@@ -1,14 +1,16 @@
 import NotificationSettings from "./NotificationSettings";
 import PrivacySettings from "./PrivacySettings";
+import { useSettings } from "./settingsData";
 
 const SettingsPage = () => {
+  // One shared state for both cards, so a save always sends every setting
+  const { settings, toggleSetting } = useSettings();
+
   return (
-    <main className="w-full min-h-screen bg-transparent  py-[2vh] text-white">
-      <div className="w-full max-w-[100%] mx-auto space-y-[1.8vh]">
-        <NotificationSettings />
-        <PrivacySettings />
-      </div>
-    </main>
+    <div className="flex w-full flex-col gap-4 text-white">
+      <NotificationSettings settings={settings} toggleSetting={toggleSetting} />
+      <PrivacySettings settings={settings} toggleSetting={toggleSetting} />
+    </div>
   );
 };
 

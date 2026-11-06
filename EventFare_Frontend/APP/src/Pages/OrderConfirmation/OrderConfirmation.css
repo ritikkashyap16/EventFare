@@ -4,7 +4,6 @@
   width: 133.333333%;
 }
 
-/* Page container & background */
 .OrderConfirmation_order-confirmation-page {
   min-height: 100vh;
   background-color:#0b0b10;
@@ -27,7 +26,6 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
 }
 
-/* 2-column grid layout */
 .OrderConfirmation_confirmation-grid {
   display: grid;
   grid-template-columns: 410px 1fr;
@@ -35,14 +33,12 @@
   align-items: start;
 }
 
-/* LEFT COLUMN */
 .OrderConfirmation_confirmation-left {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Movie Summary Card */
 .OrderConfirmation_movie-summary-card {
   background: #161622;
   border: 1px solid #252538;
@@ -110,7 +106,6 @@
   line-height: 1.4;
 }
 
-/* Show details grid row */
 .OrderConfirmation_show-grid-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1.2fr;
@@ -142,7 +137,6 @@
   color: #ffffff;
 }
 
-/* QR Code Card */
 .OrderConfirmation_qr-code-card {
   background: #161622;
   border: 1px solid #252538;
@@ -173,7 +167,6 @@
   align-items: center;
 }
 
-/* Important Disclaimer Card */
 .OrderConfirmation_important-disclaimer-card {
   background: #161622;
   border: 1px solid #252538;
@@ -198,7 +191,6 @@
   margin: 0;
 }
 
-/* RIGHT COLUMN */
 .OrderConfirmation_confirmation-right {
   display: flex;
   flex-direction: column;
@@ -242,7 +234,6 @@
   font-weight: 600;
 }
 
-/* Customer info list */
 .OrderConfirmation_customer-info-list {
   display: flex;
   flex-direction: column;
@@ -266,7 +257,6 @@
   font-weight: 500;
 }
 
-/* Tickets & Order Details */
 .OrderConfirmation_tickets-section {
   display: flex;
   flex-direction: column;
@@ -311,7 +301,6 @@
   font-weight: 700;
 }
 
-/* Total Price Row */
 .OrderConfirmation_total-price-row {
   display: flex;
   justify-content: space-between;
@@ -332,7 +321,6 @@
   color: #ffffff;
 }
 
-/* Action Buttons */
 .OrderConfirmation_action-buttons-wrap {
   display: flex;
   flex-direction: column;
@@ -413,7 +401,6 @@
   cursor: not-allowed;
 }
 
-/* Cancel Modal Backdrop */
 .OrderConfirmation_cancel-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -475,12 +462,56 @@
   cursor: pointer;
 }
 
-/* Responsive Media Queries */
 @media (max-width: 900px) {
   .OrderConfirmation_confirmation-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
 }
+
+.OrderConfirmation_order-confirmation-page.OrderConfirmation_embedded {
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  max-width: 100%;
+  transform: none;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.OrderConfirmation_embedded
+.OrderConfirmation_confirmation-container-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.OrderConfirmation_embedded
+.OrderConfirmation_confirmation-grid {
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.OrderConfirmation_cancel-modal-backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.OrderConfirmation_cancel-modal-card {
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1100px) {
+  .OrderConfirmation_embedded
+  .OrderConfirmation_confirmation-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 
 

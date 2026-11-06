@@ -1,28 +1,15 @@
-// Navbarlinks.js
 export const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "Events", href: "#events" },
+  { label: "Artist", href: "#artists" },
   {
-    label: "Home",
-    href: "#home",
-    hasDropdown: false,
-  },
-  {
-    label: "Category",
-    href: "#category",
-    hasDropdown: true, // example: could expand into subcategories
-  },
-  {
-    label: "Events",
-    href: "#events",
-    hasDropdown: true,
-  },
-  {
-    label: "Sports",
-    href: "#sports",
-    hasDropdown: false,
-  },
-  {
-    label: "Location",
-    href: "#location",
-    hasDropdown: false,
+    label: "Info",
+    href: "#info",
+    
+    children: [
+      { label: "About us", href: "/about" },
+      { label: "Contact", href: "/contact" },
+      { label: "FAQs", href: "/faq" },
+    ],
   },
 ];

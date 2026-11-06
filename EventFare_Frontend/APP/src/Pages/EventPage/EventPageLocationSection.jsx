@@ -1,246 +1,62 @@
 import { useContext } from "react";
 import { EventContext } from "./EventPageProvider.jsx";
-import {
-  PlaceOutlinedIcon,
-  DirectionsWalkIcon,
-  TrainIcon,
-  LocalParkingIcon,
-  RestaurantOutlinedIcon,
-  AccessibleOutlinedIcon,
-  LocationOnIcon,
-  CalendarTodayOutlinedIcon,
-  AccessTimeOutlinedIcon,
-  TranslateOutlinedIcon,
-  TheaterComedyIcon,
-  Groups2OutlinedIcon,
-  NoAccountsIcon,
-  DirectionsIcon,
-  DirectionsCarOutlinedIcon,
-  LocationOnOutlinedIcon,
-} from "./EventIcons.js";
-
+import { MapPin, Car, Accessibility, UtensilsCrossed, TrainFront, CalendarDays, Clock3, Users, Languages, Check, X } from "lucide-react";
 
 export default function EventPageLocationSection() {
   const { eventData } = useContext(EventContext);
-
   if (!eventData) return null;
-
+  const { venue } = eventData;
+  const mapsUrl = venue?.location?.googleMapLink;
+  const openMaps = () => {
+    if (!mapsUrl) return;
+    window.open(mapsUrl, "_blank", "noopener,noreferrer");
+  };
+  const facilities = [
+    { icon: Car, label: "Parking", value: venue?.facilities?.parking },
+    { icon: Accessibility, label: "Accessibility", value: venue?.facilities?.wheelchairAccessibility },
+    { icon: UtensilsCrossed, label: "Food", value: venue?.facilities?.food },
+    { icon: TrainFront, label: "Metro", value: venue?.facilities?.metroStation },
+  ];
   return (
-    <section className="w-full px-[6vw] py-[6vh] bg-black text-white">
-      {/* Heading */}
-      <div className="flex justify-between items-center mb-[2vh] w-[98%] ">
-        <div>
-          <h2 className="text-[2vw] font-semibold">Location & Venue</h2>
-        </div>
-
-        <button className="text-[#F84464] font-medium hover:underline">
-           <LocationOnOutlinedIcon fontSize="small" className="mr-[1px]"/> Get Directions
-        </button>
-      </div>
- <hr className="mb-2 text-gray-600 h-3"/>
-      {/* Content */}
-      <div className="flex justify-between">
-
-        {/* LEFT MAP */}
-        <div className="relative w-[65%] h-[70vh] rounded-[5px] overflow-hidden">
-
-          <img
-            src="https://images.unsplash.com/photo-1524661135-423995f22d0b"
-            alt="Venue Map"
-            className="w-full h-full object-cover"
-          />
-
-          {/* Metro */}
-          <div className="absolute top-[15%] left-[18%] flex items-center gap-2 bg-white text-black rounded-full px-3 py-1 shadow-lg">
-            <TrainIcon fontSize="small" />
-            <span className="text-sm">Metro</span>
-          </div>
-
-          {/* Parking */}
-          <div className="absolute bottom-[18%] right-[12%] flex items-center gap-2 bg-white text-black rounded-full px-3 py-1 shadow-lg">
-            <LocalParkingIcon fontSize="small" />
-            <span className="text-sm">Parking</span>
-          </div>
-
-          {/* Walking Info */}
-          <div className="absolute top-[38%] left-[34%] bg-yellow-400 text-black px-3 py-1 rounded-full text-sm font-medium shadow-lg">
-            🚶 8 min walk
-          </div>
-
-          {/* Venue Card */}
-          <div className="absolute bottom-6 left-6 bg-white text-black rounded-xl shadow-xl p-4 w-[320px]">
-
-            <p className="text-xs uppercase text-gray-500 font-medium">
-              Event Venue
-            </p>
-
-            <h3 className="text-lg font-semibold mt-1">
-              {eventData.eventName}
-            </h3>
-
-            <div className="flex items-center gap-2 text-gray-600 mt-2">
-              <LocationOnIcon fontSize="small" />
-              <span className="text-sm">
-                DY Patil Stadium, Navi Mumbai
-              </span>
+    <section className="bg-[#03040b] py-10 text-white sm:py-14">
+      <div className="mx-auto w-[86%] max-w-[1440px]">
+        <h2 className="border-b border-[#34343c] pb-3 text-xl font-semibold sm:text-2xl">Venue &amp; Location</h2>
+        <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,2.1fr)_minmax(280px,0.9fr)]">
+          <div className="relative min-h-[280px] overflow-hidden rounded-lg border border-[#22232a] bg-[#0c0d15] sm:min-h-[380px]">
+            <div className="absolute inset-0 opacity-60" style={{ backgroundImage: "linear-gradient(#22232f 1px,transparent 1px),linear-gradient(90deg,#22232f 1px,transparent 1px)", backgroundSize: "70px 70px" }} />
+            <div className="absolute left-[12%] top-[30%] h-3 w-[80%] bg-[#1b1c2a]" />
+            <div className="absolute left-[40%] top-[5%] h-[90%] w-3 bg-[#1b1c2a]" />
+            <div className="absolute left-[26%] top-[60%] h-3 w-[70%] bg-[#1b1c2a]" />
+            <div className="absolute left-1/2 top-[38%] -translate-x-1/2 rounded-md border border-yellow-500/70 bg-[#453515] px-4 py-3 text-center text-xs text-yellow-200 shadow-lg">
+              <MapPin size={18} className="mx-auto mb-1 text-yellow-400" />{venue?.name}
             </div>
-
+            <div className="absolute bottom-4 left-4 rounded-md border border-white/10 bg-[#171820] px-3 py-2 text-xs text-gray-300">{venue?.facilities?.metroInstructions ?? "Nearby transit information"}</div>
+          </div>
+          <div className="flex flex-col rounded-lg border border-[#25252d] bg-[#17171d] p-4 sm:p-5">
+            <h3 className="text-lg font-semibold">{venue?.name}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#9a9aa6]">{venue?.address}</p>
+            <div className="my-4 border-t border-[#303039]" />
+            <div className="space-y-3">
+              {facilities.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="flex items-start gap-2 text-xs">
+                  <Icon size={15} className="mt-0.5 shrink-0 text-[#d0d534]" />
+                  <span className="w-24 shrink-0 text-[#b8b8c2]">{label}</span>
+                  <span className="min-w-0 flex-1 text-[#e4e4e8]">{value || "Not specified"}</span>
+                  {value ? <Check size={14} className="shrink-0 text-green-500" /> : <X size={14} className="shrink-0 text-red-500" />}
+                </div>
+              ))}
+            </div>
+            <div className="my-4 border-t border-[#303039]" />
+            <div className="space-y-2 text-xs text-[#b8b8c2]">
+              <p className="flex items-center gap-2"><CalendarDays size={14} /> {eventData.date}</p>
+              <p className="flex items-center gap-2"><Clock3 size={14} /> Show starts at {eventData.time}</p>
+              <p className="flex items-center gap-2"><Users size={14} /> Age Limit: {eventData.ageLimit}</p>
+              <p className="flex items-center gap-2"><Languages size={14} /> {eventData.language} · {eventData.genre}</p>
+            </div>
+            <button type="button" disabled={!mapsUrl} onClick={openMaps} className="mt-5 flex min-h-10 items-center justify-center gap-2 rounded-md bg-[#b92a28] px-3 text-xs font-semibold transition hover:bg-[#d13734] disabled:opacity-50"><MapPin size={15} /> Open in Maps</button>
           </div>
         </div>
-
-      {/* RIGHT CARD */}
-{/* ===================== RIGHT CARD ===================== */}
-<div className="w-[32%] h-fit bg-[#18181D] border border-[#2B2B35] rounded-[5px] px-8 py-4 flex flex-col">
-
-  {/* ---------- Venue ---------- */}
-  <div>
-    <h3 className="text-[1.8rem] font-semibold leading-tight">
-      {eventData.venue.name}
-    </h3>
-
-    <p className="mt-5 text-[0.95rem] leading-7 text-[#9B9BAA]">
-      {eventData.venue.address}
-    </p>
-  </div>
-
-  {/* Divider */}
-  <div className="my-8 h-px bg-[#30303A]" />
-
-  {/* ---------- Facilities ---------- */}
-  <div className="space-y-5">
-
-    <div className="flex items-start">
-      <DirectionsCarOutlinedIcon
-        className="text-cyan-400 mt-1 mr-5"
-        fontSize="small"
-      />
-
-      <p className="w-[120px] text-[#CFCFD6] text-[15px]">
-        Parking
-      </p>
-
-      <p className="flex-1 text-right text-[15px] text-white leading-6">
-        {eventData.venue.facilities.parking}
-      </p>
-    </div>
-
-    <div className="flex items-start">
-      <AccessibleOutlinedIcon
-        className="text-cyan-400 mt-1 mr-5"
-        fontSize="small"
-      />
-
-      <p className="w-[120px] text-[#CFCFD6] text-[15px]">
-        Accessibility
-      </p>
-
-      <p className="flex-1 text-right text-[15px] text-white leading-6">
-        {eventData.venue.facilities.wheelchairAccessibility}
-      </p>
-    </div>
-
-    <div className="flex items-start">
-      <RestaurantOutlinedIcon
-        className="text-cyan-400 mt-1 mr-5"
-        fontSize="small"
-      />
-
-      <p className="w-[120px] text-[#CFCFD6] text-[15px]">
-        Food
-      </p>
-
-      <p className="flex-1 text-right text-[15px] text-white leading-6">
-        {eventData.venue.facilities.food}
-      </p>
-    </div>
-
-    <div className="flex items-start">
-      <PlaceOutlinedIcon
-        className="text-cyan-400 mt-1 mr-5"
-        fontSize="small"
-      />
-
-      <p className="w-[120px] text-[#CFCFD6] text-[15px]">
-        Metro
-      </p>
-
-      <p className="flex-1 text-right text-[15px] text-white leading-6">
-        {eventData.venue.facilities.metroStation}
-      </p>
-    </div>
-
-  </div>
-
-  {/* Divider */}
-  <div className="my-8 h-px bg-[#30303A]" />
-
-  {/* ---------- Event Details ---------- */}
-  <div className="space-y-5">
-
-    <div className="flex items-center">
-      <CalendarTodayOutlinedIcon
-        className="text-[#9B9BAA] mr-5"
-        fontSize="small"
-      />
-
-      <p className="text-[15px]">
-        {eventData.date}
-      </p>
-    </div>
-
-    <div className="flex items-center">
-      <AccessTimeOutlinedIcon
-        className="text-[#9B9BAA] mr-5"
-        fontSize="small"
-      />
-
-      <p className="text-[15px]">
-        Show starts at {eventData.time}
-      </p>
-    </div>
-
-    <div className="flex items-center">
-      <Groups2OutlinedIcon
-        className="text-[#9B9BAA] mr-5"
-        fontSize="small"
-      />
-
-      <p className="text-[15px]">
-        Age Limit : {eventData.ageLimit}
-      </p>
-    </div>
-
-    <div className="flex items-center">
-      <TranslateOutlinedIcon
-        className="text-[#9B9BAA] mr-5"
-        fontSize="small"
-      />
-
-      <p className="text-[15px]">
-        {eventData.language} • {eventData.genre}
-      </p>
-    </div>
-
-  </div>
-
-  {/* Spacer */}
-  <div className="flex-1" />
-
-  {/* ---------- Button ---------- */}
-  <button
-    onClick={() =>
-      window.open(
-        eventData.venue.location.googleMapLink,
-        "_blank"
-      )
-    }
-    className="mt-8 h-[56px] rounded-xl bg-[#E53935] hover:bg-[#d32f2f] transition-all duration-200 flex items-center justify-center gap-3 font-semibold text-white"
-  >
-    <LocationOnOutlinedIcon />
-    Open in Maps
-  </button>
-
-</div>   </div>
+      </div>
     </section>
   );
 }

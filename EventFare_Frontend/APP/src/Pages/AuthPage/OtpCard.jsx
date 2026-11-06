@@ -1,59 +1,42 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { verifyOtp } from "./AuthPage_data";
+import { signin, verifyOtp } from "./AuthPage_data";
 import OtpInput from "../../components/OtpInput.jsx";
 
-const OTP_EXPIRY_SECONDS = 30;
+const OTP_LENGTH = 4;
+const RESEND_SECONDS = 30;
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export default function OtpCard({ userData, onBack, onVerified }) {
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [timeLeft, setTimeLeft] = useState(OTP_EXPIRY_SECONDS);
+  const [message, setMessage] = useState({ type: "", text: "" });
+  const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS);
 
-  // OTP TIMER
+  // Resend countdown
   useEffect(() => {
-    if (timeLeft <= 0) return;
+    if (secondsLeft <= 0) return undefined;
+    const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [secondsLeft]);
 
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+  const canResend = secondsLeft <= 0;
 
-    return () => clearInterval(timer);
-  }, [timeLeft]);
-
-  // FORMAT TIMER (e.g. 0:30)
-  const formatTime = (seconds) => {
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
-    return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
-  };
-
-  // VERIFY OTP
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!/^\d{4}$/.test(otp)) {
-      setMessage("Please enter the complete 4-digit code.");
+    if (otp.length !== OTP_LENGTH) {
+      setMessage({ type: "error", text: "Please enter the complete OTP" });
       return;
     }
 
     setLoading(true);
-    setMessage("");
+    setMessage({ type: "", text: "" });
 
     try {
-      const response = await verifyOtp({
-        otp,
-        ...userData,
-      });
-
-      setLoading(false);
+      const response = await verifyOtp({ otp, ...userData });
 
       if (response.success) {
         onVerified({
@@ -62,101 +45,93 @@ export default function OtpCard({ userData, onBack, onVerified }) {
         });
         return;
       }
-
-      setMessage(response.message || "Invalid OTP code");
-    } catch (err) {
+      setMessage({ type: "error", text: response.message || "Invalid OTP. Please try again." });
+    } catch {
+      setMessage({ type: "error", text: "Could not verify the OTP. Please try again." });
+    } finally {
       setLoading(false);
-      setMessage("Verification failed. Please try again.");
     }
   };
 
-  // RESEND OTP
-  const handleResend = () => {
-    if (timeLeft > 0) return;
+  const handleResend = async () => {
+    if (!canResend) return;
 
-    setOtp("");
-    setMessage("OTP resent successfully");
-    setTimeLeft(OTP_EXPIRY_SECONDS);
+    try {
+      await signin(userData); // sends a fresh OTP
+      setOtp("");
+      setSecondsLeft(RESEND_SECONDS);
+      setMessage({ type: "info", text: "OTP resent successfully" });
+    } catch {
+      setMessage({ type: "error", text: "Could not resend the OTP. Please try again." });
+    }
   };
 
   return (
-    <div className="w-full max-w-sm flex flex-col items-center justify-center text-white">
-      {/* LOGO */}
-      <div className="mb-7">
-        <img
-          src="/images/logo.svg"
-          alt="Events Fare"
-          className="h-8 w-auto object-contain"
-        />
-      </div>
+    <div className="w-full max-w-[362px] text-white">
+      <img src="/images/logo.svg" alt="EventsFare" className="mx-auto h-12 w-auto" />
 
-      {/* HEADING */}
-      <h1 className="text-2xl font-bold text-white mb-2">Enter OTP</h1>
-
-      {/* SUBTITLE */}
-      <p className="text-xs text-zinc-400 mb-7 text-center">
-        Enter the 4-digit code sent to your number.
+      <h1 className="mt-7 text-center text-2xl font-semibold text-[#e8e8ec]">Enter OTP</h1>
+      <p className="mt-5 text-center text-base text-[#d8d8dd]">
+        Enter the {OTP_LENGTH}-digit code sent to your number.
       </p>
 
-      <form onSubmit={handleSubmit} className="w-full space-y-6">
-        {/* OTP INPUT BOXES */}
+      <form onSubmit={handleSubmit} noValidate className="mt-8">
         <OtpInput
+          length={OTP_LENGTH}
           value={otp}
           onChange={(value) => {
             setOtp(value);
-            setMessage("");
+            setMessage({ type: "", text: "" });
           }}
-          length={4}
         />
 
-        {/* TIMER AND RESEND ROW */}
-        <div className="w-full flex items-center justify-between text-xs px-1">
-          <div className="flex items-center gap-1.5 text-zinc-500">
-            <span>Didn't receive the code?</span>
-            <span className="text-zinc-400 font-medium">
-              {formatTime(timeLeft)}
-            </span>
-          </div>
+        <div className="mt-5 flex items-center justify-between text-sm">
+          <span className="text-[#9797aa]">
+            Didn&apos;t receive the code?{" "}
+            {!canResend && (
+              <span className="text-[#454555]">0:{String(secondsLeft).padStart(2, "0")}</span>
+            )}
+          </span>
 
           <button
             type="button"
             onClick={handleResend}
-            disabled={timeLeft > 0}
-            className={`${
-              timeLeft > 0
-                ? "text-zinc-600 cursor-not-allowed"
-                : "text-zinc-400 hover:text-white cursor-pointer font-medium"
-            } transition`}
+            disabled={!canResend}
+            className={`cursor-pointer border-0 bg-transparent p-0 text-sm transition-colors disabled:cursor-not-allowed disabled:text-[#454555] ${
+              canResend ? "text-[#fcfc65]" : ""
+            } ${focusRing}`}
           >
             Resend
           </button>
         </div>
 
-        {/* MESSAGE */}
-        {message && (
-          <p className="text-center text-xs text-red-400 mt-2">{message}</p>
+        {message.text && (
+          <p
+            role={message.type === "error" ? "alert" : "status"}
+            className={`mt-4 text-center text-[13px] ${
+              message.type === "error" ? "text-red-400" : "text-[#bcbcc6]"
+            }`}
+          >
+            {message.text}
+          </p>
         )}
 
-        {/* VERIFY BUTTON */}
         <button
           type="submit"
-          disabled={loading}
-          className="w-full bg-[#ffff55] hover:bg-[#efef45] text-black font-semibold text-sm py-3 px-4 rounded-lg transition cursor-pointer disabled:opacity-50"
+          disabled={loading || otp.length !== OTP_LENGTH}
+          className={`mt-7 h-14 w-full cursor-pointer rounded-[4px] border-0 bg-[#fcfc65] text-[15px] font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
         >
           {loading ? "Verifying..." : "Verify"}
         </button>
 
-        {/* BACK TO LOGIN */}
-        <div className="text-center pt-2">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-2 text-zinc-500 text-xs hover:text-white cursor-pointer transition"
-          >
-            <ArrowLeft size={14} />
-            <span>Back to login</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onBack}
+          className={`mx-auto mt-5 flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-sm text-[#9797aa] transition-colors hover:text-white ${focusRing}`}
+        >
+          <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+          Back to login
+        </button>
       </form>
     </div>
   );

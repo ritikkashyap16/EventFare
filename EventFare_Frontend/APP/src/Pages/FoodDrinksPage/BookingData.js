@@ -92,9 +92,6 @@ export function getBookingFallback(contentSlug) {
   }
 }
 
-
-// ==================== FOOD BOOKING ====================
-
 export function saveFoodFallback(payload, contentSlug) {
   if (typeof window === "undefined") return;
 

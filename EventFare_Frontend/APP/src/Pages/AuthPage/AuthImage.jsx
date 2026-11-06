@@ -1,15 +1,27 @@
-export default function AuthImage({ activeCard = "signin" }) {
-  const imgSrc = activeCard === "otp" ? "/images/otpConcertBg.png" : "/images/loginpageBg.jpg";
+const STEP_IMAGES = {
+  signin: "/images/loginpageBg.jpg",
+  otp: "/images/loginOtpBg.jpg",
+  signup: "/images/loginEmailBg.jpg",
+  email_verification: "/images/loginEmailBg.jpg",
+};
+
+export default function AuthImage({ step = "signin", activeCard }) {
+  const currentStep = step || activeCard || "signin";
+  const src = STEP_IMAGES[currentStep] ?? STEP_IMAGES.signin;
 
   return (
-    <div className="hidden md:block relative w-1/2 h-screen overflow-hidden">
+    <div className="relative hidden h-screen w-1/2 overflow-hidden bg-[#010108] md:block">
       <img
-        src={imgSrc}
-        alt="EventsFare"
-        className="w-full h-full object-cover transition-opacity duration-300"
+        key={src}
+        src={src}
+        alt=""
+        onError={(e) => {
+          e.currentTarget.style.visibility = "hidden";
+        }}
+        className="h-full w-full object-cover brightness-[0.6]"
       />
-      {/* Dark gradient overlay blending into black on the right */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/40 to-black"></div>
+
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_55%,#010108_100%)]" />
     </div>
   );
 }

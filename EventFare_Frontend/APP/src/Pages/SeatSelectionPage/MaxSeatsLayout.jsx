@@ -15,8 +15,6 @@ const LargeSeatCard = ({
 
       <div className="w-full h-full rounded-[16px] bg-[#17171F] border border-[#343442] shadow-2xl flex flex-col overflow-hidden">
 
-        {/* ================= HEADER ================= */}
-
         <div className="w-full h-[9vh] px-[3vw] flex items-center justify-between border-b border-[#292933] shrink-0">
 
           <div className="flex items-center gap-3 text-white text-[1vw] font-bold">
@@ -30,36 +28,27 @@ const LargeSeatCard = ({
 
         </div>
 
-        {/* ================= BODY ================= */}
-
         <div className="flex-1 min-h-0 flex overflow-hidden">
-
-          {/* ================= SEAT AREA ================= */}
 
           <div className="flex-1 min-w-0 min-h-0 overflow-auto px-[5vw] py-[5vh]">
 
             <div className="w-fit min-w-max mx-auto flex flex-col items-center">
 
-              {/* ================= STAGE ================= */}
 
               <div className="relative w-[90%] min-w-[300px] h-[6vh] bg-[#484957] flex items-center justify-center text-[#aaaabc] text-[1vw] mb-[5vh]" style={{ clipPath: "polygon(0% 0%, 100% 0%, 86% 100%, 14% 100%)" }}>
                 Stage
               </div>
 
-              {/* ================= SEATS ================= */}
 
               <div className="w-fit flex flex-col gap-[1.5vh]">
 
                 {bookingData.seats.map((row) => (
                   <div key={row.row} className="relative w-full flex items-center justify-center">
 
-                    {/* LEFT LABEL */}
-
                     <div className="absolute left-[-2.5vw] text-white font-bold text-[0.9vw] leading-none">
                       {row.row}
                     </div>
 
-                    {/* SEATS */}
 
                     <div className="flex items-center justify-center gap-[0.25vw]">
 
@@ -88,7 +77,6 @@ const LargeSeatCard = ({
 
                     </div>
 
-                    {/* RIGHT LABEL */}
 
                     <div className="absolute right-[-2.5vw] text-white font-bold text-[0.9vw] leading-none">
                       {row.row}
@@ -98,8 +86,6 @@ const LargeSeatCard = ({
                 ))}
 
               </div>
-
-              {/* ================= SELECTED SEATS ================= */}
 
               {selectedSeats.length > 0 && (
                 <div className="w-[80%] mt-[4vh] flex items-center justify-between text-[#6DE7E7] text-[0.7vw]">
@@ -115,9 +101,7 @@ const LargeSeatCard = ({
 
                 </div>
               )}
-
-              {/* ================= LEGEND ================= */}
-
+              
               <div className="w-[80%] mt-[3vh] mb-[3vh] flex items-center justify-center gap-[2vw] flex-wrap">
 
                 <div className="flex items-center gap-1">
@@ -145,8 +129,6 @@ const LargeSeatCard = ({
             </div>
 
           </div>
-
-          {/* ================= PRICE CARD ================= */}
 
           <div className="w-[25vw] min-w-[300px] h-full p-[4vh] flex justify-center items-start border-l border-[#292933] overflow-y-auto px-[5vw]">
 

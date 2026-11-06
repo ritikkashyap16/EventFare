@@ -7,6 +7,7 @@ import AuthPage from "./Pages/AuthPage/AuthPage.jsx";
 import ProfilePage from "./Pages/ProfilePage/ProfilePage.jsx";
 import HomePage from "./Pages/HomePage/HomePage.jsx";
 import AboutUs from "./Pages/AboutUs/AboutUs.jsx";
+import ContactUs from "./Pages/ContactUs/ContactUs.jsx";
 import CinemaShowtimes from "./Pages/CinemaShowtimes/CinemaShowtimes.jsx";
 import PaymentPage from "./Pages/PaymentPage/PaymentPage.jsx";
 import OrderConfirmation from "./Pages/OrderConfirmation/OrderConfirmation.jsx";
@@ -44,6 +45,7 @@ function App() {
         <Route path="/ef-wallet-activate" element={<ActivateEFWallet />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/about" element={<AboutUs />} />
+        <Route path="/contact" element={<ContactUs />} />
         <Route path="/cinema-showtimes" element={<CinemaShowtimes />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/cancel-refund" element={<CancelRefund />} />

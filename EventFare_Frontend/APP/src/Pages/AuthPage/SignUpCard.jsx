@@ -1,159 +1,144 @@
 import { useState } from "react";
 
-export default function SignUpCard({ userData, onContinue, onSkip }) {
-  const [name, setName] = useState(userData?.name || "");
-  const [email, setEmail] = useState(userData?.email || "");
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const inputClass =
+  "h-14 w-full rounded-[4px] border border-[#353540] bg-[#141418] px-6 text-sm text-white placeholder:text-[#a6a6b9] outline-none transition focus:border-[#fcfc65]/70";
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+export default function SignUpCard({ userData, onContinue }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
   const trimmedName = name.trim();
   const trimmedEmail = email.trim();
 
-  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
-
   const hasName = trimmedName.length > 0;
-  const hasValidEmail = isValidEmail;
+  const hasValidEmail = EMAIL_PATTERN.test(trimmedEmail);
 
-  const completion = hasName && hasValidEmail ? 100 : (hasName || hasValidEmail ? 75 : 50);
-  const canSave = hasName && hasValidEmail;
+  const completion = 50 + (hasName ? 25 : 0) + (hasValidEmail ? 25 : 0);
 
-  const handleSubmit = (e) => {
+  const handleSave = (e) => {
     e.preventDefault();
-    setMessage("");
-
-    if (!hasName) {
-      setMessage("Please enter your name.");
-      return;
-    }
 
     if (!hasValidEmail) {
       setMessage("Please enter a valid email address.");
       return;
     }
 
-    if (onContinue) {
-      onContinue({
-        ...userData,
-        name: trimmedName,
-        email: trimmedEmail,
-      });
-    }
+    onContinue({ ...userData, name: trimmedName, email: trimmedEmail });
   };
 
-  const handleSkipClick = () => {
-    if (onSkip) {
-      onSkip({
-        ...userData,
-        name: trimmedName,
-        email: trimmedEmail,
-      });
-    }
-  };
+  const handleSkip = () => onContinue({ ...userData });
 
   return (
-    <div className="w-full max-w-sm flex flex-col items-center justify-center text-white">
-      {/* LOGO */}
-      <div className="mb-7">
-        <img
-          src="/images/logo.svg"
-          alt="Events Fare"
-          className="h-8 w-auto object-contain"
-        />
-      </div>
+    <div className="w-full max-w-[400px] text-white">
+      <img src="/images/logo.svg" alt="EventsFare" className="mx-auto h-12 w-auto" />
 
-      {/* ACCOUNT INFORMATION CARD */}
-      <div className="w-full bg-[#1e1e26] border border-zinc-800 rounded-2xl p-5 mb-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-white">Account Information</h2>
-          <span className="text-amber-400 text-xs font-semibold">
-            {completion}% complete
-          </span>
+      <section
+        aria-label="Account progress"
+        className="mt-9 rounded-lg border border-[#25252c] bg-[#141418] p-6"
+      >
+        <div className="flex items-center justify-between gap-4 text-sm">
+          <h2 className="m-0 text-sm font-normal text-white">Account Information</h2>
+          <span className="whitespace-nowrap font-bold text-[#fcfc65]">{completion}% complete</span>
         </div>
 
-        {/* PROGRESS BAR */}
-        <div className="w-full h-1.5 bg-zinc-800 rounded-full mt-3 overflow-hidden">
+        <div
+          role="progressbar"
+          aria-valuenow={completion}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#25252c]"
+        >
           <div
-            className="h-full bg-amber-400 rounded-full transition-all duration-500"
+            className="h-full rounded-full bg-[#fcfc65] transition-all duration-500"
             style={{ width: `${completion}%` }}
           />
         </div>
 
-        {/* INFORMATION MESSAGE */}
-        <div className="w-full border border-zinc-700/50 bg-[#16161c] rounded-xl p-3.5 mt-4 flex items-center gap-3">
-          <div className="w-5 h-5 min-w-[1.25rem] border border-zinc-400 rounded-full flex items-center justify-center text-zinc-300 text-[10px] font-bold">
-            i
-          </div>
-          <p className="text-xs text-zinc-300 leading-snug">
-            Add your email to redeem codes & gift vouchers at checkout
-          </p>
-        </div>
-      </div>
+        <p className="mt-4 flex items-start gap-3 rounded-[4px] border border-[#2b2b20] px-4 py-4 text-sm leading-5 text-[#e8e8ec]">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="mt-0.5 shrink-0"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="7" x2="12" y2="13" strokeLinecap="round" />
+            <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+          </svg>
+          Add your email to redeem codes &amp; gift vouchers at checkout
+        </p>
+      </section>
 
-      {/* FORM */}
-      <form onSubmit={handleSubmit} className="w-full space-y-5">
-        {/* NAME */}
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-medium text-white">Name</label>
-            <span className="text-xs text-zinc-400">Required</span>
-          </div>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              setMessage("");
-            }}
-            placeholder="Enter your name"
-            className="w-full bg-[#131316] border border-zinc-800 rounded-lg px-3.5 py-3 text-sm text-white placeholder-zinc-600 outline-none focus:border-zinc-600 transition"
-          />
-        </div>
+      {/* Form */}
+      <form onSubmit={handleSave} noValidate className="mt-9">
+        <label htmlFor="signup-name" className="mb-3 block text-base text-white">
+          Name
+        </label>
+        <input
+          id="signup-name"
+          type="text"
+          autoComplete="name"
+          autoFocus
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            setMessage("");
+          }}
+          placeholder="Your name"
+          className={inputClass}
+        />
 
-        {/* EMAIL */}
-        <div>
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-medium text-white">Email Address</label>
-            <span className="text-xs text-zinc-400">Required</span>
-          </div>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              setMessage("");
-            }}
-            placeholder="you@example.com"
-            className="w-full bg-[#131316] border border-zinc-800 rounded-lg px-3.5 py-3 text-sm text-white placeholder-zinc-600 outline-none focus:border-zinc-600 transition"
-          />
-          <p className="text-[11px] text-zinc-400 mt-2 leading-tight">
-            Your email is only used to deliver redeem codes and gift vouchers.
-          </p>
-        </div>
+        <label htmlFor="signup-email" className="mb-3 mt-4 block text-base text-white">
+          Email Address
+        </label>
+        <input
+          id="signup-email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setMessage("");
+          }}
+          placeholder="Your email address"
+          aria-invalid={Boolean(message)}
+          aria-describedby={message ? "signup-message" : undefined}
+          className={inputClass}
+        />
 
-        {/* ERROR */}
+        <p className="mt-3 text-xs text-white">
+          Your email is only used to deliver redeem codes and gift vouchers.
+        </p>
+
         {message && (
-          <p className="text-red-400 text-xs text-center mt-1">
+          <p id="signup-message" role="alert" className="mt-2 text-[13px] text-red-400">
             {message}
           </p>
         )}
 
-        {/* BUTTONS ROW (SAVE EMAIL + SKIP) */}
-        <div className="flex items-center gap-3 mt-4">
+        <div className="mt-5 flex gap-3">
           <button
             type="submit"
-            disabled={!canSave}
-            className={`flex-1 py-3 rounded-lg text-sm font-semibold transition cursor-pointer ${
-              canSave
-                ? "bg-[#eab308] hover:bg-amber-400 text-black"
-                : "bg-[#eab308]/80 hover:bg-[#eab308] text-black cursor-pointer"
-            }`}
+            disabled={!hasValidEmail}
+            className={`h-12 flex-1 cursor-pointer rounded-[4px] border-0 bg-[#fcfc65] text-sm font-bold text-black transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-30 ${focusRing}`}
           >
             Save Email
           </button>
 
           <button
             type="button"
-            onClick={handleSkipClick}
-            className="px-6 py-3 bg-transparent border border-zinc-700/80 hover:bg-zinc-800/60 rounded-lg text-white text-sm font-medium transition cursor-pointer"
+            onClick={handleSkip}
+            className={`h-12 w-[79px] cursor-pointer rounded-[4px] border border-[#565669] bg-transparent text-sm text-white transition hover:bg-white/5 ${focusRing}`}
           >
             Skip
           </button>

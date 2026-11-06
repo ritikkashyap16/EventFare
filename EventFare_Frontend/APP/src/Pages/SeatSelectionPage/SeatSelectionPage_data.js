@@ -13,11 +13,7 @@ const DummyData = {
   poster1:SeatSelectionPagebg,
 
   poster2:Poster,
-  ticketPrices: {
-    adult: 12.5,
-    child: 8,
-    senior: 9
-  },
+  ticketPrices: { adult: 19.07, child: 12.07, senior: 16.95 },
   duration: "2h 15m",
 
   ageRating: "UA 13+",
@@ -103,6 +99,7 @@ seats: [
   },
   {
     row: "E",
+    gapAfter: true,
     seats: [
       ["available", "E1"],
       ["available", "E2"],
@@ -199,18 +196,10 @@ seats: [
   },
 ],
 
-
-  /*
-    Added data fields for date availability and showtimes for 7 days.
-    Backend may provide any date string (ISO) or null for serverProvidedDate.
-    selectedDate is the currently chosen date (can be null).
-  */
   serverProvidedDate: null, // backend can send a date string like "2026-08-16" or null
 
   selectedDate: null, // UI can set this to a dateISO or null
 
-  // availableDates covers 7 consecutive days starting from the main `date` (2026-08-15).
-  // Each entry includes ISO date, human label, and an array of showtimes for that date.
   availableDates: [
     {
       dateISO: "2026-08-15",
@@ -286,32 +275,6 @@ const useSeatBookingDataFetcher = (
   setLoading
 ) => {
 
-  // ========================= API =========================
-  // useEffect(() => {
-  //   if (!EventId) return;
-  //
-  //   const fetchSeatBookingData = async () => {
-  //     try {
-  //       setLoading(true);
-  //
-  //       const res = await axios.get("mention_api_endpoint", {
-  //         params: {
-  //           EventId,
-  //         },
-  //       });
-  //
-  //       setBookingData(res.data);
-  //     } catch (err) {
-  //       console.error(err);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-  //
-  //   fetchSeatBookingData();
-  // }, [EventId, setBookingData, setLoading]);
-
-  // ========================= Dummy Data =========================
   useEffect(() => {
     setBookingData(getSeatSelectionPageData(EventId));
     setLoading(false);

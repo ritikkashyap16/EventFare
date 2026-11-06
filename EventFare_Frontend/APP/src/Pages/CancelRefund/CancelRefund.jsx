@@ -240,9 +240,21 @@ export default function CancelRefund({ embedded = false, onConfirm }) {
                     <p className="CancelRefund_all CancelRefund_p">Credited immediately for future purchases</p>
                   </div>
 
-                  <div className="CancelRefund_radio-indicator CancelRefund_all CancelRefund_div">
-                    {selectedPreference === "efcash" ? <span className="radio-dot CancelRefund_active CancelRefund_all CancelRefund_span">•</span> : <span className="CancelRefund_radio-circle CancelRefund_all CancelRefund_span"></span>}
+                  
+                  <div className="CancelRefund_radio-indicator">
+                    <span
+                      className={`CancelRefund_active-radio-outer ${
+                        selectedPreference === "efcash"
+                          ? "CancelRefund_radio-selected"
+                          : "CancelRefund_radio-unselected"
+                      }`}
+                    >
+                      {selectedPreference === "efcash" && (
+                        <span className="CancelRefund_active-radio-inner" />
+                      )}
+                    </span>
                   </div>
+
                 </div>
 
                 {/* Option 2: Original Payment */}
@@ -259,15 +271,21 @@ export default function CancelRefund({ embedded = false, onConfirm }) {
                     <p className="CancelRefund_all CancelRefund_p">Amount refunded within 7–10 working days</p>
                   </div>
 
-                  <div className="CancelRefund_radio-indicator CancelRefund_all CancelRefund_div">
-                    {selectedPreference === "original" ? (
-                      <div className="CancelRefund_active-radio-outer CancelRefund_all CancelRefund_div">
-                        <div className="CancelRefund_active-radio-inner CancelRefund_all CancelRefund_div"></div>
-                      </div>
-                    ) : (
-                      <span className="CancelRefund_radio-circle CancelRefund_all CancelRefund_span"></span>
-                    )}
+        
+                  <div className="CancelRefund_radio-indicator">
+                    <span
+                      className={`CancelRefund_active-radio-outer ${
+                        selectedPreference === "original"
+                          ? "CancelRefund_radio-selected"
+                          : "CancelRefund_radio-unselected"
+                      }`}
+                    >
+                      {selectedPreference === "original" && (
+                        <span className="CancelRefund_active-radio-inner" />
+                      )}
+                    </span>
                   </div>
+
                 </div>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { getEventPageData } from "../EventPage/EventPage_data";
+import { getEventPageData } from "../EventPage/EventPage_data.js";
 
 export const SHOW_DATES = [
   { key: "today", value: "2026-08-15", day: "TODAY", label: "AUG 15" },

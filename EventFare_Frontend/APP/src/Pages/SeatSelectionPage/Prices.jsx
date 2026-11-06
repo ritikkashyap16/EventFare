@@ -8,285 +8,99 @@ const TicketSelectionCard = ({
   onAddToCart,
   onCancel,
 }) => {
-  const [adult, setAdult] = useState(0);
-  const [child, setChild] = useState(0);
-  const [senior, setSenior] = useState(0);
+  const [counts, setCounts] = useState({ adult: 0, senior: 0, child: 0 });
 
-  const totalSelected = adult + child + senior;
+  const totalSelected = counts.adult + counts.senior + counts.child;
 
-  const totalAmount = useMemo(() => {
-    return (
-      adult * ticketPrices.adult +
-      child * ticketPrices.child +
-      senior * ticketPrices.senior
-    );
-  }, [adult, child, senior, ticketPrices]);
+  const totalAmount = useMemo(
+    () =>
+      counts.adult * ticketPrices.adult +
+      counts.senior * ticketPrices.senior +
+      counts.child * ticketPrices.child,
+    [counts, ticketPrices]
+  );
 
   const changeCount = (type, delta) => {
-    if (delta > 0 && totalSelected >= selectedSeatsCount) {
-      return;
-    }
-
-    if (type === "adult") {
-      setAdult((prev) => Math.max(0, prev + delta));
-    }
-
-    if (type === "senior") {
-      setSenior((prev) => Math.max(0, prev + delta));
-    }
-
-    if (type === "child") {
-      setChild((prev) => Math.max(0, prev + delta));
-    }
+    if (delta > 0 && totalSelected >= selectedSeatsCount) return;
+    setCounts((prev) => ({ ...prev, [type]: Math.max(0, prev[type] + delta) }));
   };
 
   const ticketCards = [
-    {
-      key: "adult",
-      title: "Adult",
-      price: ticketPrices.adult,
-      count: adult,
-    },
-    {
-      key: "senior",
-      title: "Senior",
-      price: ticketPrices.senior,
-      count: senior,
-    },
-    {
-      key: "child",
-      title: "Child",
-      price: ticketPrices.child,
-      count: child,
-    },
+    { key: "adult", title: "Adult" },
+    { key: "senior", title: "Senior" },
+    { key: "child", title: "Child" },
   ];
 
   return (
-    <div className="w-full flex flex-col relative top-5 right-10">
+    <div className="w-full flex flex-col text-white">
+      <h2 className="text-base font-medium mb-5">Selected Seats</h2>
 
-      {/* ================= TITLE ================= */}
-      <h2
-        className="
-          text-white
-          text-[1vw]
-          font-medium
-          leading-none
-          mb-[2.7vh]
-        "
-      >
-        Selected Seats
-      </h2>
-
-      {/* ================= TICKET ROWS ================= */}
-      <div className="flex flex-col gap-[2.1vh]">
-
-        {ticketCards.map((ticket) => (
+      <div className="flex flex-col gap-4">
+        {ticketCards.map(({ key, title }) => (
           <div
-            key={ticket.key}
-            className="
-              w-full
-              h-[5.3vh]
-              min-h-[40px]
-              border
-              border-[#3B3B46]
-              rounded-[4px]
-              flex
-              items-center
-              justify-between
-              px-[1.2vw]
-            "
+            key={key}
+            className="w-full h-[48px] px-3 flex items-center justify-between border border-[#3B3B46] rounded-[4px]"
           >
-            {/* LEFT SIDE */}
-            <div className="flex items-center gap-[0.55vw]">
-
-              <span
-                className="
-                  text-white
-                  text-[0.97vw]
-                  font-medium
-                  whitespace-nowrap
-                "
-              >
-                {ticket.title}
-              </span>
-
-              <span
-                className="
-                  text-[#A7A7B5]
-                  text-[0.83vw]
-                  font-semibold
-                  whitespace-nowrap
-                "
-              >
-                ${ticket.price.toFixed(2)}
-              </span>
-
+            <div className="flex items-center gap-2 text-sm">
+              <span>{title}</span>
+              <span className="text-[#A7A7B5] text-xs">₹{ticketPrices[key].toFixed(2)}</span>
             </div>
 
-            {/* RIGHT SIDE COUNTER */}
-            <div className="flex items-center gap-[0.85vw]">
-
-              {/* MINUS */}
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() =>
-                  changeCount(ticket.key, -1)
-                }
-                disabled={ticket.count === 0}
-                className="
-                  flex
-                  items-center
-                  justify-center
-                  text-white
-                  disabled:text-white/30
-                  transition
-                "
+                onClick={() => changeCount(key, -1)}
+                disabled={counts[key] === 0}
+                className="disabled:text-white/30"
               >
-                <Minus
-                  size={18}
-                  strokeWidth={2.5}
-                />
+                <Minus size={16} strokeWidth={2.5} />
               </button>
 
-              {/* COUNT */}
-              <span
-                className="
-                  w-[1vw]
-                  min-w-[14px]
-                  text-center
-                  text-white
-                  text-[0.9vw]
-                  font-semibold
-                "
-              >
-                {ticket.count}
-              </span>
+              <span className="min-w-[14px] text-center text-sm font-semibold">{counts[key]}</span>
 
-              {/* PLUS */}
               <button
                 type="button"
-                onClick={() =>
-                  changeCount(ticket.key, 1)
-                }
-                disabled={
-                  selectedSeatsCount === 0 ||
-                  totalSelected >= selectedSeatsCount
-                }
-                className="
-                  flex
-                  items-center
-                  justify-center
-                  text-white
-                  disabled:text-white/30
-                  transition
-                "
+                onClick={() => changeCount(key, 1)}
+                disabled={selectedSeatsCount === 0 || totalSelected >= selectedSeatsCount}
+                className="disabled:text-white/30"
               >
-                <Plus
-                  size={18}
-                  strokeWidth={2.5}
-                />
+                <Plus size={16} strokeWidth={2.5} />
               </button>
-
             </div>
           </div>
         ))}
-
       </div>
 
-      {/* ================= TOTAL PAYMENT ================= */}
-      <div
-        className="
-          w-full
-          mt-[4.5vh]
-          flex
-          items-center
-          justify-between
-        "
-      >
-        <span
-          className="
-            text-white
-            text-[0.93vw]
-            font-semibold
-            whitespace-nowrap
-          "
-        >
-          Total Payment:
-        </span>
-
-        <span
-          className="
-            text-white
-            text-[0.93vw]
-            font-semibold
-            whitespace-nowrap
-          "
-        >
-          ${totalAmount.toFixed(2)}
-        </span>
+      <div className="mt-6 flex items-center justify-between text-sm font-medium">
+        <span>Total Payment:</span>
+        <span>₹{totalAmount.toFixed(2)}</span>
       </div>
 
-      {/* ================= ADD TO CART ================= */}
       <button
         type="button"
-        disabled={
-          selectedSeatsCount === 0 ||
-          totalSelected !== selectedSeatsCount
-        }
+        disabled={selectedSeatsCount === 0 || totalSelected !== selectedSeatsCount}
         onClick={() =>
           onAddToCart?.({
-            adult,
-            child,
-            senior,
+            adult: counts.adult,
+            child: counts.child,
+            senior: counts.senior,
             totalTickets: totalSelected,
             totalAmount,
             selectedSeats,
           })
         }
-        className="
-          w-full
-          h-[6vh]
-          hover:cursor-pointer
-          min-h-[43px]
-          mt-[4.5vh]
-          rounded-[4px]
-          bg-[#FFFF00]
-          text-black
-          text-[0.97vw]
-          font-semibold
-          transition
-          hover:bg-[#eeee00]
-          disabled:bg-[#FFFF00]/30
-          disabled:text-black/40
-          disabled:cursor-not-allowed
-        "
+        className="mt-7 w-full h-[48px] rounded-[2px] bg-gradient-to-b from-[#F6C744] to-[#D9A21B] text-black text-sm font-bold transition hover:brightness-95 disabled:opacity-40 disabled:cursor-not-allowed"
       >
         Add to Cart
       </button>
 
-      {/* ================= CANCEL ================= */}
       <button
         type="button"
         onClick={onCancel}
-        className="
-          w-full
-          h-[5.3vh]
-          min-h-[40px]
-          mt-[1.3vh]
-          rounded-[4px]
-          border
-          border-white
-          bg-transparent
-          text-white
-          text-[0.93vw]
-          font-semibold
-          transition
-          hover:bg-white/5
-        "
+        className="mt-2 w-full h-[48px] rounded-[2px] border-2 border-white bg-black text-white text-sm font-bold transition hover:bg-white/10"
       >
         Cancel
       </button>
-
     </div>
   );
 };

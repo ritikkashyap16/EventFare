@@ -1,10 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AuthImage from "./AuthImage";
 import SignInCard from "./SignInCard";
 import SignUpCard from "./SignUpCard";
 import OtpCard from "./OtpCard";
 import EmailOtpCard from "./EmailOtpCard";
-import { useNavigate } from "react-router-dom";
 import { saveAuthSession } from "../../utils/authStorage.js";
 
 export default function AuthPage() {
@@ -13,18 +13,17 @@ export default function AuthPage() {
   const [otpData, setOtpData] = useState(null);
 
   const handlePhoneOtp = (data) => {
-    console.log("PHONE OTP DATA:", data);
     setOtpData(data);
     setActiveCard("otp");
   };
 
   return (
-    <div className="w-full h-screen bg-black flex overflow-hidden">
+    <div className="flex min-h-screen w-full bg-[#010108] font-['Inter']">
       {/* LEFT IMAGE */}
-      <AuthImage activeCard={activeCard} />
+      <AuthImage step={activeCard} activeCard={activeCard} />
 
       {/* RIGHT MAIN CARD */}
-      <div className="w-full md:w-1/2 h-screen flex items-center justify-center bg-black px-6">
+      <div className="flex min-h-screen w-full items-center justify-center bg-[#010108] px-6 py-10 md:w-1/2">
         {activeCard === "signin" && (
           <SignInCard onOtp={handlePhoneOtp} />
         )}
@@ -44,8 +43,8 @@ export default function AuthPage() {
           <SignUpCard
             userData={otpData}
             onContinue={(user) => {
-              setOtpData(user);
-              setActiveCard("email_verification");
+              saveAuthSession(user || { phone: otpData?.phone || "" });
+              navigate("/home");
             }}
             onSkip={(user) => {
               saveAuthSession(user || { phone: otpData?.phone || "" });

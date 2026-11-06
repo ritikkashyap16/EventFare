@@ -16,8 +16,6 @@ const BookingPage = ({ children }) => {
 
   const [bookingState, setBookingState] = useState({});
 
-
-  // Load booking + food data once
   useEffect(() => {
 
     const bookingData = getBookingFallback(contentSlug);
@@ -28,7 +26,6 @@ const BookingPage = ({ children }) => {
       foodData: foodData,
     });
 
-    // Fetch food items - function will update state when done
     getFoodItems(bookingData, setBookingState);
 
   }, [contentSlug]);

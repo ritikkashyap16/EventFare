@@ -1,96 +1,70 @@
 import { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import {
-  Navigation,
-  EffectCoverflow,
-} from "swiper/modules";
-
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/effect-coverflow";
+import { Autoplay } from "swiper/modules";
 
 import { useHomePage } from "./HomePageContext";
 
+
 const Carousel = () => {
   const { carouselItems, currentIndex, setCurrentIndex } = useHomePage();
-
   const swiperRef = useRef(null);
 
-  if (!carouselItems.length) {
-    return null;
-  }
+  if (!carouselItems.length) return null;
 
-  const handleDotClick = (index) => {
-    if (swiperRef.current) {
-      swiperRef.current.slideToLoop(index);
-    }
-  };
+  const dotCount = Math.min(4, carouselItems.length);
+  const activeDot = currentIndex % dotCount;
+  const handleDotClick = (index) => swiperRef.current?.slideToLoop(index);
 
   return (
-    <div className="relative z-20 w-full ">
-
-      {/* CAROUSEL */}
+    <div className="relative z-20 w-full">
       <Swiper
-        modules={[Navigation, EffectCoverflow]}
-        effect="coverflow"
-        centeredSlides={true}
+        centeredSlides
         slidesPerView="auto"
-        spaceBetween={56}
-        grabCursor={true}
-        loop={true}
-
+        spaceBetween={44}
+        grabCursor
+        loop
+        modules={[Autoplay]}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
+        speed={800}
         onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
-
-        onSlideChange={(swiper) => {
-          setCurrentIndex(swiper.realIndex);
-        }}
-
-        coverflowEffect={{
-          rotate: 0,
-          stretch: 0,
-          depth: 100,
-          modifier: 1,
-          slideShadows: false,
-        }}
-
+        onSlideChange={(swiper) => setCurrentIndex(swiper.realIndex)}
         className="w-full"
       >
         {carouselItems.map((item) => (
           <SwiperSlide
             key={item.id}
-            className="!h-[48vh] overflow-hidden rounded-sm sm:!w-[60vw] lg:!w-[40vw]"
+            className="!h-[48vh] !w-[82vw] overflow-hidden rounded-2xl opacity-60 transition-opacity duration-500 md:!w-[54vw] [&.swiper-slide-active]:opacity-100"
           >
-            <div className="relative h-full w-full">
-              <img
-                src={item.imageUrl}
-                alt={item.title}
-                className="h-full w-full object-fill contrast-120 brightness-105"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            </div>
+            <img
+              src={item.imageUrl}
+              alt={item.title}
+              className="h-full w-full object-cover contrast-[1.2] brightness-105"
+            />
           </SwiperSlide>
         ))}
       </Swiper>
 
-     {/* DOTS - MAX 4 */}
-<div className="mt-5 flex w-full justify-center gap-2">
-  {carouselItems.slice(0, 4).map((item, index) => (
-    <button
-      key={item.id}
-      onClick={() => handleDotClick(index)}
-      aria-label={`Go to slide ${index + 1}`}
-      className={`h-2 w-2 rounded-full transition-all duration-300 ${
-        currentIndex === index
-          ? "scale-125 bg-blue-500"
-          : "bg-white hover:bg-white/80"
-      }`}
-    />
-  ))}
-</div>
-
+      <div className="mt-5 flex w-full justify-center gap-2">
+        {Array.from({ length: dotCount }).map((_, index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => handleDotClick(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={activeDot === index ? "true" : undefined}
+            className={`h-2 w-2 cursor-pointer rounded-full border-0 p-0 transition-colors duration-300 ${
+              activeDot === index ? "bg-red-600" : "bg-white/90 hover:bg-white"
+            }`}
+          />
+        ))}
+      </div>
     </div>
   );
 };

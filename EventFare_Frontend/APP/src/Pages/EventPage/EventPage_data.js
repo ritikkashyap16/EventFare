@@ -6,10 +6,16 @@ import Movieheroright from '../../assets/movieheroright.png';
 import Cast1 from '../../assets/cast1.png';
 import Cast2 from '../../assets/cast2.png';
 import Cast3 from '../../assets/cast3.png';
-import Cast4 from '../../assets/cast1.png';
 import M1 from '../../assets/mustwatch2.png';
 import M2 from '../../assets/mustwatch2.png';
 import M3 from '../../assets/mustwatch3.png';
+
+const castAssets = import.meta.glob("../../assets/cast*.{png,jpg,jpeg,webp}", {
+  eager: true,
+  import: "default",
+});
+const castImage = (name) =>
+  Object.entries(castAssets).find(([path]) => path.split("/").pop().split(".")[0] === name)?.[1] ?? "";
 
 
 const DummyData = {
@@ -22,7 +28,7 @@ const DummyData = {
   duration: "2h 15m",
   date: "2026-08-15",
   time: "19:30",
-  description: "An epic fantasy adventure where Vikings and dragons must unite to face an ancient threat.fantasy adventure where Vikings and dragons must unite to face an ancient threat fantasy adventure where Vikings and dragons must unite to face an ancient threatfantasy adventure where Vikings and dragons must unite to face an ancient threat fantasy adventure where Vikings and dragons must unite to face an ancient threatfantasy adventure where Vikings and dragons must unite to face an ancient threatfantasy adventure where Vikings and dragons must unite to face an ancient threat",
+  description: "Dubbed “the greatest that never was,” Sonny Hayes (Brad Pitt) was FORMULA 1’s most promising phenom of the 1990s until an accident on the track nearly ended his career. Thirty years later, he’s a nomadic racer-for-hire when he’s approached by his former teammate Ruben Cervantes (Javier Bardem), owner of a struggling FORMULA 1 team that is on the verge of collapse. Ruben convinces Sonny to come back to FORMULA 1 for one last shot at saving the team and being the best in the world. He’ll drive alongside Joshua Pearce (Damson Idris), the team’s hotshot rookie intent on setting his own pace.",
   bannerImages: [
     Movieherobg,
     Movieheroleft,
@@ -62,14 +68,19 @@ const DummyData = {
 
   director: {
     id: "dir-001",
-    name: "Dean DeBlois",
+    name: "Joseph Kosinski",
     image: "https://dummyimage.com/200x300/000/fff&text=Director"
   },
 
   writers: [
     {
       id: "wr-001",
-      name: "Cressida Cowell",
+      name: "Ehren Kruger",
+      image: "https://dummyimage.com/200x300/000/fff&text=Writer"
+    },
+    {
+      id: "wr-002",
+      name: "Joseph Kosinski",
       image: "https://dummyimage.com/200x300/000/fff&text=Writer"
     }
   ],
@@ -77,27 +88,33 @@ const DummyData = {
   cast: [
     {
       id: 1,
-      name: "Jay Baruchel",
-      role: "Hiccup",
-      image: Cast1
+      name: "Nico Parker",
+      role: "Astrid Hofferson",
+      image: castImage("cast4")
     },
     {
       id: 2,
-      name: "America Ferrera",
-      role: "Astrid",
-      image: Cast2
+      name: "Mason Thames",
+      role: "Hiccup Horrendous",
+      image: Cast3
     },
     {
       id: 3,
       name: "Gerard Butler",
-      role: "Stoick the Vast",
-      image: Cast3
+      role: "Stoick The Vast",
+      image: Cast2
     },
     {
       id: 4,
-      name: "Craig Ferguson",
-      role: "Gobber",
-      image: Cast4
+      name: "Nick Frost",
+      role: "Gobber The Belch",
+      image: Cast1
+    },
+    {
+      id: 5,
+      name: "Bronwyn James",
+      role: "Ruffnut",
+      image: castImage("cast5")
     }
   ],
 
@@ -179,9 +196,9 @@ const DummyData = {
   ],
 
   emergencyContacts: {
-    medicalEmergency: "+91-101",
-    eventHelpDesk: "+91-9999999999",
-    venuewSecurty: "+91-8888888888"
+    medicalEmergency: "102/ +91 11 2436 5678",
+    eventHelpDesk: "+91 99100 00000",
+    venuewSecurty: "+91 11 2436 1234"
   },
 
   mustWatchEvents: 
@@ -283,29 +300,7 @@ const useEventPageDataFetcher = (
   setEventData,
   setLoading
 ) => {
-  // useEffect(() => {
-  //   if (!EventId) return;
-
-  //   const fetchEventData = async () => {
-  //     try {
-  //       setLoading(true);
-
-  //       const res = await axios.get("mention_path_for_data", {
-  //         params: {
-  //           EventId,
-  //         },
-  //       });
-
-  //       setEventData(res.data);
-  //     } catch (err) {
-  //       console.error(err);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   fetchEventData();
-  // }, [EventId, setEventData, setLoading]);
+ 
   useEffect(() => {
     setEventData(getEventPageData(eventSlug));
     setLoading(false);
