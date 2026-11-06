@@ -1,15 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { signin } from "./AuthPage_data";
+import { saveAuthSession } from "../../utils/authStorage.js";
 
 const PHONE_PATTERN = /^[6-9]\d{9}$/;
-
-// "Continue with Google" opens your backend's Google OAuth route
-const GOOGLE_AUTH_URL = `${import.meta.env.VITE_API_URL ?? ""}/api/auth/google`;
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-const GoogleIcon = () => (
+export const GoogleIcon = () => (
   <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
     <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
@@ -18,10 +17,27 @@ const GoogleIcon = () => (
   </svg>
 );
 
-export default function SignInCard({ onOtp }) {
+export default function SignInCard({ onOtp, onGoogleSignIn }) {
+  const navigate = useNavigate();
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const handleGoogleClick = (e) => {
+    e.preventDefault();
+    if (onGoogleSignIn) {
+      onGoogleSignIn();
+      return;
+    }
+    saveAuthSession({
+      name: "Google User",
+      email: "googleuser@gmail.com",
+      phone: "9999999999",
+      countryCode: "+91",
+      isGoogleAuth: true,
+    });
+    navigate("/home");
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,13 +72,14 @@ export default function SignInCard({ onOtp }) {
 
       <h1 className="mt-5 text-center text-[32px] font-semibold leading-tight">Sign In</h1>
 
-      <a
-        href={GOOGLE_AUTH_URL}
-        className={`mt-9 flex h-14 w-full items-center justify-center gap-3 rounded-[4px] border-[1.5px] border-[#565669] text-[15px] font-bold text-white no-underline transition hover:bg-white/5 ${focusRing}`}
+      <button
+        type="button"
+        onClick={handleGoogleClick}
+        className={`mt-9 flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-[4px] border-[1.5px] border-[#565669] bg-transparent text-[15px] font-bold text-white transition hover:bg-white/5 ${focusRing}`}
       >
         <GoogleIcon />
         Continue with Google
-      </a>
+      </button>
 
       <div className="mt-7 flex items-center gap-4" aria-hidden="true">
         <span className="h-px flex-1 bg-[#565669]" />

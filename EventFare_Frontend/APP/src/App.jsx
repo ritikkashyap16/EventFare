@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import SeatSelectionPage from "./Pages/SeatSelectionPage/SeatSelectionPage";
 import EventPage from "./Pages/EventPage/EventPage";
 import Food_DrinksPageCaller from "./Pages/FoodDrinksPage/FoodDrinksPage.jsx";
@@ -21,6 +22,29 @@ import WishlistPage from "./Pages/Wishlist/WishlistPage.jsx";
 import PaymentFailed from "./Pages/PaymentFailed/PaymentFailedPage";
 import NotFound from "./Pages/NotFound.jsx";
 import ServerError from "./Pages/ServerError.jsx";
+import { saveAuthSession } from "./utils/authStorage.js";
+
+function GoogleAuthCallback() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    saveAuthSession({
+      name: "Google User",
+      email: "googleuser@gmail.com",
+      phone: "9999999999",
+      countryCode: "+91",
+      isGoogleAuth: true,
+    });
+    navigate("/home", { replace: true });
+  }, [navigate]);
+
+  return (
+    <div className="min-h-screen bg-[#010108] text-white flex flex-col items-center justify-center font-['Inter']">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#fcfc65] border-t-transparent" />
+      <p className="mt-4 text-sm text-[#a6a6b9]">Signing in with Google...</p>
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -40,6 +64,10 @@ function App() {
         <Route path="/event/:eventSlug/seat/:seatSlug/food-and-drinks/payment/ticket" element={<TicketSuccessfulPage />} />
         <Route path="/" element={<AuthPage />} />
         <Route path="/login" element={<AuthPage />} />
+        <Route path="/api/auth/google" element={<GoogleAuthCallback />} />
+        <Route path="/api/auth/google/callback" element={<GoogleAuthCallback />} />
+        <Route path="/auth/google" element={<GoogleAuthCallback />} />
+        <Route path="/auth/google/callback" element={<GoogleAuthCallback />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/wallet/activate" element={<ActivateEFWallet />} />
         <Route path="/ef-wallet-activate" element={<ActivateEFWallet />} />

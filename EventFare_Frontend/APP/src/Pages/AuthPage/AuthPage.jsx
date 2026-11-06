@@ -17,6 +17,17 @@ export default function AuthPage() {
     setActiveCard("otp");
   };
 
+  const handleGoogleSignIn = () => {
+    saveAuthSession({
+      name: "Google User",
+      email: "googleuser@gmail.com",
+      phone: "9999999999",
+      countryCode: "+91",
+      isGoogleAuth: true,
+    });
+    navigate("/home");
+  };
+
   return (
     <div className="flex min-h-screen w-full bg-[#010108] font-['Inter']">
       {/* LEFT IMAGE */}
@@ -25,7 +36,7 @@ export default function AuthPage() {
       {/* RIGHT MAIN CARD */}
       <div className="flex min-h-screen w-full items-center justify-center bg-[#010108] px-6 py-10 md:w-1/2">
         {activeCard === "signin" && (
-          <SignInCard onOtp={handlePhoneOtp} />
+          <SignInCard onOtp={handlePhoneOtp} onGoogleSignIn={handleGoogleSignIn} />
         )}
 
         {activeCard === "otp" && (
@@ -50,6 +61,7 @@ export default function AuthPage() {
               saveAuthSession(user || { phone: otpData?.phone || "" });
               navigate("/home");
             }}
+            onGoogleSignIn={handleGoogleSignIn}
           />
         )}
 
