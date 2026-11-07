@@ -20,6 +20,7 @@ import InTheatresPage from "./Pages/InTheatres/InTheatresPage.jsx";
 import FavouritesPage from "./Pages/Favourites/FavouritesPage.jsx";
 import WishlistPage from "./Pages/Wishlist/WishlistPage.jsx";
 import PaymentFailed from "./Pages/PaymentFailed/PaymentFailedPage";
+import HelpCenterPage from "./Pages/HelpCenter/HelpCenterPage.jsx";
 import NotFound from "./Pages/NotFound.jsx";
 import ServerError from "./Pages/ServerError.jsx";
 import { saveAuthSession } from "./utils/authStorage.js";
@@ -79,6 +80,22 @@ function App() {
         <Route path="/cancel-refund" element={<CancelRefund />} />
         <Route path="/cancellation-success" element={<CancellationSuccess />} />
         <Route path="/terms" element={<TermsConditions />} />
+        <Route path="/privacy" element={<TermsConditions />} />
+        <Route path="/privacy-policy" element={<TermsConditions />} />
+        <Route path="/terms-conditions" element={<TermsConditions />} />
+        <Route path="/terms-of-service" element={<TermsConditions />} />
+        <Route path="/faq" element={<HelpCenterPage />} />
+        <Route path="/faqs" element={<HelpCenterPage />} />
+        <Route path="/help" element={<HelpCenterPage />} />
+        <Route path="/helpsupport" element={<HelpCenterPage />} />
+        <Route path="/help-support" element={<HelpCenterPage />} />
+        <Route path="/support" element={<HelpCenterPage />} />
+        <Route path="/subscription" element={<ActivateEFWallet />} />
+        <Route path="/trial" element={<ActivateEFWallet />} />
+        <Route path="/free-trial" element={<ActivateEFWallet />} />
+        <Route path="/partnerships" element={<ContactUs />} />
+        <Route path="/partnership" element={<ContactUs />} />
+        <Route path="/app" element={<AboutUs />} />
         <Route path="/in-theatres" element={<InTheatresPage />} />
         <Route path="/in-theaters" element={<InTheatresPage />} />
         <Route path="/in-theatre" element={<InTheatresPage />} />

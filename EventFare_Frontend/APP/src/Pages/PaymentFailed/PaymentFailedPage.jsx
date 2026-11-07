@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+import { getAuthSession } from "../../utils/authStorage.js";
 import {
   ArrowLeft,
   ChevronRight,
@@ -205,7 +206,7 @@ export default function PaymentFailed() {
         <div className="flex items-center gap-4 sm:gap-6">
           <button
             type="button"
-            onClick={() => navigate("/profile", { state: { activePage: "HelpAndSupport" } })}
+            onClick={() => { if (getAuthSession()) { navigate("/profile", { state: { activePage: "HelpAndSupport" } }); } else { navigate("/helpsupport"); } }}
             className="text-zinc-400 hover:text-white transition text-sm font-medium cursor-pointer"
           >
             Help
@@ -364,7 +365,7 @@ export default function PaymentFailed() {
             Need help?{" "}
             <button
               type="button"
-              onClick={() => navigate("/profile", { state: { activePage: "HelpAndSupport" } })}
+              onClick={() => { if (getAuthSession()) { navigate("/profile", { state: { activePage: "HelpAndSupport" } }); } else { navigate("/helpsupport"); } }}
               className="text-[#c8322a] hover:underline font-medium cursor-pointer"
             >
               Contact our support team
