@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Search, User, SlidersHorizontal, ChevronLeft, ChevronRight, Calendar as CalendarIcon, MapPin, ChevronDown, X, Check, Heart, Bookmark, Wallet, LogOut, LogIn } from "lucide-react";
 import logo from "../../assets/logo.svg";
 import Footer from "../../components/Footer/Footer";
@@ -280,6 +280,7 @@ const CITIES = [
 
 export default function InTheatresPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const authSession = getAuthSession();
   const dateScrollRef = useRef(null);
   const calendarInputRef = useRef(null);
@@ -326,7 +327,12 @@ export default function InTheatresPage() {
   // Filter Drawer states
   const [filterModalOpen, setFilterModalOpen] = useState(false);
   const [selectedLanguage, setSelectedLanguage] = useState("All");
-  const [selectedGenre, setSelectedGenre] = useState("All");
+  const [selectedGenre, setSelectedGenre] = useState(() => searchParams.get("genre") || "All");
+
+  useEffect(() => {
+    const g = searchParams.get("genre");
+    if (g) setSelectedGenre(g);
+  }, [searchParams]);
 
   // Number of movies to display (starts with 10 matching 2 full rows, expands up to 24)
   const [visibleCount, setVisibleCount] = useState(10);
@@ -440,10 +446,13 @@ export default function InTheatresPage() {
           <Link to="/home" className="it-nav-link">
             Home
           </Link>
-          <Link to="/home" className="it-nav-link">
+          <Link to="/in-theatres" className="it-nav-link active">
+            In Theatres
+          </Link>
+          <Link to="/home#events" className="it-nav-link">
             Events
           </Link>
-          <Link to="/home" className="it-nav-link">
+          <Link to="/home#artists" className="it-nav-link">
             Artist
           </Link>
 

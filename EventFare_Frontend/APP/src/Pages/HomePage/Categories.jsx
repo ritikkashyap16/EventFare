@@ -1,35 +1,40 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useHomePage } from "./HomePageContext";
 
-
 const GAP = 22;
 const CategoryCard = ({ category }) => (
-  <div className="h-full rounded-[7px] border border-white/10 bg-[#191919] p-4 xl:p-[23px]">
-    <div className="grid grid-cols-2 gap-[5px]">
-      {category.images.map((image, index) => (
-        <div
-          key={index}
-          className="relative aspect-[182/192] overflow-hidden rounded-[7px] bg-neutral-800"
-        >
-          {image && (
-            <img
-              src={image}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-        </div>
-      ))}
-    </div>
+  <Link
+    to={`/in-theatres?genre=${encodeURIComponent(category.name)}`}
+    className="block h-full cursor-pointer no-underline transition hover:scale-[1.02]"
+  >
+    <div className="h-full rounded-[7px] border border-white/10 bg-[#191919] p-4 xl:p-[23px]">
+      <div className="grid grid-cols-2 gap-[5px]">
+        {category.images.map((image, index) => (
+          <div
+            key={index}
+            className="relative aspect-[182/192] overflow-hidden rounded-[7px] bg-neutral-800"
+          >
+            {image && (
+              <img
+                src={image}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          </div>
+        ))}
+      </div>
 
-    <div className="mt-3 flex items-center justify-between">
-      <h3 className="text-[14px] font-medium text-white">{category.name}</h3>
-      <ArrowRight size={20} strokeWidth={1.8} className="text-white" />
+      <div className="mt-3 flex items-center justify-between">
+        <h3 className="text-[14px] font-medium text-white">{category.name}</h3>
+        <ArrowRight size={20} strokeWidth={1.8} className="text-white" />
+      </div>
     </div>
-  </div>
+  </Link>
 );
 
 const ScrollButtons = ({ currentPage, totalPages, onPrev, onNext }) => (

@@ -1,8 +1,8 @@
 export const footerLinks = {
   findMovie: [
-    { label: "In Theaters", to: "/movies/in-theaters" },
-    { label: "Top Movies", to: "/movies/top" },
-    { label: "Coming Soon", to: "/movies/coming-soon" },
+    { label: "In Theaters", to: "/in-theatres" },
+    { label: "Top Movies", to: "/in-theatres" },
+    { label: "Coming Soon", to: "/in-theatres" },
   ],
   company: [
     { label: "About Us", to: "/about" },

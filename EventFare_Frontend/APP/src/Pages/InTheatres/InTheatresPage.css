@@ -129,8 +129,10 @@
   cursor: pointer;
 }
 
-.it-nav-link:hover {
+.it-nav-link:hover,
+.it-nav-link.active {
   color: #ffffff;
+  font-weight: 600;
 }
 
 .it-dropdown-wrap {

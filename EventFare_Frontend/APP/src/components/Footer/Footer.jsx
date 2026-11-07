@@ -23,14 +23,16 @@ const linkClass =
 
 // Accepts both "Label" strings and { label, to } objects, routing key pages
 const normalize = (link) => {
-  if (typeof link === "object" && link.to && link.to !== "#") return link;
-  const label = typeof link === "string" ? link : link.label;
-  let to = "#";
-  if (label === "In Theaters" || label === "In Theatres") to = "/in-theatres";
-  else if (label === "About Us") to = "/about";
-  else if (label === "Terms of Service" || label === "Terms & Conditions") to = "/terms";
-  else if (label === "Contact Us") to = "/contact";
-  return { label, to };
+  const label = typeof link === "string" ? link : link?.label || "";
+  const lower = label.toLowerCase().trim();
+  if (lower.includes("in theater") || lower.includes("in theatre") || lower === "find a movie" || lower === "top movies" || lower === "coming soon") {
+    return { label, to: "/in-theatres" };
+  }
+  if (lower === "about us") return { label: "About Us", to: "/about" };
+  if (lower === "terms of service" || lower === "terms & conditions") return { label: "Terms of Service", to: "/terms" };
+  if (lower === "contact us") return { label: "Contact Us", to: "/contact" };
+  if (typeof link === "object" && link?.to && link.to !== "#") return link;
+  return { label, to: "#" };
 };
 
 const FooterLinkItem = ({ link }) => {

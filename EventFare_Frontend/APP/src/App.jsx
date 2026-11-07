@@ -81,6 +81,16 @@ function App() {
         <Route path="/terms" element={<TermsConditions />} />
         <Route path="/in-theatres" element={<InTheatresPage />} />
         <Route path="/in-theaters" element={<InTheatresPage />} />
+        <Route path="/in-theatre" element={<InTheatresPage />} />
+        <Route path="/in-theater" element={<InTheatresPage />} />
+        <Route path="/movies/in-theatres" element={<InTheatresPage />} />
+        <Route path="/movies/in-theaters" element={<InTheatresPage />} />
+        <Route path="/movies/in-theatre" element={<InTheatresPage />} />
+        <Route path="/movies/in-theater" element={<InTheatresPage />} />
+        <Route path="/theatres" element={<InTheatresPage />} />
+        <Route path="/theaters" element={<InTheatresPage />} />
+        <Route path="/movies/:movieSlug" element={<EventPage />} />
+        <Route path="/movies/*" element={<EventPage />} />
         <Route path="/favourites" element={<FavouritesPage />} />
         <Route path="/favorites" element={<FavouritesPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
