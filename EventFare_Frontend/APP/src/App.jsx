@@ -53,7 +53,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Core Home & Auth */}
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<AuthPage initialCard="signin" />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/login" element={<AuthPage initialCard="signin" />} />
         <Route path="/signin" element={<AuthPage initialCard="signin" />} />
