@@ -187,36 +187,36 @@ function PaymentPage() {
       <Navbar />
 
       {/* Top Stepper matching reference screenshot */}
-      <div className="w-full max-w-[640px] mx-auto pt-28 sm:pt-32 pb-8 px-4">
+      <div className="w-full max-w-[640px] mx-auto pt-24 sm:pt-28 pb-8 px-4">
         <div className="relative flex items-center justify-between">
-          {/* Background Track Line */}
-          <div className="absolute top-[28px] left-[18px] right-[18px] h-[2px] bg-[#3a3a46] -z-0">
+          {/* Continuous Track Line centered with dots */}
+          <div className="absolute bottom-[6px] sm:bottom-[7px] left-[14px] sm:left-[16px] right-[14px] sm:right-[16px] h-[2px] bg-[#2a2a36] -z-0">
             {/* Active yellow line reaching Payment (step 3) */}
-            <div className="h-full bg-[#fcee54] w-[66.6%]" />
+            <div className="h-full bg-[#fcee54] w-[66.67%]" />
           </div>
 
           {/* Step 1: Seat */}
-          <div className="flex flex-col items-center z-10">
-            <span className="text-xs sm:text-sm font-semibold text-[#fcee54] mb-2">Seat</span>
-            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#fcee54] shadow-[0_0_10px_rgba(252,238,84,0.45)]" />
+          <div className="flex flex-col items-center relative z-10">
+            <span className="text-xs sm:text-sm font-bold text-[#fcee54] mb-2.5">Seat</span>
+            <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#fcee54]" />
           </div>
 
           {/* Step 2: Food & Drink */}
-          <div className="flex flex-col items-center z-10">
-            <span className="text-xs sm:text-sm font-semibold text-[#fcee54] mb-2">Food &amp; Drink</span>
-            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#fcee54] shadow-[0_0_10px_rgba(252,238,84,0.45)]" />
+          <div className="flex flex-col items-center relative z-10">
+            <span className="text-xs sm:text-sm font-bold text-[#fcee54] mb-2.5">Food &amp; Drink</span>
+            <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#fcee54]" />
           </div>
 
           {/* Step 3: Payment */}
-          <div className="flex flex-col items-center z-10">
-            <span className="text-xs sm:text-sm font-semibold text-[#fcee54] mb-2 opacity-0 select-none">Payment</span>
-            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#fcee54] shadow-[0_0_10px_rgba(252,238,84,0.45)]" />
+          <div className="flex flex-col items-center relative z-10">
+            <span className="text-xs sm:text-sm font-bold text-white mb-2.5">Payment</span>
+            <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#fcee54]" />
           </div>
 
           {/* Step 4: Ticket */}
-          <div className="flex flex-col items-center z-10">
-            <span className="text-xs sm:text-sm font-semibold text-[#858796] mb-2">Ticket</span>
-            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#1e1e26] border-2 border-[#3a3a46]" />
+          <div className="flex flex-col items-center relative z-10">
+            <span className="text-xs sm:text-sm font-bold text-[#858796] mb-2.5">Ticket</span>
+            <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#1b1b24] border-2 border-[#383846]" />
           </div>
         </div>
       </div>
