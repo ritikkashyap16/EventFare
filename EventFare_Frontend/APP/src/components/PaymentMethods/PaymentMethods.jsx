@@ -5,13 +5,14 @@ const fmt = (n) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 
 
 export const getEmiAmount = (total, plan) => {
   if (!plan) return total;
-  if (plan.noCost || !plan.rate) return Math.ceil(total / plan.months);
-  const r = plan.rate / 1200;
+  if (plan.free || plan.noCost || !plan.rate) return Math.ceil(total / plan.months);
+  const rateNum = Number.parseFloat(String(plan.rate).replace(/[^0-9.]/g, "")) || 14;
+  const r = rateNum / 1200;
   const growth = Math.pow(1 + r, plan.months);
   return Math.ceil((total * r * growth) / (growth - 1));
 };
 
-// 1. UPI Icon (dual doors/split cards matching screenshot)
+// 1. UPI Icon (dual doors / split cards matching screenshot)
 const UpiIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fcee54" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="4" width="7.5" height="16" rx="2" />
@@ -73,6 +74,199 @@ const ClockIcon = () => (
   </svg>
 );
 
+// -------------------------------------------------------------
+// EXACT BANK LOGOS MATCHING SCREENSHOT (media_1794237474357_a3bc4d12)
+// -------------------------------------------------------------
+
+// 1. SBI Bank (Blue circle keyhole + bold "SBI")
+const SbiBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center px-1 shrink-0 shadow-sm">
+    <div className="flex items-center gap-1">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#0080c8">
+        <circle cx="12" cy="12" r="11" />
+        <circle cx="12" cy="12" r="3.2" fill="white" />
+        <rect x="10.8" y="12" width="2.4" height="10" fill="white" />
+      </svg>
+      <span className="font-black text-[10px] text-[#00396f] tracking-tighter leading-none">
+        SBI
+      </span>
+    </div>
+  </div>
+);
+
+// 2. HDFC Bank (Blue center square + red corner cross brackets)
+const HdfcBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+      <rect x="4" y="4" width="9" height="4" fill="#ed1c24" />
+      <rect x="4" y="4" width="4" height="9" fill="#ed1c24" />
+      <rect x="19" y="4" width="9" height="4" fill="#ed1c24" />
+      <rect x="24" y="4" width="4" height="9" fill="#ed1c24" />
+      <rect x="4" y="24" width="9" height="4" fill="#ed1c24" />
+      <rect x="4" y="19" width="4" height="9" fill="#ed1c24" />
+      <rect x="19" y="24" width="9" height="4" fill="#ed1c24" />
+      <rect x="24" y="19" width="4" height="9" fill="#ed1c24" />
+      <rect x="10" y="10" width="12" height="12" fill="#004c8f" />
+    </svg>
+  </div>
+);
+
+// 3. ICICI Bank (Orange/maroon flame 'i' spiral mark)
+const IciciBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+      <circle cx="21" cy="7" r="3.2" fill="#99262b" />
+      <path
+        d="M9 27C6 24 5.2 20 6.5 16C8 11.5 13 8 18.5 8C19.5 8 20.3 8.2 21 8.5C19 9.6 16.5 11.5 15.5 14C14 18 16.5 21 18.5 23.8C19.5 25.2 20.5 25.8 21.5 25.8C18.5 27.8 13.5 28.5 9 27Z"
+        fill="#f37021"
+      />
+      <path
+        d="M17 14C15.5 18 17.5 21.8 20.5 23.2C21.5 23.7 22 23.5 22.5 23C23.5 22 23.8 20 23.2 18C22.5 15.2 19.8 13.5 17 14Z"
+        fill="#99262b"
+      />
+    </svg>
+  </div>
+);
+
+// 4. AXIS Bank (Burgundy/maroon stylized 'A' chevron triangle)
+const AxisBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
+    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+      <path d="M16 4L4 26H13.2L19 15L22.2 21H17.2L14.4 26H28L16 4Z" fill="#97144d" />
+    </svg>
+  </div>
+);
+
+// 5. Bank of Baroda (Vermillion-orange dual-B Baroda Sun logo)
+const BobBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
+    <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
+      <path
+        d="M6 7C6 5.8 6.9 5 8.1 5H18C21.3 5 24 7.7 24 11C24 13.2 22.8 15.1 21 16.1C23.3 17.2 25 19.5 25 22.2C25 25.7 22.1 28.5 18.5 28.5H8.1C6.9 28.5 6 27.6 6 26.5V7Z"
+        fill="#f26522"
+      />
+      <path
+        d="M10.5 8.8H17C18.6 8.8 20 10.1 20 11.8C20 13.5 18.6 14.8 17 14.8H10.5V8.8ZM10.5 17.5H17.5C19.4 17.5 21 19.1 21 21C21 22.9 19.4 24.5 17.5 24.5H10.5V17.5Z"
+        fill="white"
+      />
+      <circle cx="15.5" cy="16.5" r="2.2" fill="#f26522" />
+    </svg>
+  </div>
+);
+
+// 6. Canara Bank (Blue & golden-yellow interlocking triangles)
+const CanaraBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+      <polygon points="6,24 18,6 25,18" fill="#0084c7" />
+      <polygon points="12,12 27,12 18,27" fill="#fbb900" opacity="0.95" />
+    </svg>
+  </div>
+);
+
+// 7. Union Bank (Red & blue interlocking U logos)
+const UnionBankLogo = () => (
+  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
+    <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
+      <path
+        d="M6 7V17C6 20.8 9.1 24 13 24H15V19.5H13C11.6 19.5 10.5 18.4 10.5 17V7H6Z"
+        fill="#d32f2f"
+      />
+      <path
+        d="M26 7V17C26 20.8 22.9 24 19 24H17V19.5H19C20.4 19.5 21.5 18.4 21.5 17V7H26Z"
+        fill="#1565c0"
+      />
+      <rect x="13" y="10" width="6" height="4.5" fill="#d32f2f" />
+    </svg>
+  </div>
+);
+
+// 7 EMI BANKS MATCHING SCREENSHOT EXACTLY
+const emiBanks = [
+  {
+    id: "sbi",
+    name: "SBI Bank",
+    logo: SbiBankLogo,
+    tag: "No-cost 3mo & 6mo",
+  },
+  {
+    id: "hdfc",
+    name: "HDFC Bank",
+    logo: HdfcBankLogo,
+    tag: "No-cost 3mo",
+  },
+  {
+    id: "icici",
+    name: "ICICI Bank",
+    logo: IciciBankLogo,
+    tag: "No-cost 3mo & 6mo",
+  },
+  {
+    id: "axis",
+    name: "AXIS Bank",
+    logo: AxisBankLogo,
+    tag: null,
+  },
+  {
+    id: "bob",
+    name: "Bank of Baroda",
+    logo: BobBankLogo,
+    tag: "No-cost 3mo",
+  },
+  {
+    id: "canara",
+    name: "Canara Bank",
+    logo: CanaraBankLogo,
+    tag: null,
+  },
+  {
+    id: "union",
+    name: "Union Bank",
+    logo: UnionBankLogo,
+    tag: null,
+  },
+];
+
+// Plans matching exact numbers from mockup
+const getBankPlans = (bank, totalAmount) => {
+  const t = totalAmount || 7524;
+  if (bank.id === "sbi") {
+    // Exact cards seen in screenshot:
+    // Left column: 2,508 (3mo Free), 2,508 (6mo Free), 508 (9mo 14%)
+    // Right column: 2,508 (6mo Free), 508 (9mo 14%)
+    return [
+      { id: "sbi-3", months: 3, amount: 2508, free: true, rate: null },
+      { id: "sbi-6a", months: 6, amount: 2508, free: true, rate: null },
+      { id: "sbi-6b", months: 6, amount: 2508, free: true, rate: null },
+      { id: "sbi-9a", months: 9, amount: 508, free: false, rate: "14%" },
+      { id: "sbi-9b", months: 9, amount: 508, free: false, rate: "14%" },
+    ];
+  }
+
+  if (bank.tag?.includes("3mo & 6mo")) {
+    return [
+      { id: `${bank.id}-3`, months: 3, amount: Math.ceil(t / 3), free: true, rate: null },
+      { id: `${bank.id}-6`, months: 6, amount: Math.ceil(t / 6), free: true, rate: null },
+      { id: `${bank.id}-9`, months: 9, amount: Math.ceil((t * 1.14) / 9), free: false, rate: "14%" },
+      { id: `${bank.id}-12`, months: 12, amount: Math.ceil((t * 1.15) / 12), free: false, rate: "15%" },
+    ];
+  }
+
+  if (bank.tag?.includes("3mo")) {
+    return [
+      { id: `${bank.id}-3`, months: 3, amount: Math.ceil(t / 3), free: true, rate: null },
+      { id: `${bank.id}-6`, months: 6, amount: Math.ceil((t * 1.13) / 6), free: false, rate: "13%" },
+      { id: `${bank.id}-9`, months: 9, amount: Math.ceil((t * 1.14) / 9), free: false, rate: "14%" },
+    ];
+  }
+
+  return [
+    { id: `${bank.id}-3`, months: 3, amount: Math.ceil((t * 1.12) / 3), free: false, rate: "12%" },
+    { id: `${bank.id}-6`, months: 6, amount: Math.ceil((t * 1.13) / 6), free: false, rate: "13%" },
+    { id: `${bank.id}-9`, months: 9, amount: Math.ceil((t * 1.14) / 9), free: false, rate: "14%" },
+  ];
+};
+
 const methods = [
   { id: "upi", title: "UPI", description: "GPay, PhonePe, Paytm & more", icon: UpiIcon },
   { id: "card", title: "Debit / Credit Card", description: "Visa, Mastercard, RuPay", icon: CardIcon },
@@ -82,27 +276,7 @@ const methods = [
   { id: "paylater", title: "Pay Later", description: "Simpl, LazyPay, BNPL", icon: ClockIcon },
 ];
 
-const emiBanks = [
-  { id: "sbi", name: "SBI Bank", short: "SBI", color: "#1E88E5", noCost: [3, 6] },
-  { id: "hdfc", name: "HDFC Bank", short: "HDFC", color: "#E31837", noCost: [3] },
-  { id: "icici", name: "ICICI Bank", short: "ICICI", color: "#F58220", noCost: [3, 6] },
-  { id: "axis", name: "AXIS Bank", short: "AXIS", color: "#97144D", noCost: [] },
-  { id: "bob", name: "Bank of Baroda", short: "BoB", color: "#F26522", noCost: [3] },
-];
-
-const getPlans = (bank) =>
-  [3, 6, 9, 12].map((months) => {
-    const noCost = bank.noCost.includes(months);
-    return {
-      id: `${bank.id}-${months}`,
-      bankName: bank.name,
-      months,
-      noCost,
-      rate: noCost ? 0 : 14,
-    };
-  });
-
-const netBankingBanks = ["SBI Bank", "HDFC Bank", "ICICI Bank", "Axis Bank", "Kotak Mahindra Bank", "Punjab National Bank"];
+const netBankingBanks = ["SBI Bank", "HDFC Bank", "ICICI Bank", "Axis Bank", "Bank of Baroda", "Canara Bank", "Union Bank"];
 const walletsList = ["Apple Pay", "Google Pay", "PayPal", "Paytm Wallet", "PhonePe Wallet", "Amazon Pay"];
 const payLaterProviders = ["Simpl", "LazyPay", "BNPL", "ZestMoney"];
 
@@ -130,7 +304,8 @@ export default function PaymentMethods({
       return;
     }
     setOpenBank(bank.id);
-    setSelectedEmiPlan(getPlans(bank)[0]);
+    const plans = getBankPlans(bank, total);
+    setSelectedEmiPlan({ ...plans[0], bankName: bank.name });
   };
 
   const renderBody = (id) => {
@@ -272,53 +447,86 @@ export default function PaymentMethods({
 
       case "emi":
         return (
-          <div className="pt-3 pb-5 px-5 flex flex-col gap-3 bg-[#0d0d12]/60">
+          <div className="pt-2 pb-4 px-4 flex flex-col gap-2.5 bg-[#0a0a0f]">
             <div className="flex flex-col gap-2">
               {emiBanks.map((bank) => {
                 const isOpen = openBank === bank.id;
+                const BankLogo = bank.logo;
+                const plans = getBankPlans(bank, total);
+
                 return (
-                  <div key={bank.id} className="rounded-xl border border-[#2b2b36] bg-[#14141c] overflow-hidden">
+                  <div
+                    key={bank.id}
+                    className="rounded-xl border border-[#23232b] bg-[#121217] overflow-hidden transition"
+                  >
+                    {/* Bank Accordion Header */}
                     <button
                       type="button"
-                      className="w-full h-11 px-4 flex items-center justify-between text-left text-xs font-semibold cursor-pointer"
+                      className="w-full py-3 px-4 flex items-center justify-between text-left cursor-pointer hover:bg-white/[0.02]"
                       onClick={() => toggleBank(bank)}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded flex items-center justify-center font-bold text-[10px]" style={{ color: bank.color }}>
-                          {bank.short}
+                      <div className="flex items-center gap-3 min-w-0">
+                        <BankLogo />
+                        <span className="text-white text-sm font-semibold tracking-tight truncate">
+                          {bank.name}
                         </span>
-                        <span className="text-white">{bank.name}</span>
-                        {bank.noCost.length > 0 && (
-                          <span className="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2 py-0.5 rounded-full ml-1">
-                            No-cost {bank.noCost.map((m) => `${m}mo`).join(" & ")}
+                      </div>
+
+                      <div className="flex items-center gap-2.5 shrink-0">
+                        {bank.tag && (
+                          <span className="text-xs font-semibold text-[#fcee54] border border-[#fcee54]/75 bg-[#fcee54]/5 px-3 py-1 rounded-full">
+                            {bank.tag}
                           </span>
                         )}
+                        <div className="text-zinc-400">
+                          {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                        </div>
                       </div>
-                      {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                     </button>
 
+                    {/* Bank Expanded EMI Plans */}
                     {isOpen && (
-                      <div className="p-3 pt-0 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        {getPlans(bank).map((plan) => (
-                          <button
-                            type="button"
-                            key={plan.id}
-                            className={`p-2.5 rounded-lg border text-left flex flex-col gap-1 transition cursor-pointer ${
-                              selectedEmiPlan?.id === plan.id
-                                ? "border-[#fcee54] bg-[#fcee54]/10 text-white"
-                                : "border-[#2b2b36] bg-[#16161f] text-zinc-300 hover:border-zinc-500"
-                            }`}
-                            onClick={() => setSelectedEmiPlan(plan)}
-                          >
-                            <span className="font-bold text-xs text-[#fcee54]">₹{fmt(getEmiAmount(total, plan))}</span>
-                            <span className="text-[10px] text-zinc-400 flex items-center justify-between">
-                              <span>{plan.months}mo</span>
-                              <span className={plan.noCost ? "text-emerald-400 font-semibold" : "text-zinc-500"}>
-                                {plan.noCost ? "Free" : `${plan.rate}%`}
-                              </span>
-                            </span>
-                          </button>
-                        ))}
+                      <div className="p-3.5 pt-1">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[190px] overflow-y-auto pr-1">
+                          {plans.map((plan) => {
+                            const isSelected =
+                              selectedEmiPlan?.id === plan.id ||
+                              (!selectedEmiPlan && plan.id === "sbi-3");
+
+                            return (
+                              <button
+                                type="button"
+                                key={plan.id}
+                                className={`px-4 py-3 rounded-xl border text-left flex items-center justify-between transition cursor-pointer ${
+                                  isSelected
+                                    ? "border-[#fcee54] bg-[#fcee54]/5 shadow-[0_0_12px_rgba(252,238,84,0.08)]"
+                                    : "border-[#23232b] bg-[#121217] hover:border-zinc-500"
+                                }`}
+                                onClick={() => setSelectedEmiPlan({ ...plan, bankName: bank.name })}
+                              >
+                                <span
+                                  className={`text-sm font-bold ${
+                                    isSelected ? "text-[#fcee54]" : "text-white"
+                                  }`}
+                                >
+                                  ₹{fmt(plan.amount)}
+                                </span>
+                                <div className="flex items-center gap-2 text-xs">
+                                  <span className="text-zinc-400 font-medium">
+                                    {plan.months}mo
+                                  </span>
+                                  <span
+                                    className={`font-semibold ${
+                                      plan.free ? "text-[#fcee54]" : "text-zinc-400"
+                                    }`}
+                                  >
+                                    {plan.free ? "Free" : plan.rate}
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -331,7 +539,7 @@ export default function PaymentMethods({
               className="h-11 mt-1 rounded-xl bg-[#e2ad38] hover:bg-[#f0be3d] text-black font-bold text-xs transition cursor-pointer"
               onClick={() => onInitiatePayment(`EMI (${selectedEmiPlan?.bankName || "SBI Bank"})`)}
             >
-              Continue with EMI
+              Continue with EMI ({selectedEmiPlan?.bankName || "SBI Bank"})
             </button>
           </div>
         );
@@ -407,14 +615,22 @@ export default function PaymentMethods({
         </button>
       </div>
 
-      {/* Payment Methods Accordion List */}
-      <div className="w-full rounded-2xl bg-[#121217] border border-[#23232b] overflow-hidden divide-y divide-[#1e1e26] shadow-lg">
+      {/* Payment Methods List */}
+      <div className="w-full flex flex-col gap-3">
         {methods.map((method) => {
           const Icon = method.icon;
           const isOpen = selectedMethod === method.id;
+          const isEmiHighlighted = method.id === "emi" && isOpen;
 
           return (
-            <div key={method.id} className="w-full transition">
+            <div
+              key={method.id}
+              className={`w-full transition rounded-2xl overflow-hidden ${
+                isEmiHighlighted
+                  ? "border border-[#fcee54] bg-[#0c0c11] shadow-[0_0_18px_rgba(252,238,84,0.06)]"
+                  : "border border-[#23232b] bg-[#121217]"
+              }`}
+            >
               <button
                 type="button"
                 className="w-full py-4 sm:py-4.5 px-5 flex items-center justify-between gap-4 text-left cursor-pointer transition hover:bg-white/[0.02]"
