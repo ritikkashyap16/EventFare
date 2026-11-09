@@ -75,19 +75,19 @@ const ClockIcon = () => (
 );
 
 // -------------------------------------------------------------
-// EXACT BANK LOGOS MATCHING SCREENSHOT (media_1794237474357_a3bc4d12)
+// EXACT BANK LOGOS MATCHING SCREENSHOT (24px x 24px square badge)
 // -------------------------------------------------------------
 
 // 1. SBI Bank (Blue circle keyhole + bold "SBI")
 const SbiBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center px-1 shrink-0 shadow-sm">
-    <div className="flex items-center gap-1">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="#0080c8">
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <div className="flex items-center gap-[1.5px]">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="#0080c8">
         <circle cx="12" cy="12" r="11" />
         <circle cx="12" cy="12" r="3.2" fill="white" />
         <rect x="10.8" y="12" width="2.4" height="10" fill="white" />
       </svg>
-      <span className="font-black text-[10px] text-[#00396f] tracking-tighter leading-none">
+      <span className="font-black text-[8px] text-[#00396f] tracking-tighter leading-none">
         SBI
       </span>
     </div>
@@ -96,25 +96,25 @@ const SbiBankLogo = () => (
 
 // 2. HDFC Bank (Blue center square + red corner cross brackets)
 const HdfcBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
-      <rect x="4" y="4" width="9" height="4" fill="#ed1c24" />
-      <rect x="4" y="4" width="4" height="9" fill="#ed1c24" />
-      <rect x="19" y="4" width="9" height="4" fill="#ed1c24" />
-      <rect x="24" y="4" width="4" height="9" fill="#ed1c24" />
-      <rect x="4" y="24" width="9" height="4" fill="#ed1c24" />
-      <rect x="4" y="19" width="4" height="9" fill="#ed1c24" />
-      <rect x="19" y="24" width="9" height="4" fill="#ed1c24" />
-      <rect x="24" y="19" width="4" height="9" fill="#ed1c24" />
-      <rect x="10" y="10" width="12" height="12" fill="#004c8f" />
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
+      <rect x="3" y="3" width="9" height="4" fill="#ed1c24" />
+      <rect x="3" y="3" width="4" height="9" fill="#ed1c24" />
+      <rect x="20" y="3" width="9" height="4" fill="#ed1c24" />
+      <rect x="25" y="3" width="4" height="9" fill="#ed1c24" />
+      <rect x="3" y="25" width="9" height="4" fill="#ed1c24" />
+      <rect x="3" y="20" width="4" height="9" fill="#ed1c24" />
+      <rect x="20" y="25" width="9" height="4" fill="#ed1c24" />
+      <rect x="25" y="20" width="4" height="9" fill="#ed1c24" />
+      <rect x="9.5" y="9.5" width="13" height="13" fill="#004c8f" />
     </svg>
   </div>
 );
 
 // 3. ICICI Bank (Orange/maroon flame 'i' spiral mark)
 const IciciBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
-    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
       <circle cx="21" cy="7" r="3.2" fill="#99262b" />
       <path
         d="M9 27C6 24 5.2 20 6.5 16C8 11.5 13 8 18.5 8C19.5 8 20.3 8.2 21 8.5C19 9.6 16.5 11.5 15.5 14C14 18 16.5 21 18.5 23.8C19.5 25.2 20.5 25.8 21.5 25.8C18.5 27.8 13.5 28.5 9 27Z"
@@ -130,8 +130,8 @@ const IciciBankLogo = () => (
 
 // 4. AXIS Bank (Burgundy/maroon stylized 'A' chevron triangle)
 const AxisBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
-    <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
       <path d="M16 4L4 26H13.2L19 15L22.2 21H17.2L14.4 26H28L16 4Z" fill="#97144d" />
     </svg>
   </div>
@@ -139,8 +139,8 @@ const AxisBankLogo = () => (
 
 // 5. Bank of Baroda (Vermillion-orange dual-B Baroda Sun logo)
 const BobBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
-    <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
       <path
         d="M6 7C6 5.8 6.9 5 8.1 5H18C21.3 5 24 7.7 24 11C24 13.2 22.8 15.1 21 16.1C23.3 17.2 25 19.5 25 22.2C25 25.7 22.1 28.5 18.5 28.5H8.1C6.9 28.5 6 27.6 6 26.5V7Z"
         fill="#f26522"
@@ -156,8 +156,8 @@ const BobBankLogo = () => (
 
 // 6. Canara Bank (Blue & golden-yellow interlocking triangles)
 const CanaraBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
       <polygon points="6,24 18,6 25,18" fill="#0084c7" />
       <polygon points="12,12 27,12 18,27" fill="#fbb900" opacity="0.95" />
     </svg>
@@ -166,8 +166,8 @@ const CanaraBankLogo = () => (
 
 // 7. Union Bank (Red & blue interlocking U logos)
 const UnionBankLogo = () => (
-  <div className="w-10 h-7 bg-white rounded-md flex items-center justify-center p-1 shrink-0 shadow-sm">
-    <svg width="21" height="21" viewBox="0 0 32 32" fill="none">
+  <div className="w-6 h-6 rounded-[5px] bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden p-0.5">
+    <svg width="15" height="15" viewBox="0 0 32 32" fill="none">
       <path
         d="M6 7V17C6 20.8 9.1 24 13 24H15V19.5H13C11.6 19.5 10.5 18.4 10.5 17V7H6Z"
         fill="#d32f2f"
@@ -462,24 +462,24 @@ export default function PaymentMethods({
                     {/* Bank Accordion Header */}
                     <button
                       type="button"
-                      className="w-full py-3 px-4 flex items-center justify-between text-left cursor-pointer hover:bg-white/[0.02]"
+                      className="w-full py-2.5 px-3.5 flex items-center justify-between text-left cursor-pointer hover:bg-white/[0.02]"
                       onClick={() => toggleBank(bank)}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex items-center gap-2.5 min-w-0">
                         <BankLogo />
-                        <span className="text-white text-sm font-semibold tracking-tight truncate">
+                        <span className="text-white text-xs font-semibold tracking-tight truncate">
                           {bank.name}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2.5 shrink-0">
                         {bank.tag && (
-                          <span className="text-xs font-semibold text-[#fcee54] border border-[#fcee54]/75 bg-[#fcee54]/5 px-3 py-1 rounded-full">
+                          <span className="text-[11px] font-medium text-[#fcee54] border border-[#fcee54]/70 bg-[#fcee54]/5 px-2.5 py-0.5 rounded-full">
                             {bank.tag}
                           </span>
                         )}
                         <div className="text-zinc-400">
-                          {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                          {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                         </div>
                       </div>
                     </button>
