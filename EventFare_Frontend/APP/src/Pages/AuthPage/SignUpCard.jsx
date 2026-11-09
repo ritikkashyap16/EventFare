@@ -1,7 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { GoogleIcon } from "./SignInCard";
-import { saveAuthSession } from "../../utils/authStorage.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,8 +8,7 @@ const inputClass =
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-export default function SignUpCard({ userData, onContinue, onSkip, onGoogleSignIn }) {
-  const navigate = useNavigate();
+export default function SignUpCard({ userData, onContinue, onSkip }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -24,22 +20,6 @@ export default function SignUpCard({ userData, onContinue, onSkip, onGoogleSignI
   const hasValidEmail = EMAIL_PATTERN.test(trimmedEmail);
 
   const completion = 50 + (hasName ? 25 : 0) + (hasValidEmail ? 25 : 0);
-
-  const handleGoogleAuth = (e) => {
-    e.preventDefault();
-    if (onGoogleSignIn) {
-      onGoogleSignIn();
-      return;
-    }
-    saveAuthSession({
-      name: "Google User",
-      email: "googleuser@gmail.com",
-      phone: "9999999999",
-      countryCode: "+91",
-      isGoogleAuth: true,
-    });
-    navigate("/home");
-  };
 
   const handleSave = (e) => {
     e.preventDefault();
@@ -170,21 +150,6 @@ export default function SignUpCard({ userData, onContinue, onSkip, onGoogleSignI
           </button>
         </div>
       </form>
-
-      <div className="mt-7 flex items-center gap-4" aria-hidden="true">
-        <span className="h-px flex-1 bg-[#565669]" />
-        <span className="text-sm text-[#565669]">OR</span>
-        <span className="h-px flex-1 bg-[#565669]" />
-      </div>
-
-      <button
-        type="button"
-        onClick={handleGoogleAuth}
-        className={`mt-6 flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-[4px] border-[1.5px] border-[#565669] bg-transparent text-[15px] font-bold text-white transition hover:bg-white/5 ${focusRing}`}
-      >
-        <GoogleIcon />
-        Continue with Google
-      </button>
     </div>
   );
 }

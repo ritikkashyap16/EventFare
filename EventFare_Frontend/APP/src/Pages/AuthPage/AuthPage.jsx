@@ -61,7 +61,6 @@ export default function AuthPage({ initialCard = "signin" }) {
               saveAuthSession(user || { phone: otpData?.phone || "" });
               navigate("/home");
             }}
-            onGoogleSignIn={handleGoogleSignIn}
           />
         )}
 
