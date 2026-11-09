@@ -7,9 +7,9 @@ import OtpCard from "./OtpCard";
 import EmailOtpCard from "./EmailOtpCard";
 import { saveAuthSession } from "../../utils/authStorage.js";
 
-export default function AuthPage() {
+export default function AuthPage({ initialCard = "signin" }) {
   const navigate = useNavigate();
-  const [activeCard, setActiveCard] = useState("signin");
+  const [activeCard, setActiveCard] = useState(initialCard);
   const [otpData, setOtpData] = useState(null);
 
   const handlePhoneOtp = (data) => {

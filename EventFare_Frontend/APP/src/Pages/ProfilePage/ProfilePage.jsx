@@ -12,21 +12,23 @@ import ReferAndEarn from "./ReferAndEarn.jsx";
 import HelpAndSupport from "./HelpAndSupport.jsx";
 import LogoutModal from "./LogoutModal.jsx";
 
-export default function ProfilePage() {
+export default function ProfilePage({ defaultPage }) {
   const navigate = useNavigate();
   const location = useLocation();
   const session = getAuthSession();
-  const [activePage, setActivePage] = useState(location.state?.activePage || "MyAccount");
+  const [activePage, setActivePage] = useState(defaultPage || location.state?.activePage || "MyAccount");
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   useEffect(() => {
-    if (location.state?.activePage) {
+    if (defaultPage) {
+      setActivePage(defaultPage);
+    } else if (location.state?.activePage) {
       setActivePage(location.state.activePage);
     }
     if (location.state?.openLogout) {
       setShowLogoutModal(true);
     }
-  }, [location.state]);
+  }, [defaultPage, location.state]);
 
   if (!session) return <Navigate to="/login" replace />;
 
@@ -84,7 +86,7 @@ export default function ProfilePage() {
         onConfirm={() => {
           clearAuthSession();
           setShowLogoutModal(false);
-          navigate("/");
+          navigate("/login");
         }}
       />
     </div>
