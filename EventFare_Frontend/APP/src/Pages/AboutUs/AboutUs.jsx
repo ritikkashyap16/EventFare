@@ -265,19 +265,19 @@ export default function AboutUs() {
               <button
                 type="button"
                 onClick={() => navigate("/home")}
-                className="inline-flex items-center justify-center gap-2.5 bg-[#deb03b] hover:bg-[#e8ba44] text-black font-bold text-sm px-6 py-3.5 rounded-xl transition shadow-md cursor-pointer active:scale-[0.98]"
+                className="inline-flex items-center gap-2.5 bg-[#ffff40] hover:bg-[#ffea20] text-black font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-md cursor-pointer"
               >
-                <Play size={14} strokeWidth={2.4} fill="none" className="text-black" />
+                <Play size={13} fill="currentColor" />
                 <span>Explore Events</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => navigate("/home")}
-                className="inline-flex items-center justify-center gap-2 bg-[#0d0d12]/90 hover:bg-zinc-900/90 border border-zinc-600/90 hover:border-zinc-400 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition cursor-pointer backdrop-blur-sm active:scale-[0.98]"
+                className="inline-flex items-center gap-2 bg-black/60 hover:bg-zinc-900 border border-zinc-700/80 hover:border-zinc-500 text-white font-medium text-xs sm:text-sm px-6 py-3 rounded-full transition cursor-pointer backdrop-blur-sm"
               >
                 <span>For Organizers</span>
-                <ArrowUpRight size={16} strokeWidth={2.2} className="text-white" />
+                <ArrowUpRight size={15} />
               </button>
             </div>
           </div>
