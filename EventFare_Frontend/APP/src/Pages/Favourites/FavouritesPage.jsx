@@ -178,6 +178,10 @@ const CATEGORIES = ["All Categories", "Movies", "Events", "Concerts", "Comedy"];
 export default function FavouritesPage() {
   const navigate = useNavigate();
   const session = getAuthSession();
+  const userInitial = (session?.name || session?.fullName || "User")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -327,10 +331,37 @@ export default function FavouritesPage() {
               className="fav-auth-btn"
               aria-label="Open profile options"
             >
-              <span>{session ? session.name || "Profile" : "Sign in"}</span>
-              <div className="fav-avatar-circle">
-                <User size={14} />
-              </div>
+              {!session && <span>Sign in</span>}
+              {session ? (
+                session.avatar || session.profileImage || session.photoURL ? (
+                  <img
+                    src={session.avatar || session.profileImage || session.photoURL}
+                    alt={session.name || "Profile"}
+                    className="fav-avatar-circle"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <div
+                    className="fav-avatar-circle"
+                    style={{
+                      background: "#deb03b",
+                      color: "#000",
+                      fontWeight: 700,
+                      fontSize: "13px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {userInitial}
+                  </div>
+                )
+              ) : (
+                <div className="fav-avatar-circle">
+                  <User size={14} />
+                </div>
+              )}
             </button>
 
             {/* Profile Menu Dropdown */}

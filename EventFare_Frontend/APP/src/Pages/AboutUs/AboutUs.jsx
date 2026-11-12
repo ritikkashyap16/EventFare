@@ -31,6 +31,10 @@ export default function AboutUs() {
   const profileRef = useRef(null);
 
   const session = getAuthSession();
+  const userInitial = (session?.name || session?.fullName || "User")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -129,10 +133,24 @@ export default function AboutUs() {
                 aria-label="Open profile"
                 className="flex items-center gap-2 text-zinc-300 hover:text-white transition cursor-pointer"
               >
-                <span className="hidden sm:inline">{session ? session.name || "Profile" : "Sign in"}</span>
-                <div className="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-500 transition">
-                  <User size={15} />
-                </div>
+                {!session && <span className="hidden sm:inline">Sign in</span>}
+                {session ? (
+                  session.avatar || session.profileImage || session.photoURL ? (
+                    <img
+                      src={session.avatar || session.profileImage || session.photoURL}
+                      alt={session.name || "Profile"}
+                      className="w-8 h-8 rounded-full object-cover border border-zinc-700"
+                    />
+                  ) : (
+                    <div className="w-8 h-8 rounded-full bg-[#deb03b] text-black font-bold text-sm flex items-center justify-center shadow-sm select-none uppercase">
+                      {userInitial}
+                    </div>
+                  )
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white hover:border-zinc-500 transition">
+                    <User size={15} />
+                  </div>
+                )}
               </button>
 
               {profileOpen && (

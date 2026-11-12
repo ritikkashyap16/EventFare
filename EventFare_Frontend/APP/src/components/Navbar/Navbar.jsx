@@ -85,6 +85,10 @@ const Navbar = () => {
 
   const session = getAuthSession();
   const isLoggedIn = Boolean(session);
+  const userInitial = (session?.name || session?.fullName || "User")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   useEffect(() => {
@@ -313,14 +317,16 @@ const Navbar = () => {
         <div className="hidden items-center gap-6 sm:gap-8 md:flex">
           {navLinks.map((item) => renderLink(item))}
 
-          {/* Sign In Link */}
-          <button
-            type="button"
-            onClick={() => goTo(isLoggedIn ? "/profile" : "/login")}
-            className={linkClass}
-          >
-            Sign in
-          </button>
+          {/* Sign In Link - hidden when signed in */}
+          {!isLoggedIn && (
+            <button
+              type="button"
+              onClick={() => goTo("/login")}
+              className={linkClass}
+            >
+              Sign in
+            </button>
+          )}
 
           {/* Profile Avatar & Dropdown */}
           <div className="relative shrink-0">
@@ -329,9 +335,23 @@ const Navbar = () => {
               onClick={handleProfile}
               aria-label={isLoggedIn ? "Open profile menu" : "Sign in"}
               aria-expanded={Boolean(profileMenu)}
-              className="flex items-center justify-center rounded-full border-0 bg-transparent p-0 text-white cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="flex items-center justify-center rounded-full border-0 bg-transparent p-0 text-white cursor-pointer transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <UserIcon />
+              {isLoggedIn ? (
+                session?.avatar || session?.profileImage || session?.photoURL ? (
+                  <img
+                    src={session.avatar || session.profileImage || session.photoURL}
+                    alt={session.name || "Profile"}
+                    className="h-8 w-8 rounded-full object-cover border border-white/20"
+                  />
+                ) : (
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#deb03b] text-black font-bold text-sm shadow-sm select-none uppercase">
+                    {userInitial}
+                  </div>
+                )
+              ) : (
+                <UserIcon />
+              )}
             </button>
 
           {profileMenu === "menu" && (
@@ -416,13 +436,15 @@ const Navbar = () => {
       {menuOpen && (
         <div className="mx-auto mt-3 flex w-[95vw] flex-col gap-5 rounded-2xl border border-white/10 bg-black/95 p-6 backdrop-blur md:hidden">
           {navLinks.map((item) => renderLink(item, { mobile: true }))}
-          <button
-            type="button"
-            onClick={() => goTo(isLoggedIn ? "/profile" : "/login")}
-            className={linkClass}
-          >
-            Sign in
-          </button>
+          {!isLoggedIn && (
+            <button
+              type="button"
+              onClick={() => goTo("/login")}
+              className={linkClass}
+            >
+              Sign in
+            </button>
+          )}
         </div>
       )}
     </nav>

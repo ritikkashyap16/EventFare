@@ -117,6 +117,10 @@ export default function TermsConditions({ embedded = false }) {
   const profileRef = useRef(null);
 
   const authSession = getAuthSession();
+  const userInitial = (authSession?.name || authSession?.fullName || "User")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -238,10 +242,37 @@ export default function TermsConditions({ embedded = false }) {
                   className="tc-auth-btn"
                   aria-label="Open profile options"
                 >
-                  <span>{authSession ? authSession.name || "Profile" : "Sign in"}</span>
-                  <div className="tc-avatar-circle">
-                    <User size={14} />
-                  </div>
+                  {!authSession && <span>Sign in</span>}
+                  {authSession ? (
+                    authSession.avatar || authSession.profileImage || authSession.photoURL ? (
+                      <img
+                        src={authSession.avatar || authSession.profileImage || authSession.photoURL}
+                        alt={authSession.name || "Profile"}
+                        className="tc-avatar-circle"
+                        style={{ objectFit: "cover" }}
+                      />
+                    ) : (
+                      <div
+                        className="tc-avatar-circle"
+                        style={{
+                          background: "#deb03b",
+                          color: "#000",
+                          fontWeight: 700,
+                          fontSize: "13px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        {userInitial}
+                      </div>
+                    )
+                  ) : (
+                    <div className="tc-avatar-circle">
+                      <User size={14} />
+                    </div>
+                  )}
                 </button>
 
                 {/* Profile Menu Dropdown */}

@@ -282,6 +282,10 @@ export default function InTheatresPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const authSession = getAuthSession();
+  const userInitial = (authSession?.name || authSession?.fullName || "User")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
   const dateScrollRef = useRef(null);
   const calendarInputRef = useRef(null);
   const locationWrapperRef = useRef(null);
@@ -491,10 +495,37 @@ export default function InTheatresPage() {
               className="it-auth-btn"
               aria-label="Open profile options"
             >
-              <span>{authSession ? authSession.name || "Profile" : "Sign in"}</span>
-              <div className="it-avatar-circle">
-                <User size={14} />
-              </div>
+              {!authSession && <span>Sign in</span>}
+              {authSession ? (
+                authSession.avatar || authSession.profileImage || authSession.photoURL ? (
+                  <img
+                    src={authSession.avatar || authSession.profileImage || authSession.photoURL}
+                    alt={authSession.name || "Profile"}
+                    className="it-avatar-circle"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <div
+                    className="it-avatar-circle"
+                    style={{
+                      background: "#deb03b",
+                      color: "#000",
+                      fontWeight: 700,
+                      fontSize: "13px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {userInitial}
+                  </div>
+                )
+              ) : (
+                <div className="it-avatar-circle">
+                  <User size={14} />
+                </div>
+              )}
             </button>
 
             {/* Profile Menu Dropdown */}
