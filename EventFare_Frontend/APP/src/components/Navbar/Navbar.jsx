@@ -8,18 +8,28 @@ import { navLinks } from "./Navbarlinks.js";
 import NotificationPanel, { initialNotifications } from "./NotificationPanel.jsx";
 
 const SearchIcon = () => (
-  <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+  <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="11" cy="11" r="7" />
     <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </svg>
 );
 
 const UserIcon = () => (
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="20" cy="20" r="19" stroke="#E5322D" strokeWidth="2" fill="#141418" />
+  <svg
+    width="23"
+    height="23"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="text-white hover:text-zinc-200 transition-colors"
+  >
+    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" />
+    <circle cx="12" cy="9" r="3.2" stroke="currentColor" strokeWidth="1.8" />
     <path
-      d="M20 12C22.2091 12 24 13.7909 24 16C24 18.2091 22.2091 20 20 20C17.7909 20 16 18.2091 16 16C16 13.7909 17.7909 12 20 12ZM20 22C24.4183 22 28 24.6863 28 28V29H12V28C12 24.6863 15.5817 22 20 22Z"
-      fill="#E5322D"
+      d="M6.5 18C7.5 15.2 9.5 13.8 12 13.8C14.5 13.8 16.5 15.2 17.5 18"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
     />
   </svg>
 );
@@ -56,7 +66,7 @@ const MenuIcon = ({ open }) => (
 );
 
 const linkClass =
-  "flex items-center gap-1.5 bg-transparent border-0 p-0 text-[15px] tracking-wide text-white cursor-pointer transition-colors hover:text-gray-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+  "flex items-center gap-1 bg-transparent border-0 p-0 text-[14px] font-normal tracking-normal text-[#e5e5e5] cursor-pointer transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -255,69 +265,74 @@ const Navbar = () => {
 
   return (
     <nav ref={navRef} className="absolute left-0 top-5 z-50 w-full">
-      <div className="mx-auto flex w-[95vw] items-center">
-        {/* Logo */}
-        <button
-          type="button"
-          onClick={() => goTo("#home")}
-          aria-label="Go to home"
-          className="shrink-0 border-0 bg-transparent p-0 cursor-pointer"
-        >
-          <img src={logo} alt="Events Fare" className="h-8 w-auto" />
-        </button>
-
-        {/* Search */}
-        <form
-          onSubmit={handleSearchSubmit}
-          role="search"
-          className="ml-6 flex flex-1 items-center gap-2 lg:ml-[10vw]"
-        >
+      <div className="mx-auto flex w-[95vw] max-w-[1280px] items-center justify-between">
+        {/* Left Side: Logo & Search */}
+        <div className="flex items-center gap-6 sm:gap-10 lg:gap-14">
+          {/* Logo */}
           <button
             type="button"
-            onClick={() => setSearchOpen((v) => !v)}
-            aria-label={searchOpen ? "Close search" : "Open search"}
-            aria-expanded={searchOpen}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-0 bg-neutral-200 text-neutral-900 cursor-pointer transition-colors hover:bg-white"
+            onClick={() => goTo("#home")}
+            aria-label="Go to home"
+            className="shrink-0 border-0 bg-transparent p-0 cursor-pointer"
           >
-            <SearchIcon />
+            <img src={logo} alt="Events Fare" className="h-7 sm:h-8 w-auto" />
           </button>
 
-          <input
-            ref={searchInputRef}
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search events, movies, artists..."
-            tabIndex={searchOpen ? 0 : -1}
-            aria-hidden={!searchOpen}
-            className={`h-11 rounded-full bg-neutral-800 text-sm text-white placeholder:text-neutral-400 outline-none transition-all duration-300 focus:ring-2 focus:ring-white/70 ${
-              searchOpen ? "w-40 px-4 opacity-100 sm:w-64" : "pointer-events-none w-0 px-0 opacity-0"
-            }`}
-          />
-        </form>
-
-        {/* Desktop Links */}
-        <div className="hidden items-center gap-7 md:flex">
-          {navLinks.map((item) => renderLink(item))}
-
-          {!isLoggedIn && (
-            <button type="button" onClick={() => goTo("/login")} className={linkClass}>
-              Sign in
+          {/* Search Button + Expandable Input */}
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            className="flex items-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-label={searchOpen ? "Close search" : "Open search"}
+              aria-expanded={searchOpen}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-0 bg-[#d9d9d9] text-black cursor-pointer transition-colors hover:bg-white shadow-sm"
+            >
+              <SearchIcon />
             </button>
-          )}
+
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search events, movies, artists..."
+              tabIndex={searchOpen ? 0 : -1}
+              aria-hidden={!searchOpen}
+              className={`h-9 rounded-full bg-neutral-900/90 border border-white/20 text-xs sm:text-sm text-white placeholder:text-neutral-400 outline-none transition-all duration-300 focus:ring-1 focus:ring-white/70 ${
+                searchOpen ? "w-44 px-3.5 opacity-100 sm:w-64" : "pointer-events-none w-0 px-0 opacity-0"
+              }`}
+            />
+          </form>
         </div>
 
-        {/* Profile Avatar & Dropdown */}
-        <div className="relative ml-5 shrink-0">
+        {/* Right Side: Desktop Links + Sign in + User Avatar */}
+        <div className="hidden items-center gap-6 sm:gap-8 md:flex">
+          {navLinks.map((item) => renderLink(item))}
+
+          {/* Sign In Link */}
           <button
             type="button"
-            onClick={handleProfile}
-            aria-label={isLoggedIn ? "Open profile menu" : "Sign in"}
-            aria-expanded={Boolean(profileMenu)}
-            className="block rounded-full border-0 bg-transparent p-0 text-white cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            onClick={() => goTo(isLoggedIn ? "/profile" : "/login")}
+            className={linkClass}
           >
-            <UserIcon />
+            Sign in
           </button>
+
+          {/* Profile Avatar & Dropdown */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={handleProfile}
+              aria-label={isLoggedIn ? "Open profile menu" : "Sign in"}
+              aria-expanded={Boolean(profileMenu)}
+              className="flex items-center justify-center rounded-full border-0 bg-transparent p-0 text-white cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <UserIcon />
+            </button>
 
           {profileMenu === "menu" && (
             <div
@@ -383,6 +398,7 @@ const Navbar = () => {
             />
           )}
         </div>
+      </div>
 
         {/* Mobile menu toggle */}
         <button
@@ -400,11 +416,13 @@ const Navbar = () => {
       {menuOpen && (
         <div className="mx-auto mt-3 flex w-[95vw] flex-col gap-5 rounded-2xl border border-white/10 bg-black/95 p-6 backdrop-blur md:hidden">
           {navLinks.map((item) => renderLink(item, { mobile: true }))}
-          {!isLoggedIn && (
-            <button type="button" onClick={() => goTo("/login")} className={linkClass}>
-              Sign in
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => goTo(isLoggedIn ? "/profile" : "/login")}
+            className={linkClass}
+          >
+            Sign in
+          </button>
         </div>
       )}
     </nav>
