@@ -184,7 +184,18 @@ EventFare_Frontend/
 - **Lists & Bookmarks (`listStorage.js`)**:
   - Uses reactive browser custom events (`ef-lists-changed`) so adding a movie to favorites on `HomePage` instantly updates the `FavouritesPage` and `Navbar` badge without page reloads.
 
-### 2. Payment Page Engine (`PaymentPage.jsx` & `PaymentMethods.jsx`)
+### 2. Header & Authentication State Management (`Navbar.jsx`)
+- **Dynamic "Sign in" Visibility**:
+  - When `isLoggedIn` is `true` (`Boolean(session)`), the "Sign in" button is automatically hidden from both the desktop navigation bar and the mobile drawer.
+  - The "Sign in" CTA is only displayed when the user is logged out (`!isLoggedIn`).
+- **User Initial Letter Avatar**:
+  - When logged in, the profile avatar automatically derives the user's initial: `(session?.name || session?.fullName || "User").trim().charAt(0).toUpperCase()`.
+  - By default, it renders a sleek circular badge with the uppercase first letter styled in the brand's signature gold/yellow `#deb03b`.
+  - If the user has edited or set a custom profile image (`session.avatar || session.profileImage || session.photoURL`), their custom photo is displayed.
+  - When logged out, the default circular outline `UserIcon` SVG is shown.
+  - Standardized across all headers: `Navbar.jsx`, `AboutUs.jsx`, `TermsConditions.jsx`, `FavouritesPage.jsx`, `WishlistPage.jsx`, and `InTheatresPage.jsx`.
+
+### 3. Payment Page Engine (`PaymentPage.jsx` & `PaymentMethods.jsx`)
 - **Top Stepper**: 4 stages (`Seat` ➔ `Food & Drink` ➔ `Payment` ➔ `Ticket`) with continuous centered track lines matching design specifications.
 - **EF Coins Redemption**: 199 EF Coins = ₹199 discount toggle.
 - **Coupon Discount Engine**: Supports fixed discounts (e.g., `UPI150`, `MOVIE20`, `WELCOME10`) with validation and instant order total recalculation.
@@ -192,7 +203,22 @@ EventFare_Frontend/
 
 ---
 
-## 7. Build & Execution Commands
+## 7. Recent UI/UX Enhancements & Design Alignment
+
+1. **Header & Navigation Streamlining**:
+   - Cleaned up navbar elements by removing "In Theatres" to prioritize core navigation: `Search`, `Home`, `Events`, `Artist`, `Info` (with dropdown for *About Us* and *Terms & Conditions*), and `Profile`.
+   - Integrated post-sign-in dynamic state: hides "Sign in" and displays user name initial avatar.
+2. **About Us Hero Section Alignment**:
+   - Headline styled as `"We make every moment count."` with `"moment count."` in `#fcee54` yellow.
+   - Lead description added for brand identity.
+   - Rectangular CTA buttons (`rounded-xl` / `12px` border-radius) matching design mockup (`Explore Events` in `#deb03b` gold and `For Organizers ↗` in clean bordered dark style).
+3. **Payment Flow & EMI Accordion Enhancements**:
+   - Stepper alignment matching cinema booking reference.
+   - High-fidelity 7-bank EMI grid with consistent `24x24px` logo dimensions and plan card selections.
+
+---
+
+## 8. Build & Execution Commands
 
 ```bash
 # 1. Install dependencies
